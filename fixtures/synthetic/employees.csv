@@ -1,0 +1,5 @@
+employee_id,name,role,id_number,visa_expiry
+EMP-0001,Test Person One,site,ID-000000001,2027-03-01
+EMP-0002,Test Person Two,hr,ID-000000002,2027-05-01
+EMP-0003,Test Person Three,admin,ID-000000003,2027-06-01
+EMP-0004,Test Person Four,viewer,ID-000000004,2027-07-01

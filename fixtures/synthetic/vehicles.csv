@@ -1,0 +1,4 @@
+plate,type,latest_driver_id
+TEST-001,Pickup,DRV-0001
+TEST-002,Flatbed,DRV-0002
+TEST-003,Van,DRV-0003

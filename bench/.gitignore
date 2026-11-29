@@ -1,0 +1,12 @@
+# the repo ignores *.jsonl; these are committed, anonymised bench data
+!cases/*.jsonl
+!learned/history.jsonl
+# never commit: local caches, live answers, review files with evidence
+.cache/
+reports/live-*
+review/
+# private calibration data (../zevbot-private): never tracked again
+cases/dc_real*
+cases/dc_synthetic*
+cases/mailfiles*
+cases/learned.jsonl

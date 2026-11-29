@@ -1,0 +1,5 @@
+{
+  "server_name": "zevbot",
+  "allowed_senders": ["+000-FAKE-0001", "+000-FAKE-0002"],
+  "max_text_chars": 2000
+}

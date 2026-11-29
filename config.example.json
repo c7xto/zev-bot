@@ -1,0 +1,312 @@
+{
+  "_note": "Copy to config.local.json (gitignored) and replace the placeholder ids. Never commit real ids.",
+  "profile": "demo",
+  "chat": {
+    "_note": "mode general (this file's default): every message from an allowed sender is answered by YOUR OWN Claude (the claude CLI on your subscription, no paid API) as a short plain WhatsApp reply in the sender's language, with the recent chat history; no project handler runs and everything below stays idle. mode project: the document control assistant (needs a project profile, master logs and the modules listed in _modules). A config with no chat.mode means project. See docs/QUICKSTART.md.",
+    "mode": "general"
+  },
+  "_modules": {
+    "_note": "Every optional module, its switch and what it does in one line. All are OFF here. They only work with chat.mode project.",
+    "gate pass": "gatepass.enabled: draft gate passes from photos and text (also needs the paths in the gatepass block)",
+    "gate pass approvals": "approvals.enabled: send drafts to the CM / RE and stamp their replies",
+    "document control (DC) lookup": "answers submittal questions from paths.master_logs and paths.gmail_index; used only in project mode",
+    "DC corrections": "dc.corrections.enabled: an owner can correct the last document control answer",
+    "DC sync": "dc_sync.*: the scheduled task you install yourself with scripts/install_dc_autosync.ps1; nothing runs until you do",
+    "cover sheets": "transmittals.enabled: send cover sheets and comment sheets on request",
+    "file index": "file_index.enabled: crawl and index the office file server",
+    "mail": "mail_files.enabled, transmittals.gmail_fetch, codes.enabled, gmail.text_codes: read mail through your own Claude Gmail connector",
+    "HSE": "hse.noise.enabled (noise reports), closeouts.reminders_enabled (closeout reminders)",
+    "morning digest": "digest.enabled: one daily summary message to the owner",
+    "voice notes": "voice.enabled (needs media.enabled): transcribed on this PC",
+    "photos and files": "media.enabled: accept photos, PDFs and voice notes; files.enabled: send files back",
+    "brain extras": "local_brain.enabled, brain.vault.enabled, brain.lessons.enabled, agent.shadow, agent.actions: local model, knowledge notes, lesson bank, agent"
+  },
+  "_private_dir_note": "Folder outside the repo for what never ships (your own profile in profiles/, real bench cases, reports, lessons log). Default: zevbot-private next to the checkout; ZEVBOT_PRIVATE overrides.",
+  "private_dir": "../zevbot-private",
+  "bot_account_jid": "000000000000@s.whatsapp.net",
+  "owner_jid": "000000000001@s.whatsapp.net",
+  "allowed_senders": ["000000000001@s.whatsapp.net"],
+  "allowed_recipients": ["000000000001@s.whatsapp.net"],
+  "roles": {
+    "_note": "jid -> role (owner, admin, dc, site, hse, hse_officer, director, approver, group_readonly, viewer). More than one owner is fine. See docs/ROLES.md.",
+    "000000000001@s.whatsapp.net": "owner",
+    "000000000002@s.whatsapp.net": "owner",
+    "000000000003@s.whatsapp.net": "dc",
+    "000000000004@s.whatsapp.net": "site",
+    "000000000005@s.whatsapp.net": "hse",
+    "000000000006@s.whatsapp.net": "hse_officer",
+    "000000000007@s.whatsapp.net": "director",
+    "000000000008@s.whatsapp.net": "approver",
+    "000000000009@s.whatsapp.net": "approver",
+    "000000000000-0000000000@g.us": "group_readonly"
+  },
+  "people": {
+    "000000000001@s.whatsapp.net": {"first_name": "OwnerOne", "language": "English"},
+    "000000000002@s.whatsapp.net": {"first_name": "OwnerTwo", "language": "English"},
+    "000000000004@s.whatsapp.net": {"first_name": "Storekeeper", "language": "Arabic"}
+  },
+  "profiles": {
+    "_note": "Both paths must be OUTSIDE the repo (a path inside it is refused). role_timeout_s overrides claude_timeout_s per role.",
+    "paths": {
+      "profiles": "../zevbot-state/profiles",
+      "banned": "../zevbot-state/banned_phrases.txt"
+    },
+    "role_timeout_s": {"site": 120}
+  },
+  "panel": {
+    "_note": "Local control panel, 127.0.0.1 only. state_dir (password hash, backups, audit log) must be OUTSIDE the repo. See docs/PANEL.md.",
+    "port": 8095,
+    "state_dir": "../zevbot-state/panel"
+  },
+  "_default_role_note": "Role of an allowed sender that has no entry in roles. director = may chat (general mode answers it; project mode: read-only questions). viewer = silent. Never owner / admin.",
+  "default_role": "director",
+  "SEND_ENABLED": false,
+  "DRY_RUN": true,
+  "bridge": {"host": "127.0.0.1", "port": 8080},
+  "bridge_data_dir": "bridge_data",
+  "max_message_age_s": 600,
+  "rate_limit": {"max": 20, "window_s": 60, "per_recipient_max": 10, "per_recipient_window_s": 60},
+  "daily_cap": 100,
+  "held_max_age_s": 1800,
+  "cap_notice": {"enabled": true},
+  "send_pacing_s": [1.0, 3.0],
+  "max_reply_chars": 1500,
+  "claude_timeout_s": 90,
+  "linked_recheck_s": 300,
+  "history_turns": 10,
+  "unavailable_note": true,
+  "text_only_note": true,
+  "paths": {
+    "company_facts": "../zevbot-data/company_facts.md",
+    "expiry_register": "../zevbot-data/expiry_register.csv",
+    "employees": "../zevbot-data/employees.csv",
+    "outbox_dir": "../zevbot-state/outbox",
+    "master_logs": "../zevbot-data/master_logs.xlsx",
+    "gmail_index": "../zevbot-data/gmail_index.sqlite",
+    "dc_discrepancies": "../zevbot-state/dc/discrepancies.sqlite",
+    "work_dir": "../zevbot-state/work",
+    "out_dir": "../zevbot-state/files_out"
+  },
+  "media": {
+    "_note": "Inbound photos (jpg/jpeg/png/webp), PDFs and voice notes (ogg/opus); video ignored. work_dir must be outside the repo. Caps never exceed the bridge's 20 MiB inline download limit. capture_group: exactly ONE group id, read-only capture (empty = off).",
+    "enabled": false,
+    "album_window_s": 60, "gatepass_album_s": 3, "gatepass_photo_wait_s": 9,
+    "capture_group": "",
+    "max_bytes": {"image": 10485760, "document": 20971520, "audio": 16777216},
+    "extensions": {"image": ["jpg", "jpeg", "png", "webp"], "document": ["pdf"], "audio": ["ogg", "opus"]}
+  },
+  "jobs": {
+    "_note": "Durable job worker. Messages received while the bot was down are processed within missed_hard_limit_days; older ones get one short note.",
+    "timeout_s": 90,
+    "attachment_timeout_s": 300,
+    "timeout_grace_s": 30,
+    "ack_after_s": 20,
+    "ack_media_after_s": 20,
+    "ack_min_interval_s": 120,
+    "max_concurrency": 2,
+    "catchup_minutes": 15,
+    "catchup_batch_gap_s": 300,
+    "catchup_settle_s": 10,
+    "late_reply_after_minutes": 60,
+    "missed_hard_limit_days": 14,
+    "too_old_notice_interval_hours": 24,
+    "gap_scan_interval_s": 60,
+    "gap_scan_limit": 500,
+    "heartbeat_s": 30,
+    "approver_roles": ["approver"],
+    "max_files_per_reply": 3
+  },
+  "router": {
+    "_note": "Intent router, see docs/ROUTER.md. log_path: JSONL of every routing decision, OUTSIDE Git (default: next to the pilot state). log_text false = no message text in the log. model: the cheap claude -p used only for ambiguous messages (owner's subscription).",
+    "log_path": "../zevbot-state/router.jsonl",
+    "log_text": false,
+    "model": "haiku",
+    "timeout_s": 25,
+    "min_confidence": 0.6
+  },
+  "responder": {
+    "_note": "Chat replies run on the owner's Claude subscription with this model: sonnet (default), haiku, opus or a claude-... id. An invalid value falls back to sonnet. Other claude -p calls keep their own model setting.",
+    "model": "sonnet"
+  },
+  "local_brain": {
+    "_note": "Local understanding layer (zevbot/brain/local.py, bench/brain/RESULTS.md): Ollama qwen3.5:4b reads an ambiguous text message and returns structured fields only, so Claude is asked less. OFF by default. Any failure falls back to the Claude classifier. Needs Ollama on 127.0.0.1:11434 with the model pulled.",
+    "enabled": false,
+    "model": "qwen3.5:4b",
+    "timeout_s": 6,
+    "keep_alive": "10m"
+  },
+  "brain": {
+    "_note": "Knowledge vault (zevbot/brain/vault.py, recall.py): cited notes built from the owner's skills, MASTER LOGS and the mail index. When vault.enabled is true the local model gets the top notes as marked reference DATA before its question; it never changes who may send or approve. OFF by default. Build with: python -m zevbot.brain.vault build",
+    "vault": {"enabled": false, "k": 3, "max_chars": 1200, "mask_freemail": true},
+    "_lessons_note": "Correction and lesson bank (zevbot/brain/lessons.py, docs/BRAIN_LESSONS.md): an owner or admin correcting a document control answer, a file or a cover sheet leaves one masked line in <brain dir>/lessons.jsonl. Silent, sends nothing. OFF by default.",
+    "lessons": {"enabled": false}
+  },
+  "voice": {
+    "_note": "Voice notes (docs/VOICE.md): transcribed locally with faster-whisper and then handled exactly like typed text, for allowed senders only. Needs media.enabled. Off by default. The model must already be in the local cache (allow_download true lets the bot fetch it once). device: auto = CUDA when it works, else CPU int8. The model is unloaded after idle_unload_s so the GPU is free. engine: faster-whisper (default, the model above) or whisper-turbo (large-v3-turbo from the LOCAL folder turbo_model, GPU int8_float16, loudness-normalised, language restricted to en/ar, beam 5, English-only vocabulary hint; any load / CUDA / run error, no CUDA, or less than min_free_vram_mb of free GPU memory falls back to the model above on the CPU, so the local LLM is never pushed out). The turbo engine has its own confidence bars (turbo_min_confidence, turbo_desk_min_confidence; beam 5 and the forced language raise the score), set from the 24 Nov bench. Never downloads at run time.",
+    "enabled": false,
+    "engine": "faster-whisper",
+    "model": "small",
+    "device": "auto",
+    "max_seconds": 180,
+    "time_budget_s": 45,
+    "idle_unload_s": 300,
+    "min_confidence": 0.25,
+    "desk_min_confidence": 0.45,
+    "turbo_min_confidence": 0.45,
+    "turbo_desk_min_confidence": 0.6,
+    "language": null,
+    "allow_download": false
+  },
+  "inbox": {
+    "db_path": "../zevbot-state/inbox.db",
+    "bridge_messages_db": "bridge_data/store/messages.db"
+  },
+  "files": {
+    "_note": "Outbound files: must live under paths.out_dir/<recipient key>/. approver = PDF only, approvals engine only; scheduled = scheduler only. Recipients of those classes must ALSO be in allowed_recipients.",
+    "delivery_timeout_s": 60,
+    "enabled": false,
+    "request_roots": [],
+    "_request_note": "File requests (zevbot/filereq.py): owner/admin only; enabled must be true and request_roots absolute folders outside the repo and state folders, only ever read. A copy is sent (class request, origin files).",
+    "request": {"extensions": ["pdf", "xlsx", "xlsm", "xls", "docx", "doc", "dwg", "jpg", "jpeg", "png", "zip"], "max_bytes": 67108864},
+    "reply": {"extensions": ["pdf", "docx", "xlsx", "jpg", "png"], "max_bytes": 16777216},
+    "approver": {"extensions": ["pdf"], "max_bytes": 16777216, "recipients": ["000000000001@s.whatsapp.net", "000000000002@s.whatsapp.net", "000000000008@s.whatsapp.net", "000000000009@s.whatsapp.net"], "_note": "approvals engine only: CM, RE and the owners (owner notes, held/rejected passes)"},
+    "scheduled": {"extensions": ["docx", "pdf"], "max_bytes": 16777216, "recipients": []}
+  },
+  "transmittals": {
+    "_note": "Cover sheets on WhatsApp (zevbot/transmittals.py): owner/admin only, served only from dir (default: next to paths.gmail_index). local_roots are read by the DCSync round (python -m zevbot.transmittals sync); enabled false turns it off. model: the small model the Gmail fetch child runs on (default haiku).",
+    "enabled": false, "dir": "", "local_roots": [], "gmail_fetch": false, "mail_cap": 20, "model": "haiku"
+  },
+  "mail_files": {
+    "_note": "Email attachments on WhatsApp (zevbot/mailfiles.py, docs/MAIL_FILES.md): owner/admin only; OFF unless enabled is exactly true. The local Gmail index (paths.gmail_index) is searched first; only the one exact message is fetched, and only when transmittals.gmail_fetch is true (same gate and subscription child as the cover sheet fetch). dir: the attachment cache (default: next to paths.gmail_index, outside Git). senders: first names / words -> sender domains, because the index holds no display names. max_files per request, timeout_s for the Gmail child, tz_hours for date words (Dubai = 4).",
+    "enabled": false, "dir": "", "senders": {}, "max_files": 6, "timeout_s": 90, "tz_hours": 4
+  },
+  "mail": {
+    "_note": "Mail source for the mail module (docs/MAIL_IMAP.md). Needs mail_files.enabled (off here) and the schedule you install yourself. The password is NEVER written here: set the environment variable ZEVBOT_IMAP_PASSWORD (or store it in the OS keyring: python -m keyring set zevbot-imap <username>). Check the login with: python -m zevbot.connectors.mail_imap check --config config.local.json. Do not copy this block into an existing install that uses the Gmail connector.",
+    "connector": "imap",
+    "imap": {"host": "", "port": 993, "ssl": true, "username": "", "folders": ["INBOX"], "since_days": 90}
+  },
+  "dc": {
+    "corrections": {"enabled": false},
+    "_note": "Document Control lookup (admin only). Paths above are placeholders; see docs/DC.md.",
+    "check_seconds": 600,
+    "gmail_max_age_hours": 48,
+    "followup_ttl_minutes": 30,
+    "synonyms": {"artificial grass": ["artificial turf", "synthetic grass"], "quillcell": ["quill cell", "quillcells"]}
+  },
+  "gatepass": {
+    "_note": "Gate pass engine (unsigned drafts only). OFF here (enabled false); project mode only. All paths are placeholders OUTSIDE Git; see docs/GATEPASS.md.",
+    "enabled": false,
+    "registry_dir": "../zevbot-data/gatepass/registry",
+    "cards_dir": "../zevbot-data/gatepass/cards",
+    "out_dir": "../zevbot-state/gatepass/drafts",
+    "work_dir": "../zevbot-state/gatepass/work",
+    "ledger_path": "../zevbot-state/gatepass/ledger.json",
+    "number_start": null,
+    "number_block": 10000,
+    "legacy_counter_last": null,
+    "legacy_reserve": 1000,
+    "number_prefix": "GP-",
+    "expired_policy": "warn",
+    "expiry_soon_days": 30,
+    "ocr_min_confidence": 0.55,
+    "card_plate_min_confidence": 0.85,
+    "default_reason": "FINISH AGREEMENT",
+    "contractor_name": "<CONTRACTOR NAME>",
+    "scope_of_works": "<SCOPE OF WORKS>",
+    "coordinator_name": "<GATE PASS COORDINATOR NAME>",
+    "consultant_name": "<CONSULTANT NAME>",
+    "applied_by": "<ACCESS PASS APPLICANT NAME>",
+    "brand_left_text": "NORTHGATE",
+    "brand_right_text": "harbourview",
+    "logo_left": "",
+    "logo_right": "",
+    "max_photo_mb": 25,
+    "status_limit": 10,
+    "request_idle_minutes": 30,
+    "smart_read": {
+      "_note": "Draft first, ask once (docs/GATEPASS.md, Smart read). OFF by default: nothing else changes until enabled is true. Claude on the subscription reads every photo + the text once; the local reader is the offline fallback.",
+      "enabled": false,
+      "engine": "claude",
+      "model": "sonnet",
+      "timeout_s": null,
+      "ocr_prepass": true,
+      "lessons": true,
+      "lessons_n": 3
+    }
+  },
+  "approvals": {
+    "_note": "Gate pass CM/RE approval flow, see docs/APPROVALS.md. Placeholder ids only. Signature and stamp images live OUTSIDE Git and are read only by the stamper.",
+    "enabled": false,
+    "store_dir": "../zevbot-state/approvals",
+    "drafts_dir": "",
+    "signatures_dir": "../zevbot-secure/signatures",
+    "stamp_image": "company_stamp.png",
+    "mode": "test",
+    "cm_jid": "000000000001@s.whatsapp.net",
+    "re_jid": "000000000002@s.whatsapp.net",
+    "approvers": {
+      "cm": {"jids": ["000000000008@s.whatsapp.net"], "name": "CM", "first_name_ar": "<CM first name in Arabic>", "signature_file": "cm.png"},
+      "re": {"jids": ["000000000009@s.whatsapp.net"], "name": "RE", "first_name_ar": "<RE first name in Arabic>", "signature_file": "re.png"}
+    },
+    "owners": ["000000000001@s.whatsapp.net", "000000000002@s.whatsapp.net"],
+    "final_to_owners": false,
+    "rejections_to_owners": true,
+    "timers": {"remind_after_h": 2, "owners_after_h": 6, "expire_after_h": 24},
+    "expired_licence_policy": "block",
+    "blocking_docs": ["vehicle_registration", "licence"],
+    "late_reply_window_h": 72,
+    "require_sidecar": true,
+    "self_approval_window_s": 0
+  },
+  "closeouts": {
+    "_note": "HSE closeout tracker (docs/CLOSEOUTS.md). The commands (add SOR / close / list open) need no setting. The reminder run is OFF and has NO recipients: sending to anyone needs the owner's written OK; recipients must also be in allowed_recipients.",
+    "reminders_enabled": false,
+    "reminder_jids": [],
+    "reminder_time": "09:00",
+    "reminder_every_days": 3,
+    "language": "en",
+    "max_items": 12,
+    "max_late_hours": 12
+  },
+  "digest": {
+    "_note": "Morning submittal digest to the owner (docs/PHASE2_SUBMITTALS.md). Off until enabled is true. One message a day at `time` (Dubai), only when something changed; goes through the outbox (daily cap, pacing). Sent late once if the PC was off, up to max_late_hours after `time`. It goes to owner_jid only (no other recipient can be set); owner_jid must be in allowed_recipients.",
+    "enabled": false,
+    "time": "07:30",
+    "overdue_days": 14,
+    "max_late_hours": 12,
+    "language": "en",
+    "min_cap_headroom": 5
+  },
+  "file_index": {
+    "_note": "Complete file index (zevbot/fileindex.py, python -m zevbot.fileindex crawl|hash|status|lookup; design: index first, then the live search). Crawls transmittals.server_roots only inside hours (the office server is off at night); a small store next to paths.gmail_index (dir, default <that folder>/fileindex). store_dir: where downloaded mail attachments live (the big drive, never C:). mail_attachments: after a good mail fetch the autosync round lists and downloads recent mail attachments (a few claude -p runs, paced). enabled false turns the index off: every lookup is the live search again.",
+    "enabled": false, "store_dir": "E:\\zevbot-data\\files", "hours": "07:00-19:00", "mail_attachments": false
+  },
+  "dc_sync": {
+    "_note": "Automatic Document Control sync (scripts/dc_autosync.ps1, task ZevBot-DCSync, docs/DC_DATA.md). MASTER LOGS + indexes every run; mail via claude -p on the subscription at most every mail_every_hours inside window (Dubai), or after the PC wakes. gmail_server = the Gmail connector in tool-name form (claude mcp list shows 'claude.ai Gmail' -> claude_ai_Gmail).",
+    "gmail_server": "claude_ai_Gmail",
+    "mail_every_hours": 4,
+    "window": "07:00-19:00",
+    "fetch_timeout_s": 900,
+    "wake_gap_minutes": 45
+  },
+  "hse": {
+    "_note": "Phase 5 F3 (docs/HSE_NOISE.md): noise day / night reports for owner, admin and hse roles in a direct chat. Templates are client forms: <dir>/templates/noise_day_base.docx and noise_night_base.docx, never in Git. next_number has no default: without it no report is numbered or built.",
+    "noise": {"enabled": false, "dir": "../zevbot-state/hse", "next_number": {"day": null, "night": null},
+              "limit_day_db": null, "limit_night_db": null}
+  },
+  "codes": {
+    "_note": "Login / verification codes (zevbot/codes.py): OWNER-role senders only, typed only (never a voice note), direct chat only; everyone else gets the refusal card; passwords are never fetched. OFF unless enabled is exactly true. The code is read from the last window_minutes of Gmail by a read-only claude -p child (model, gmail_server), found with a strict regex in code, sent only to the asking owner, never stored or logged. max_per_hour per owner. A request older than max_request_age_minutes (a catch-up replay) is not served.",
+    "enabled": false, "max_per_hour": 3, "window_minutes": 30, "max_request_age_minutes": 3, "gmail_server": "claude_ai_Gmail", "model": "haiku", "timeout_s": 90
+  },
+  "gmail": {
+    "_note": "text_codes: read the consultant's code from a return-mail subject (exact template only, see zevbot/dc/mailcode.py). Off: on the real mailbox no subject carries one, so MASTER LOGS is the only code source.",
+    "text_codes": false
+  },
+  "agent": {
+    "_note": "Claude-first agent, step 1 = SHADOW MODE (zevbot/agent.py, docs/AGENT.md). shadow true: for every owner / admin text message, AFTER the normal path has answered, a background Claude turn (the owner's subscription) decides what it would do with read-only tools and writes ../zevbot-state/agent/shadow.jsonl (metadata only) plus a private 7-day review cache. It never sends anything. Report: python -m zevbot.agent report.",
+    "shadow": false, "model": "sonnet", "timeout_s": 150, "max_per_hour": 15, "min_gap_s": 20, "backoff_min": 30,
+    "_actions_note": "Step 2 = ACTION TOOLS behind gates. actions: off | shadow | live (default off). shadow (needs shadow true): the agent's plan goes through the gates and is recorded with whether it matched the fixed rules, nothing is executed. live: for the roles in actions_roles the agent acts through the fixed rules' own send / page count / watch paths (a multi-item send is first confirmed with YES; a gate pass is handed to the existing gate pass flow); anything it does not act on goes to the fixed rules.",
+    "actions": "off", "actions_roles": ["owner", "admin"], "actions_per_sender_hour": 12, "actions_confirm_s": 600, "actions_timeout_s": 30, "actions_exact_first": true,
+    "project_facts": "the Northgate Builders document control team on the Harbour View 3105 project (the consultant is KESTREL)"
+  }
+}

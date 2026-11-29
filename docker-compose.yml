@@ -1,0 +1,42 @@
+# Zev Bot on Linux (also works on Docker Desktop). See docs/DOCKER.md.
+#   docker compose build
+#   docker compose run --rm zevbot setup                 write the config (asks a few questions)
+#   docker compose run --rm zevbot claude auth login     sign in to YOUR Claude subscription, once
+#   docker compose run --rm zevbot pair                  scan the WhatsApp QR code, once
+#   docker compose up -d
+# Nothing is published except the optional panel, and that only on the host's 127.0.0.1. The bridge port is never
+# published: the bridge and the bot share this one container and the bridge listens on 127.0.0.1 inside it.
+services:
+  zevbot:
+    build: .
+    image: zevbot:local
+    container_name: zevbot
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      # 1 = also start the local control panel (browse to http://127.0.0.1:8095). Off by default.
+      ZEVBOT_PANEL: "${ZEVBOT_PANEL:-0}"
+      # 1 = the kill switch: the bot refuses to start / answer. Leave unset normally.
+      ZEVBOT_KILL: "${ZEVBOT_KILL:-0}"
+      # The mail module's password (docs/MAIL_IMAP.md). Set it in your shell or an .env file, never in config.local.json.
+      ZEVBOT_IMAP_PASSWORD: "${ZEVBOT_IMAP_PASSWORD:-}"
+    ports:
+      - "127.0.0.1:8095:8096"       # panel only; host loopback only. Keep 8095 on both sides of panel.port.
+    volumes:
+      - ./docker-config:/app/config            # config.local.json (host-editable; Linux: sudo chown 10001:10001 docker-config)
+      - zevbot-bridge:/app/zevbot/bridge_data  # the WhatsApp session (the QR is scanned once)
+      - zevbot-state:/app/zevbot-state         # inbox, history, panel state, outbox
+      - zevbot-data:/app/zevbot-data           # data folders the paths in the config point to
+      - zevbot-out:/app/zevbot/out             # dry-run log and generated files
+      - zevbot-home:/home/zevbot               # the claude CLI login (~/.claude, ~/.claude.json)
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  zevbot-bridge:
+  zevbot-state:
+  zevbot-data:
+  zevbot-out:
+  zevbot-home:

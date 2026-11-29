@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-16"?>
+<!-- DEFINITION ONLY - NOT INSTALLED. The coordinator installs it after the owner approves:
+     schtasks /Create /TN "zevbot-vault-nightly" /XML scripts\vault_nightly.task.xml
+     Edit the two paths first (repo checkout + python). Dry run first: python scripts\vault_nightly.py --dry-run -->
+<Task version="1.4" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
+  <RegistrationInfo><Description>Rebuild the zevbot knowledge vault (incremental, read-only sources)</Description></RegistrationInfo>
+  <Triggers><CalendarTrigger><StartBoundary>2026-01-01T03:30:00</StartBoundary><ScheduleByDay><DaysInterval>1</DaysInterval></ScheduleByDay></CalendarTrigger></Triggers>
+  <Settings><StartWhenAvailable>true</StartWhenAvailable><ExecutionTimeLimit>PT30M</ExecutionTimeLimit><MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy></Settings>
+  <Actions Context="Author"><Exec>
+    <Command>python</Command>
+    <Arguments>scripts\vault_nightly.py</Arguments>
+    <WorkingDirectory>REPLACE_WITH_CHECKOUT_FOLDER</WorkingDirectory>
+  </Exec></Actions>
+</Task>

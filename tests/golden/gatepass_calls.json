@@ -1,0 +1,1172 @@
+{
+ "cards": [
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 1
+    },
+    "gp_read": ""
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 1
+    },
+    "gp_read": "DUBAI-A-45678",
+    "plate": "DUBAI A 45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 1
+    },
+    "gp_read": "DUBAI-A-45678",
+    "read_plate": "DUBAI-A-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 1
+    },
+    "gp_read": "DUBAI-A-45678"
+   },
+   "key": "plate_confirm",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 1
+    },
+    "gp_read": "DUBAI-T-1050"
+   },
+   "key": "plate_confirm",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 1
+    }
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "",
+    "plate": "DUBAI A 45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "",
+    "plate": "عجمان B 91234"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": ""
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "45678"
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "A-45678",
+    "plate": "ABU DHABI A-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "A-45678"
+   },
+   "key": "plate_emirate",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "ABU DHABI-50-12345",
+    "read_plate": "ABU DHABI-50-12345"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "AJMAN-91234",
+    "read_plate": "AJMAN-91234"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "AJMAN-B-91234",
+    "read_plate": "AJMAN-B-91234"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "AJMAN-B-91234",
+    "read_plate": "AJMAN-B-91234"
+   },
+   "key": "vehicle",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "AJMAN-B-91234"
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "DUBAI-4533",
+    "read_plate": "DUBAI-4533"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "DUBAI-45678",
+    "read_plate": "DUBAI-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "DUBAI-90011"
+   },
+   "key": "plate_pick",
+   "kw": {
+    "opts": [
+     "DUBAI M 90010",
+     "DUBAI Z 90001",
+     "DUBAI 90003"
+    ]
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "DUBAI-A-45678",
+    "plate": "DUBAI A 45679"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "DUBAI-A-45678",
+    "read_plate": "DUBAI-A-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "DUBAI-A-45678",
+    "read_plate": "DUBAI-A-45678"
+   },
+   "key": "vehicle",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "FUJAIRAH-5432",
+    "read_plate": "FUJAIRAH-5432"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "RAK-K-30011",
+    "read_plate": "RAK-K-30011"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "SHARJAH-3-55158",
+    "read_plate": "SHARJAH-3-55158"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "SHARJAH-55158",
+    "read_plate": "SHARJAH-55158"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "T-105",
+    "read_plate": "DUBAI-A-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    },
+    "gp_read": "UAQ-A-1234",
+    "read_plate": "UAQ-A-1234"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 2
+    }
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 0,
+     "photos": 4
+    },
+    "gp_read": "DUBAI-A-45678",
+    "read_plate": "DUBAI-A-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 2
+    },
+    "gp_read": "",
+    "read_plate": "SHARJAH-C-67890"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 2
+    },
+    "gp_read": ""
+   },
+   "key": "plate_unread",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "40404",
+    "read_plate": "DUBAI-D-40404"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-45678",
+    "plate": "AJMAN-B-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-45678",
+    "plate": "DUBAI-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-A-11111",
+    "plate": "DUBAI A 11111"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-A-11111",
+    "plate": "DUBAI-A-22222"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-B-45678",
+    "plate": "DUBAI-B-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 0,
+     "mulkiya": 1,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-B-45678",
+    "plate": "DUBAI-C-45678"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 1,
+     "mulkiya": 0,
+     "photos": 3
+    },
+    "gp_read": "90003"
+   },
+   "key": "plate_pick",
+   "kw": {
+    "opts": [
+     "DUBAI-90003",
+     "SHARJAH-90003"
+    ]
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 1,
+     "mulkiya": 0,
+     "photos": 3
+    },
+    "gp_read": "DUBAI-Z-90001"
+   },
+   "key": "plate_pick",
+   "kw": {
+    "opts": [
+     "DUBAI-Z-90001",
+     "SHARJAH-7-90002"
+    ]
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 1,
+     "mulkiya": 1,
+     "photos": 4
+    },
+    "gp_read": "AJMAN-91234",
+    "read_plate": "AJMAN-B-91234"
+   },
+   "key": "driver",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 2,
+     "mulkiya": 1,
+     "photos": 5
+    },
+    "gp_read": "DUBAI-A-45678"
+   },
+   "key": "driver_pick",
+   "kw": {
+    "opts": [
+     "YANKEE NEWDRIVER SECOND",
+     "ZULU OTHER PERSON"
+    ]
+   }
+  },
+  {
+   "d": {
+    "gp_checked": {
+     "id": 3,
+     "mulkiya": 1,
+     "photos": 6
+    },
+    "gp_read": "DUBAI-A-45678"
+   },
+   "key": "driver_pick",
+   "kw": {
+    "opts": [
+     "ZULU LICENCE HOLDER",
+     "XRAY OTHER LICENCE"
+    ]
+   }
+  },
+  {
+   "d": {},
+   "key": "cancelled",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "driver_range",
+   "kw": {
+    "n": 2
+   }
+  },
+  {
+   "d": {},
+   "key": "edit_not_found",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "edit_unclear",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "edit_what",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "expired",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "material",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {},
+   "key": "mode",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "photos",
+   "kw": {
+    "opts": []
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "AJMAN-A-45678",
+    "kind": "photos",
+    "listed": "DUBAI-A-45678"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "AJMAN-B-45678",
+    "kind": "card",
+    "listed": "DUBAI-B-45678"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "DUBAI-45678",
+    "kind": "card",
+    "listed": "AJMAN-B-45678"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "DUBAI-A-11111",
+    "kind": "card",
+    "listed": "DUBAI-A-22222"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "DUBAI-A-22222",
+    "kind": "photos",
+    "listed": "DUBAI-A-11111"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "DUBAI-A-45678",
+    "kind": "card",
+    "listed": "AJMAN-B-11111"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "DUBAI-B-33333",
+    "kind": "photos",
+    "listed": "DUBAI-A-11111"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "DUBAI-B-45678",
+    "kind": "card",
+    "listed": "DUBAI-C-45678"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "SHARJAH-7-90002",
+    "kind": "register",
+    "listed": "DUBAI-Z-90001"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_conflict",
+   "kw": {
+    "found": "SHARJAH-90001",
+    "kind": "register",
+    "listed": "DUBAI-Z-90001"
+   }
+  },
+  {
+   "d": {},
+   "key": "plate_range",
+   "kw": {
+    "n": 3
+   }
+  },
+  {
+   "d": {},
+   "key": "preparing",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "renamed",
+   "kw": {}
+  },
+  {
+   "d": {},
+   "key": "which",
+   "kw": {
+    "passes": "TEST-4",
+    "plate": "DUBAI-A-45678"
+   }
+  },
+  {
+   "d": {},
+   "key": "working",
+   "kw": {}
+  }
+ ],
+ "drafts": [
+  {
+   "info": {
+    "checks": [
+     "driver_missing"
+    ],
+    "missing": [
+     "material",
+     "plate"
+    ],
+    "offline": true
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_photo"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Steel Bars: 40"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Tipper Truck"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle",
+     "driver_missing"
+    ],
+    "items": [
+     "Pickup: 1"
+    ],
+    "offline": true,
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Pickup"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "ALPHA TESTER",
+    "items": [
+     "Test Truck: 1"
+    ],
+    "plate": "DUBAI-Z-90001",
+    "vehicle": "Test Truck"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "missing": [
+     "plate"
+    ],
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-12345",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "set_plate"
+   ]
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-12345",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "add_photo"
+   ]
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "set_plate"
+   ]
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-5",
+   "n": "5",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Flatbed: 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "flatbed"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "set_vtype"
+   ]
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Flatbed: 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "flatbed"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "swap_photos"
+   ]
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "YANKEE READER",
+    "items": [
+     "Flatbed: 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "flatbed"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "checks": [
+     "item_vehicle"
+    ],
+    "driver": "ZULU LOWBED",
+    "items": [
+     "Excavator (Hyundai R220LC-7): 1"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "driver": "YANKEE READER",
+    "items": [
+     "Compressors: 2"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "set_material"
+   ]
+  },
+  {
+   "info": {
+    "driver": "YANKEE READER",
+    "items": [
+     "Compressors: 2"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "driver": "YANKEE READER",
+    "items": [
+     "Compressors: 3"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Pickup"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  },
+  {
+   "info": {
+    "driver": "ZULU TESTER",
+    "items": [
+     "Compressors: 2"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": [
+    "set_driver"
+   ]
+  },
+  {
+   "info": {
+    "driver": "ZULU TESTER",
+    "items": [
+     "Compressors: 2"
+    ],
+    "plate": "DUBAI-C-54321",
+    "vehicle": "Excavator (Hyundai R220LC-7)"
+   },
+   "label": "TEST-4",
+   "n": "4",
+   "updated": null
+  }
+ ]
+}

@@ -1,0 +1,799 @@
+{
+  "_comment": "Built-in bot texts. A profile overrides keys in profiles/<name>/messages.json (docs/zevbot/messages.md).",
+  "noise.words.noise": {
+    "en": [
+      "noise"
+    ]
+  },
+  "noise.words.day": {
+    "en": [
+      "day"
+    ]
+  },
+  "noise.words.night": {
+    "en": [
+      "night"
+    ]
+  },
+  "noise.words.report": {
+    "en": [
+      "report"
+    ]
+  },
+  "noise.words.for": {
+    "en": [
+      "for"
+    ]
+  },
+  "noise.words.today": {
+    "en": [
+      "today",
+      "tonight"
+    ]
+  },
+  "noise.words.yesterday": {
+    "en": [
+      "yesterday",
+      "last night"
+    ]
+  },
+  "noise.kind.day": {
+    "en": "day"
+  },
+  "noise.kind.night": {
+    "en": "night"
+  },
+  "noise.kind_title.day": {
+    "en": "Day"
+  },
+  "noise.kind_title.night": {
+    "en": "Night"
+  },
+  "noise.reply.sunday_night": {
+    "en": "No noise report for a Sunday night (no work, no report number)."
+  },
+  "noise.reply.sunday": {
+    "en": "No noise report for a Sunday: Sunday has no report number."
+  },
+  "noise.reply.next_number_missing": {
+    "en": "I can't number this report: the starting report number is not set (hse.noise.next_number). Please ask the owner to set it."
+  },
+  "noise.reply.before_last": {
+    "en": "I can't number a report dated before the last one I numbered. Please fill that one in by hand."
+  },
+  "noise.reply.date": {
+    "en": "Which date? Send for example: noise night 16/11 or noise day 2026-11-16."
+  },
+  "noise.reply.no_photos": {
+    "en": "I have no meter photos with a readable time from you for that {kind} ({span}). Send the meter photos here first, then: noise {kind} {date}."
+  },
+  "noise.reply.too_few": {
+    "en": "Only {n} meter photo with a readable time for that {kind}: not enough for a report (at least 3). Send the rest, then ask again."
+  },
+  "noise.reply.template": {
+    "en": "The noise report form looks different from what I expect, so I did not fill it. The owner is told."
+  },
+  "noise.reply.failed": {
+    "en": "I couldn't build the noise report. The owner is told."
+  },
+  "noise.reply.send_failed": {
+    "en": "I built the noise report but could not send the file. The owner is told."
+  },
+  "noise.caption.head": {
+    "en": "{kind} noise report {span}{number}."
+  },
+  "noise.caption.number": {
+    "en": ", No. {number}"
+  },
+  "noise.caption.empty": {
+    "en": "No meter photo for {slots} (left empty)."
+  },
+  "noise.caption.no_slot": {
+    "en": "{count} at {times} (no slot for that hour)"
+  },
+  "noise.caption.extra": {
+    "en": "{count} more in an hour already filled"
+  },
+  "noise.caption.unreadable": {
+    "en": "{count} with no readable time on the photo"
+  },
+  "noise.caption.outside": {
+    "en": "{count} timed outside this report"
+  },
+  "noise.caption.not_used": {
+    "en": "Not used: {notes}."
+  },
+  "noise.caption.outside_slot_label": {
+    "en": "{time} (not in a slot)"
+  },
+  "noise.caption.over_item": {
+    "en": "{label} ({value:g} dB, limit {limit:g})"
+  },
+  "noise.caption.yes": {
+    "en": "Exceeded: Yes, over the limit at {items}."
+  },
+  "noise.caption.unread": {
+    "en": "Reading not read for {labels}."
+  },
+  "noise.caption.limit_missing": {
+    "en": "A limit is not configured: check the other readings."
+  },
+  "noise.caption.no": {
+    "en": "Exceeded: No ({count} readings, highest {top:g} dB)."
+  },
+  "noise.caption.blank": {
+    "en": "Exceeded? not filled: confirm before signing{why}."
+  },
+  "noise.caption.why_limits": {
+    "en": "limits not configured"
+  },
+  "noise.caption.why_unread": {
+    "en": "reading not read for {labels}"
+  },
+  "closeout.error": {
+    "en": "I could not save that just now. Please send it again.",
+    "ar": "تعذر حفظ ذلك الآن. أرسله مرة أخرى."
+  },
+  "closeout.added": {
+    "en": "Added {kind} *{ref}*. Due {due} ({span}).",
+    "ar": "تمت إضافة {kind} *{ref}*. الموعد: {due} ({span})."
+  },
+  "closeout.added_sor_tail": {
+    "en": "It becomes an NCR if it is not closed by then.",
+    "ar": "وإذا لم يُغلق قبلها يتحول إلى NCR."
+  },
+  "closeout.span.days.one": {
+    "en": "{n} working day",
+    "ar": "يوم عمل واحد"
+  },
+  "closeout.span.days.two": {
+    "en": "{n} working days",
+    "ar": "يومي عمل"
+  },
+  "closeout.span.days.few": {
+    "en": "{n} working days",
+    "ar": "{n} أيام عمل"
+  },
+  "closeout.span.days.many": {
+    "en": "{n} working days",
+    "ar": "{n} يوم عمل"
+  },
+  "closeout.span.hours.one": {
+    "en": "{n} h",
+    "ar": "ساعة واحدة"
+  },
+  "closeout.span.hours.two": {
+    "en": "{n} h",
+    "ar": "ساعتين"
+  },
+  "closeout.span.hours.few": {
+    "en": "{n} h",
+    "ar": "{n} ساعات"
+  },
+  "closeout.span.hours.many": {
+    "en": "{n} h",
+    "ar": "{n} ساعة"
+  },
+  "closeout.exists": {
+    "en": "*{ref}* is already open ({kind}), due {due}.",
+    "ar": "*{ref}* مفتوح بالفعل ({kind})، الموعد {due}."
+  },
+  "closeout.closed": {
+    "en": "Closed *{ref}*.",
+    "ar": "تم إغلاق *{ref}*."
+  },
+  "closeout.already_closed": {
+    "en": "*{ref}* is already closed.",
+    "ar": "*{ref}* مغلق بالفعل."
+  },
+  "closeout.unknown": {
+    "en": "I have no item *{ref}*. Send “list open” to see them.",
+    "ar": "لا يوجد بند باسم *{ref}*. أرسل «قائمة المفتوحة» لعرض البنود."
+  },
+  "closeout.bad_ref": {
+    "en": "That reference does not look right.",
+    "ar": "رقم المرجع غير صالح."
+  },
+  "closeout.list_empty": {
+    "en": "No open items.",
+    "ar": "لا توجد بنود مفتوحة."
+  },
+  "closeout.list_head": {
+    "en": "Open items ({count}):",
+    "ar": "البنود المفتوحة ({count}):"
+  },
+  "closeout.overdue": {
+    "en": "overdue",
+    "ar": "متأخر"
+  },
+  "closeout.overdue_days": {
+    "en": "overdue {days} d",
+    "ar": "متأخر {days} ي"
+  },
+  "closeout.reminder_head": {
+    "en": "Reminder: open closeout items",
+    "ar": "تذكير: بنود الإغلاق المفتوحة"
+  },
+  "gatepass.card.preparing.head": {
+    "en": "Preparing your gate pass",
+    "ar": "جاري تجهيز تصريح البوابة"
+  },
+  "gatepass.card.preparing.foot": {
+    "en": "Reading the photos and the register. One moment.",
+    "ar": "أقرأ الصور والسجل. لحظة من فضلك."
+  },
+  "gatepass.card.working.head": {
+    "en": "Working on it",
+    "ar": "جاري العمل عليه"
+  },
+  "gatepass.card.working.foot": {
+    "en": "Reading the photos. Your draft follows.",
+    "ar": "أقرأ الصور. المسودة ستصلك قريباً."
+  },
+  "gatepass.card.material.head": {
+    "en": "Material needed",
+    "ar": "المواد مطلوبة"
+  },
+  "gatepass.card.material.foot": {
+    "en": "Send what is leaving and the quantity, e.g. 3 compressors.",
+    "ar": "أرسل ما سيخرج والكمية، مثال: 3 كمبروسر."
+  },
+  "gatepass.card.photos.head": {
+    "en": "Truck photos needed",
+    "ar": "صور الشاحنة مطلوبة"
+  },
+  "gatepass.card.photos.foot": {
+    "en": "Send the truck photos, then the material.",
+    "ar": "أرسل صور الشاحنة ثم المواد."
+  },
+  "gatepass.card.plate.head": {
+    "en": "Plate needed",
+    "ar": "رقم اللوحة مطلوب"
+  },
+  "gatepass.card.plate.foot": {
+    "en": "Send the plate number, e.g. DUBAI A 12345.",
+    "ar": "أرسل رقم اللوحة، مثال: دبي A 12345."
+  },
+  "gatepass.card.plate_unread.head": {
+    "en": "Plate not readable",
+    "ar": "تعذرت قراءة اللوحة"
+  },
+  "gatepass.card.plate_unread.foot": {
+    "en": "Send the plate number, or a closer photo of the plate.",
+    "ar": "أرسل رقم اللوحة، أو صورة أقرب للوحة."
+  },
+  "gatepass.card.plate_emirate.head": {
+    "en": "Emirate needed",
+    "ar": "الإمارة مطلوبة"
+  },
+  "gatepass.card.plate_emirate.foot": {
+    "en": "Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345.",
+    "ar": "أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345."
+  },
+  "gatepass.card.plate_confirm.head": {
+    "en": "Confirm the plate",
+    "ar": "أكّد اللوحة"
+  },
+  "gatepass.card.plate_confirm.foot": {
+    "en": "Reply YES to use it, or send the plate or a second photo.",
+    "ar": "رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية."
+  },
+  "gatepass.card.plate_pick.head": {
+    "en": "Which plate?",
+    "ar": "أي لوحة؟"
+  },
+  "gatepass.card.plate_pick.foot": {
+    "en": "Reply the number, or send the plate.",
+    "ar": "أرسل الرقم، أو أرسل اللوحة."
+  },
+  "gatepass.card.plate_range.head": {
+    "en": "Pick from the list",
+    "ar": "اختر من القائمة"
+  },
+  "gatepass.card.plate_range.foot": {
+    "en": "Reply a number from 1 to {n}, or send the plate.",
+    "ar": "أرسل رقماً من 1 إلى {n}، أو أرسل اللوحة."
+  },
+  "gatepass.card.driver_pick.head": {
+    "en": "Which driver?",
+    "ar": "أي سائق؟"
+  },
+  "gatepass.card.driver_pick.foot": {
+    "en": "Reply the number, or send the driver's name.",
+    "ar": "أرسل الرقم، أو أرسل اسم السائق."
+  },
+  "gatepass.card.driver_range.head": {
+    "en": "Pick from the list",
+    "ar": "اختر من القائمة"
+  },
+  "gatepass.card.driver_range.foot": {
+    "en": "Reply a number from 1 to {n}, or send the driver's name.",
+    "ar": "أرسل رقماً من 1 إلى {n}، أو أرسل اسم السائق."
+  },
+  "gatepass.card.driver.head": {
+    "en": "Driver needed",
+    "ar": "السائق مطلوب"
+  },
+  "gatepass.card.driver.foot": {
+    "en": "Send the driver's name or phone.",
+    "ar": "أرسل اسم السائق أو رقم هاتفه."
+  },
+  "gatepass.card.vehicle.head": {
+    "en": "Vehicle type needed",
+    "ar": "نوع المركبة مطلوب"
+  },
+  "gatepass.card.vehicle.foot": {
+    "en": "Send the vehicle type, e.g. flatbed or pickup.",
+    "ar": "أرسل نوع المركبة، مثال: سطحة أو بيك أب."
+  },
+  "gatepass.card.cancelled.head": {
+    "en": "Gate pass cancelled",
+    "ar": "تم إلغاء طلب التصريح"
+  },
+  "gatepass.card.cancelled.foot": {
+    "en": "Send /gp to start again.",
+    "ar": "أرسل /gp للبدء من جديد."
+  },
+  "gatepass.card.expired.head": {
+    "en": "Gate pass paused",
+    "ar": "تم إيقاف التصريح مؤقتاً"
+  },
+  "gatepass.card.expired.foot": {
+    "en": "Send /gp when you are ready to continue.",
+    "ar": "أرسل /gp عندما تكون جاهزاً للمتابعة."
+  },
+  "gatepass.card.mode.head": {
+    "en": "Gate Pass Mode",
+    "ar": "وضع تصريح البوابة"
+  },
+  "gatepass.card.mode.foot": {
+    "en": "Send the photos and the material to begin.",
+    "ar": "أرسل الصور والمواد للبدء."
+  },
+  "gatepass.card.renamed.head": {
+    "en": "Gate pass command changed",
+    "ar": "تغيّر أمر التصريح"
+  },
+  "gatepass.card.renamed.foot": {
+    "en": "Send /gp to start a gate pass.",
+    "ar": "أرسل /gp لبدء تصريح البوابة."
+  },
+  "gatepass.card.which.head": {
+    "en": "Which one do you mean?",
+    "ar": "أي واحد تقصد؟"
+  },
+  "gatepass.card.which.foot": {
+    "en": "Swipe-reply YES to the card you mean.",
+    "ar": "رد بـ YES على البطاقة التي تقصدها."
+  },
+  "gatepass.card.edit_what.head": {
+    "en": "Edit gate pass",
+    "ar": "تعديل التصريح"
+  },
+  "gatepass.card.edit_what.foot": {
+    "en": "Tell me what to change: material, plate or driver.",
+    "ar": "اكتب ما تريد تغييره: المواد أو اللوحة أو السائق."
+  },
+  "gatepass.card.edit_none.head": {
+    "en": "Nothing to edit",
+    "ar": "لا يوجد ما يُعدَّل"
+  },
+  "gatepass.card.edit_none.foot": {
+    "en": "No pass is waiting for your YES.",
+    "ar": "لا يوجد تصريح بانتظار موافقتك."
+  },
+  "gatepass.card.edit_which.head": {
+    "en": "Which pass?",
+    "ar": "أي تصريح؟"
+  },
+  "gatepass.card.edit_which.foot": {
+    "en": "Reply EDIT {first}.",
+    "ar": "أرسل EDIT {first}."
+  },
+  "gatepass.card.edit_gone.head": {
+    "en": "{label} cannot be edited",
+    "ar": "لا يمكن تعديل {label}"
+  },
+  "gatepass.card.edit_gone.foot": {
+    "en": "It is no longer waiting for your YES.",
+    "ar": "لم يعد بانتظار موافقتك."
+  },
+  "gatepass.card.edit_same.head": {
+    "en": "Nothing changed",
+    "ar": "لم يتغير شيء"
+  },
+  "gatepass.card.edit_same.foot": {
+    "en": "That is already on the pass. Reply YES to send it, or correct it.",
+    "ar": "هذا موجود بالفعل في التصريح. أرسل YES للإرسال، أو صحّحه."
+  },
+  "gatepass.card.which_pass.head": {
+    "en": "Which pass?",
+    "ar": "أي تصريح؟"
+  },
+  "gatepass.card.which_pass.foot": {
+    "en": "Corrections go to the newest draft, {label}. Send EDIT with the number to change another pass.",
+    "ar": "التصحيحات تذهب إلى أحدث مسودة، {label}. أرسل EDIT مع الرقم لتعديل تصريح آخر."
+  },
+  "gatepass.card.edit_unclear.head": {
+    "en": "What should I change?",
+    "ar": "ما الذي تريد تغييره؟"
+  },
+  "gatepass.card.edit_unclear.foot": {
+    "en": "e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali.",
+    "ar": "مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي."
+  },
+  "gatepass.card.edit_not_found.head": {
+    "en": "Not on the material list",
+    "ar": "غير موجود في قائمة المواد"
+  },
+  "gatepass.card.edit_not_found.foot": {
+    "en": "Nothing was changed. Reply with the line to change, e.g. remove 2.",
+    "ar": "لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2."
+  },
+  "gatepass.card.blocked.head": {
+    "en": "Pass not prepared",
+    "ar": "لم يتم تجهيز التصريح"
+  },
+  "gatepass.card.blocked.foot": {
+    "en": "Fix this and send the request again.",
+    "ar": "عالج ذلك ثم أرسل الطلب مرة أخرى."
+  },
+  "gatepass.card.unavailable.head": {
+    "en": "Gate pass not available",
+    "ar": "التصاريح غير متاحة الآن"
+  },
+  "gatepass.card.unavailable.foot": {
+    "en": "Try again later.",
+    "ar": "حاول لاحقاً."
+  },
+  "gatepass.card.approvals_off.head": {
+    "en": "{label} draft ready",
+    "ar": "مسودة {label} جاهزة"
+  },
+  "gatepass.card.approvals_off.foot": {
+    "en": "The draft is saved. Nothing was sent.",
+    "ar": "المسودة محفوظة. لم يُرسل شيء."
+  },
+  "gatepass.card.list_unread.head": {
+    "en": "Items not readable",
+    "ar": "تعذرت قراءة المواد"
+  },
+  "gatepass.card.list_unread.foot": {
+    "en": "Type them, e.g. 3 compressors, 1 cable.",
+    "ar": "اكتبها من فضلك، مثال: 3 كمبروسر، 1 كيبل."
+  },
+  "gatepass.card.plate_conflict.head": {
+    "en": "Plates do not match",
+    "ar": "اللوحات غير متطابقة"
+  },
+  "gatepass.card.plate_conflict.foot": {
+    "en": "Send the plate to use.",
+    "ar": "أرسل اللوحة المعتمدة."
+  },
+  "gatepass.card.material_hint.head": {
+    "en": "Material needed",
+    "ar": "المواد مطلوبة"
+  },
+  "gatepass.card.material_hint.foot": {
+    "en": "Reply with the full list and the quantities.",
+    "ar": "أرسل القائمة الكاملة مع الكميات."
+  },
+  "gatepass.label.checked": {
+    "en": "Checked",
+    "ar": "تم فحص"
+  },
+  "gatepass.label.read": {
+    "en": "Read",
+    "ar": "المقروء"
+  },
+  "gatepass.label.plate": {
+    "en": "Plate",
+    "ar": "اللوحة"
+  },
+  "gatepass.label.note": {
+    "en": "Note",
+    "ar": "ملاحظة"
+  },
+  "gatepass.label.seen": {
+    "en": "Seen",
+    "ar": "المرئي"
+  },
+  "gatepass.label.reason": {
+    "en": "Reason",
+    "ar": "السبب"
+  },
+  "gatepass.label.list": {
+    "en": "List",
+    "ar": "القائمة"
+  },
+  "gatepass.label.truck": {
+    "en": "Truck",
+    "ar": "الشاحنة"
+  },
+  "gatepass.label.card": {
+    "en": "Registration card",
+    "ar": "الملكية (مولكية)"
+  },
+  "gatepass.label.register": {
+    "en": "Register",
+    "ar": "السجل"
+  },
+  "gatepass.label.photos_read": {
+    "en": "Truck photos",
+    "ar": "صور الشاحنة"
+  },
+  "gatepass.label.first": {
+    "en": "First read",
+    "ar": "القراءة الأولى"
+  },
+  "gatepass.label.second": {
+    "en": "Second read",
+    "ar": "القراءة الثانية"
+  },
+  "gatepass.label.choices": {
+    "en": "Choices",
+    "ar": "الخيارات"
+  },
+  "gatepass.label.photos": {
+    "en": "photos",
+    "ar": "صور"
+  },
+  "gatepass.label.photo": {
+    "en": "photo",
+    "ar": "صورة"
+  },
+  "gatepass.label.mulkiya": {
+    "en": "registration card",
+    "ar": "الملكية"
+  },
+  "gatepass.label.id": {
+    "en": "driver ID",
+    "ar": "هوية السائق"
+  },
+  "gatepass.label.pass": {
+    "en": "Pass",
+    "ar": "التصريح"
+  },
+  "gatepass.label.m1": {
+    "en": "1. Photos",
+    "ar": "1. الصور"
+  },
+  "gatepass.label.m1v": {
+    "en": "the truck, the vehicle card (mulkiya) and the driver ID",
+    "ar": "الشاحنة وبطاقة المركبة (الملكية) وهوية السائق"
+  },
+  "gatepass.label.m2": {
+    "en": "2. Material",
+    "ar": "2. المواد"
+  },
+  "gatepass.label.m2v": {
+    "en": "what is leaving and the quantity",
+    "ar": "ما سيخرج والكمية"
+  },
+  "gatepass.note.idle": {
+    "en": "No message for 30 minutes",
+    "ar": "لا رسائل منذ 30 دقيقة"
+  },
+  "gatepass.note.approvals_off": {
+    "en": "Approvals are off",
+    "ar": "الاعتماد غير مفعل"
+  },
+  "gatepass.note.list_unread": {
+    "en": "I couldn't read the items from that photo",
+    "ar": "لم أتمكن من قراءة المواد من هذه الصورة"
+  },
+  "gatepass.smart.head": {
+    "en": "Pass {label} ready",
+    "ar": "التصريح {label} جاهز"
+  },
+  "gatepass.smart.plate": {
+    "en": "Plate",
+    "ar": "اللوحة"
+  },
+  "gatepass.smart.vehicle": {
+    "en": "Vehicle",
+    "ar": "المركبة"
+  },
+  "gatepass.smart.item": {
+    "en": "Item",
+    "ar": "البند"
+  },
+  "gatepass.smart.items": {
+    "en": "Items",
+    "ar": "البنود"
+  },
+  "gatepass.smart.driver": {
+    "en": "Driver",
+    "ar": "السائق"
+  },
+  "gatepass.smart.check": {
+    "en": "Please check",
+    "ar": "يرجى المراجعة"
+  },
+  "gatepass.smart.note": {
+    "en": "Note",
+    "ar": "ملاحظة"
+  },
+  "gatepass.smart.question": {
+    "en": "Question",
+    "ar": "سؤال"
+  },
+  "gatepass.smart.none": {
+    "en": "not found",
+    "ar": "غير موجود"
+  },
+  "gatepass.smart.offline": {
+    "en": "Read offline, check it carefully",
+    "ar": "القراءة دون اتصال، راجعها بعناية"
+  },
+  "gatepass.smart.updated": {
+    "en": "Updated: {what}",
+    "ar": "تم التحديث: {what}"
+  },
+  "gatepass.smart.pass": {
+    "en": "Pass",
+    "ar": "التصريح"
+  },
+  "gatepass.smart.foot": {
+    "en": "Reply YES {n} to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors').",
+    "ar": "أرسل YES {n} لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')."
+  },
+  "gatepass.smart.ask_plate": {
+    "en": "What is the plate number? Reply e.g. 'plate is Dubai C 12345'.",
+    "ar": "ما رقم اللوحة؟ أرسل مثلاً: 'plate is Dubai C 12345'."
+  },
+  "gatepass.smart.ask_material": {
+    "en": "What is leaving? Reply e.g. 'material is 2 compressors'.",
+    "ar": "ما الذي سيخرج؟ أرسل مثلاً: 'material is 2 compressors'."
+  },
+  "gatepass.smart.ask_both": {
+    "en": "What is the plate number and what is leaving? Reply e.g. 'plate is Dubai C 12345, material is 2 compressors'.",
+    "ar": "ما رقم اللوحة وما الذي سيخرج؟ أرسل مثلاً: 'plate is Dubai C 12345, material is 2 compressors'."
+  },
+  "gatepass.check.item_vehicle": {
+    "en": "Item: the vehicle itself — correct it if something else is leaving",
+    "ar": "البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج"
+  },
+  "gatepass.check.item_photo": {
+    "en": "Material read from the photos — please check",
+    "ar": "المواد مقروءة من الصور — يرجى المراجعة"
+  },
+  "gatepass.check.plate_number": {
+    "en": "Plate number — compare it with the photos",
+    "ar": "رقم اللوحة — قارنه بالصور"
+  },
+  "gatepass.check.plate_emirate": {
+    "en": "Plate emirate — please confirm it",
+    "ar": "إمارة اللوحة — يرجى التأكيد"
+  },
+  "gatepass.check.plate_code": {
+    "en": "Plate code — please confirm it",
+    "ar": "رمز اللوحة — يرجى التأكيد"
+  },
+  "gatepass.check.driver_missing": {
+    "en": "Driver not found — reply e.g. 'driver is Ali Khan'",
+    "ar": "لم أجد السائق — أرسل مثلاً 'driver is Ali Khan'"
+  },
+  "gatepass.check.driver": {
+    "en": "Driver name — please confirm it",
+    "ar": "اسم السائق — يرجى التأكيد"
+  },
+  "gatepass.check.vehicle": {
+    "en": "Vehicle — please confirm it",
+    "ar": "المركبة — يرجى التأكيد"
+  },
+  "gatepass.check.material": {
+    "en": "Material — please confirm it",
+    "ar": "المواد — يرجى التأكيد"
+  },
+  "gatepass.check.expiry": {
+    "en": "A card looks expired — please check it",
+    "ar": "إحدى البطاقات تبدو منتهية — يرجى المراجعة"
+  },
+  "gatepass.check.photo": {
+    "en": "A photo is unclear — please check what was read",
+    "ar": "إحدى الصور غير واضحة — راجع ما قُرئ"
+  },
+  "gatepass.check.unclear": {
+    "en": "Some details were unclear — please check them",
+    "ar": "بعض التفاصيل غير واضحة — يرجى المراجعة"
+  },
+  "gatepass.check.truncated": {
+    "en": "Only the first 12 photos were read",
+    "ar": "تمت قراءة أول 12 صورة فقط"
+  },
+  "gatepass.changed.set_plate": {
+    "en": "plate",
+    "ar": "اللوحة"
+  },
+  "gatepass.changed.set_material": {
+    "en": "material",
+    "ar": "المواد"
+  },
+  "gatepass.changed.add_item": {
+    "en": "material",
+    "ar": "المواد"
+  },
+  "gatepass.changed.set_driver": {
+    "en": "driver",
+    "ar": "السائق"
+  },
+  "gatepass.changed.set_vtype": {
+    "en": "vehicle",
+    "ar": "المركبة"
+  },
+  "gatepass.changed.swap_photos": {
+    "en": "photos swapped",
+    "ar": "تبديل الصور"
+  },
+  "gatepass.changed.add_photo": {
+    "en": "photo added",
+    "ar": "إضافة صورة"
+  },
+  "gatepass.changed.remove_photo": {
+    "en": "photo removed",
+    "ar": "حذف صورة"
+  },
+  "gatepass.ask.material_items": {
+    "en": "📦 What material and quantity?"
+  },
+  "gatepass.ask.plate_or_driver_name": {
+    "en": "🚚 Which plate or driver?"
+  },
+  "gatepass.ask.plate_number": {
+    "en": "🚚 Which plate?"
+  },
+  "gatepass.ask.driver_name": {
+    "en": "👤 Which driver?"
+  },
+  "gatepass.ask.vehicle_type": {
+    "en": "🚛 Which vehicle type?"
+  },
+  "gatepass.ask.photos": {
+    "en": "📷 Please send the truck photos."
+  },
+  "gatepass.ask.other": {
+    "en": "❓ {item}?"
+  },
+  "gatepass.why_fallback": {
+    "en": "check the request"
+  },
+  "gatepass.off.head": {
+    "en": "Gate pass unavailable",
+    "ar": "تصريح الخروج غير متاح"
+  },
+  "gatepass.off.foot": {
+    "en": "The gate pass settings on the office PC are damaged. Please tell the owner.",
+    "ar": "إعدادات تصريح الخروج على حاسوب المكتب تالفة. يرجى إبلاغ المالك."
+  },
+  "gatepass.words.start": {
+    "en": [
+      "/gp",
+      "gate pass",
+      "gatepass",
+      "gate-pass"
+    ],
+    "ar": [
+      "تصريح خروج"
+    ]
+  },
+  "gatepass.rx.no_qty": {
+    "en": [
+      "\\s*[\\(\\[]\\s*(as shown in the photos?,?\\s*)?(quantity|qty)\\s+(is\\s+)?(not|un)\\s*(stated|given|mentioned|specified|provided|known)\\s*[\\)\\]]",
+      "\\s*[,;:\\-]?\\s*\\b(quantity|qty)\\s+(is\\s+)?(not|un)\\s*(stated|given|mentioned|specified|provided|known)\\b",
+      "\\s*[,;:\\-]?\\s*\\b(quantity|qty)\\s+(is\\s+)?missing\\b",
+      "\\s*[\\(\\[]?\\s*\\b(no|without)\\s+(quantity|qty)(\\s+(given|stated|mentioned))?\\b\\s*[\\)\\]]?"
+    ],
+    "ar": [
+      "\\s*[\\(\\[]?\\s*الكمي[ةه]\\s+(غير|مش)\\s+\\S+\\s*[\\)\\]]?"
+    ]
+  },
+  "gatepass.rx.banned": {
+    "en": [
+      "(quantity|qty)\\s+(is\\s+)?((not|un)\\s*(stated|given|mentioned|specified|provided|known)|missing)|\\b(no|without)\\s+(quantity|qty)\\b"
+    ],
+    "ar": [
+      "الكمي[ةه]\\s+(غير|مش)"
+    ]
+  }
+}

@@ -1,0 +1,1313 @@
+{
+ "TEXTS": {
+  "ar": {
+   "cancelled": "❌ *تم إلغاء طلب التصريح*\n\n_أرسل /gp للبدء من جديد._",
+   "driver": "👤 *السائق مطلوب*\n\n_أرسل اسم السائق أو رقم هاتفه._",
+   "driver_pick": "👤 *أي سائق؟*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+   "edit_none": "🔎 *لا يوجد ما يُعدَّل*\n\n_لا يوجد تصريح بانتظار موافقتك._",
+   "edit_not_found": "🔎 *غير موجود في قائمة المواد*\n\n_لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2._",
+   "edit_same": "📌 *لم يتغير شيء*\n\n_هذا موجود بالفعل في التصريح. أرسل YES للإرسال، أو صحّحه._",
+   "edit_unclear": "✏️ *ما الذي تريد تغييره؟*\n\n_مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي._",
+   "edit_what": "✏️ *تعديل التصريح*\n\n_اكتب ما تريد تغييره: المواد أو اللوحة أو السائق._",
+   "expired": "⌛ *تم إيقاف التصريح مؤقتاً*\n⏳ *السبب:* لا رسائل منذ 30 دقيقة\n\n_أرسل /gp عندما تكون جاهزاً للمتابعة._",
+   "list_unread": "📝 *تعذرت قراءة المواد*\nℹ️ *ملاحظة:* لم أتمكن من قراءة المواد من هذه الصورة\n\n_اكتبها من فضلك، مثال: 3 كمبروسر، 1 كيبل._",
+   "material": "📦 *المواد مطلوبة*\n\n_أرسل ما سيخرج والكمية، مثال: 3 كمبروسر._",
+   "mode": "🚚 *وضع تصريح البوابة*\n📷 *1. الصور:* الشاحنة وبطاقة المركبة (الملكية) وهوية السائق\n📦 *2. المواد:* ما سيخرج والكمية\n\n_أرسل الصور والمواد للبدء._",
+   "photos": "📷 *صور الشاحنة مطلوبة*\n\n_أرسل صور الشاحنة ثم المواد._",
+   "plate": "🚚 *رقم اللوحة مطلوب*\n\n_أرسل رقم اللوحة، مثال: دبي A 12345._",
+   "plate_confirm": "🚚 *أكّد اللوحة*\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+   "plate_emirate": "🚚 *الإمارة مطلوبة*\n\n_أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345._",
+   "plate_pick": "🚚 *أي لوحة؟*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+   "plate_unread": "🚚 *تعذرت قراءة اللوحة*\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+   "preparing": "⏳ *جاري تجهيز تصريح البوابة*\n\n_أقرأ الصور والسجل. لحظة من فضلك._",
+   "renamed": "ℹ️ *تغيّر أمر التصريح*\n\n_أرسل /gp لبدء تصريح البوابة._",
+   "unavailable": "⛔ *التصاريح غير متاحة الآن*\n\n_حاول لاحقاً._",
+   "vehicle": "🚚 *نوع المركبة مطلوب*\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+   "which": "❓ *أي واحد تقصد؟*\n🚚 *اللوحة:*\n📄 *التصريح:*\n\n_رد بـ YES على البطاقة التي تقصدها._",
+   "working": "⏳ *جاري العمل عليه*\n\n_أقرأ الصور. المسودة ستصلك قريباً._"
+  },
+  "en": {
+   "cancelled": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+   "driver": "👤 *Driver needed*\n\n_Send the driver's name or phone._",
+   "driver_pick": "👤 *Which driver?*\n\n_Reply the number, or send the driver's name._",
+   "edit_none": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+   "edit_not_found": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+   "edit_same": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+   "edit_unclear": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+   "edit_what": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+   "expired": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+   "list_unread": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+   "material": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+   "mode": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+   "photos": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+   "plate": "🚚 *Plate needed*\n\n_Send the plate number, e.g. DUBAI A 12345._",
+   "plate_confirm": "🚚 *Confirm the plate*\n\n_Reply YES to use it, or send the plate or a second photo._",
+   "plate_emirate": "🚚 *Emirate needed*\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+   "plate_pick": "🚚 *Which plate?*\n\n_Reply the number, or send the plate._",
+   "plate_unread": "🚚 *Plate not readable*\n\n_Send the plate number, or a closer photo of the plate._",
+   "preparing": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+   "renamed": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+   "unavailable": "⛔ *Gate pass not available*\n\n_Try again later._",
+   "vehicle": "🚚 *Vehicle type needed*\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+   "which": "❓ *Which one do you mean?*\n🚚 *Plate:*\n📄 *Pass:*\n\n_Swipe-reply YES to the card you mean._",
+   "working": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._"
+  }
+ },
+ "banned pattern": [
+  "(quantity|qty)\\s+(is\\s+)?((not|un)\\s*(stated|given|mentioned|specified|provided|known)|missing)|\\b(no|without)\\s+(quantity|qty)\\b|الكمي[ةه]\\s+(غير|مش)",
+  34
+ ],
+ "card ar approvals_off full": "📄 *مسودة TEST-4 جاهزة*\nℹ️ *ملاحظة:* الاعتماد غير مفعل\n\n_المسودة محفوظة. لم يُرسل شيء._",
+ "card ar approvals_off none": "📄 *مسودة TEST-4 جاهزة*\nℹ️ *ملاحظة:* الاعتماد غير مفعل\n\n_المسودة محفوظة. لم يُرسل شيء._",
+ "card ar approvals_off one photo": "📄 *مسودة TEST-4 جاهزة*\nℹ️ *ملاحظة:* الاعتماد غير مفعل\n\n_المسودة محفوظة. لم يُرسل شيء._",
+ "card ar approvals_off read": "📄 *مسودة TEST-4 جاهزة*\nℹ️ *ملاحظة:* الاعتماد غير مفعل\n\n_المسودة محفوظة. لم يُرسل شيء._",
+ "card ar blocked full": "⛔ *لم يتم تجهيز التصريح*\nℹ️ *السبب:* driving licence expired on 1 Jan 2026\n\n_عالج ذلك ثم أرسل الطلب مرة أخرى._",
+ "card ar blocked none": "⛔ *لم يتم تجهيز التصريح*\nℹ️ *السبب:* driving licence expired on 1 Jan 2026\n\n_عالج ذلك ثم أرسل الطلب مرة أخرى._",
+ "card ar blocked one photo": "⛔ *لم يتم تجهيز التصريح*\nℹ️ *السبب:* driving licence expired on 1 Jan 2026\n\n_عالج ذلك ثم أرسل الطلب مرة أخرى._",
+ "card ar blocked read": "⛔ *لم يتم تجهيز التصريح*\nℹ️ *السبب:* driving licence expired on 1 Jan 2026\n\n_عالج ذلك ثم أرسل الطلب مرة أخرى._",
+ "card ar cancelled full": "❌ *تم إلغاء طلب التصريح*\n\n_أرسل /gp للبدء من جديد._",
+ "card ar cancelled none": "❌ *تم إلغاء طلب التصريح*\n\n_أرسل /gp للبدء من جديد._",
+ "card ar cancelled one photo": "❌ *تم إلغاء طلب التصريح*\n\n_أرسل /gp للبدء من جديد._",
+ "card ar cancelled read": "❌ *تم إلغاء طلب التصريح*\n\n_أرسل /gp للبدء من جديد._",
+ "card ar driver full": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI C 54321\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "card ar driver none": "👤 *السائق مطلوب*\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "card ar driver one photo": "👤 *السائق مطلوب*\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "card ar driver read": "👤 *السائق مطلوب*\n🚚 *اللوحة:* AJMAN 9\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "card ar driver_pick full": "👤 *أي سائق؟*\n🚚 *اللوحة:* DUBAI C 54321\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+ "card ar driver_pick none": "👤 *أي سائق؟*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+ "card ar driver_pick one photo": "👤 *أي سائق؟*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+ "card ar driver_pick read": "👤 *أي سائق؟*\n🚚 *اللوحة:* AJMAN 9\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+ "card ar driver_range full": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اسم السائق._",
+ "card ar driver_range none": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اسم السائق._",
+ "card ar driver_range one photo": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اسم السائق._",
+ "card ar driver_range read": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اسم السائق._",
+ "card ar edit_gone full": "📌 *لا يمكن تعديل TEST-4*\n\n_لم يعد بانتظار موافقتك._",
+ "card ar edit_gone none": "📌 *لا يمكن تعديل TEST-4*\n\n_لم يعد بانتظار موافقتك._",
+ "card ar edit_gone one photo": "📌 *لا يمكن تعديل TEST-4*\n\n_لم يعد بانتظار موافقتك._",
+ "card ar edit_gone read": "📌 *لا يمكن تعديل TEST-4*\n\n_لم يعد بانتظار موافقتك._",
+ "card ar edit_none full": "🔎 *لا يوجد ما يُعدَّل*\n\n_لا يوجد تصريح بانتظار موافقتك._",
+ "card ar edit_none none": "🔎 *لا يوجد ما يُعدَّل*\n\n_لا يوجد تصريح بانتظار موافقتك._",
+ "card ar edit_none one photo": "🔎 *لا يوجد ما يُعدَّل*\n\n_لا يوجد تصريح بانتظار موافقتك._",
+ "card ar edit_none read": "🔎 *لا يوجد ما يُعدَّل*\n\n_لا يوجد تصريح بانتظار موافقتك._",
+ "card ar edit_not_found full": "🔎 *غير موجود في قائمة المواد*\n\n_لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2._",
+ "card ar edit_not_found none": "🔎 *غير موجود في قائمة المواد*\n\n_لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2._",
+ "card ar edit_not_found one photo": "🔎 *غير موجود في قائمة المواد*\n\n_لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2._",
+ "card ar edit_not_found read": "🔎 *غير موجود في قائمة المواد*\n\n_لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2._",
+ "card ar edit_same full": "📌 *لم يتغير شيء*\n\n_هذا موجود بالفعل في التصريح. أرسل YES للإرسال، أو صحّحه._",
+ "card ar edit_same none": "📌 *لم يتغير شيء*\n\n_هذا موجود بالفعل في التصريح. أرسل YES للإرسال، أو صحّحه._",
+ "card ar edit_same one photo": "📌 *لم يتغير شيء*\n\n_هذا موجود بالفعل في التصريح. أرسل YES للإرسال، أو صحّحه._",
+ "card ar edit_same read": "📌 *لم يتغير شيء*\n\n_هذا موجود بالفعل في التصريح. أرسل YES للإرسال، أو صحّحه._",
+ "card ar edit_unclear full": "✏️ *ما الذي تريد تغييره؟*\n\n_مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي._",
+ "card ar edit_unclear none": "✏️ *ما الذي تريد تغييره؟*\n\n_مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي._",
+ "card ar edit_unclear one photo": "✏️ *ما الذي تريد تغييره؟*\n\n_مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي._",
+ "card ar edit_unclear read": "✏️ *ما الذي تريد تغييره؟*\n\n_مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي._",
+ "card ar edit_what full": "✏️ *تعديل التصريح*\n\n_اكتب ما تريد تغييره: المواد أو اللوحة أو السائق._",
+ "card ar edit_what none": "✏️ *تعديل التصريح*\n\n_اكتب ما تريد تغييره: المواد أو اللوحة أو السائق._",
+ "card ar edit_what one photo": "✏️ *تعديل التصريح*\n\n_اكتب ما تريد تغييره: المواد أو اللوحة أو السائق._",
+ "card ar edit_what read": "✏️ *تعديل التصريح*\n\n_اكتب ما تريد تغييره: المواد أو اللوحة أو السائق._",
+ "card ar edit_which full": "❓ *أي تصريح؟*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_أرسل EDIT TEST-4._",
+ "card ar edit_which none": "❓ *أي تصريح؟*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_أرسل EDIT TEST-4._",
+ "card ar edit_which one photo": "❓ *أي تصريح؟*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_أرسل EDIT TEST-4._",
+ "card ar edit_which read": "❓ *أي تصريح؟*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_أرسل EDIT TEST-4._",
+ "card ar expired full": "⌛ *تم إيقاف التصريح مؤقتاً*\n⏳ *السبب:* لا رسائل منذ 30 دقيقة\n\n_أرسل /gp عندما تكون جاهزاً للمتابعة._",
+ "card ar expired none": "⌛ *تم إيقاف التصريح مؤقتاً*\n⏳ *السبب:* لا رسائل منذ 30 دقيقة\n\n_أرسل /gp عندما تكون جاهزاً للمتابعة._",
+ "card ar expired one photo": "⌛ *تم إيقاف التصريح مؤقتاً*\n⏳ *السبب:* لا رسائل منذ 30 دقيقة\n\n_أرسل /gp عندما تكون جاهزاً للمتابعة._",
+ "card ar expired read": "⌛ *تم إيقاف التصريح مؤقتاً*\n⏳ *السبب:* لا رسائل منذ 30 دقيقة\n\n_أرسل /gp عندما تكون جاهزاً للمتابعة._",
+ "card ar list_unread full": "📝 *تعذرت قراءة المواد*\nℹ️ *ملاحظة:* لم أتمكن من قراءة المواد من هذه الصورة\n\n_اكتبها من فضلك، مثال: 3 كمبروسر، 1 كيبل._",
+ "card ar list_unread none": "📝 *تعذرت قراءة المواد*\nℹ️ *ملاحظة:* لم أتمكن من قراءة المواد من هذه الصورة\n\n_اكتبها من فضلك، مثال: 3 كمبروسر، 1 كيبل._",
+ "card ar list_unread one photo": "📝 *تعذرت قراءة المواد*\nℹ️ *ملاحظة:* لم أتمكن من قراءة المواد من هذه الصورة\n\n_اكتبها من فضلك، مثال: 3 كمبروسر، 1 كيبل._",
+ "card ar list_unread read": "📝 *تعذرت قراءة المواد*\nℹ️ *ملاحظة:* لم أتمكن من قراءة المواد من هذه الصورة\n\n_اكتبها من فضلك، مثال: 3 كمبروسر، 1 كيبل._",
+ "card ar material full": "📦 *المواد مطلوبة*\n\n_أرسل ما سيخرج والكمية، مثال: 3 كمبروسر._",
+ "card ar material none": "📦 *المواد مطلوبة*\n\n_أرسل ما سيخرج والكمية، مثال: 3 كمبروسر._",
+ "card ar material one photo": "📦 *المواد مطلوبة*\n\n_أرسل ما سيخرج والكمية، مثال: 3 كمبروسر._",
+ "card ar material read": "📦 *المواد مطلوبة*\n\n_أرسل ما سيخرج والكمية، مثال: 3 كمبروسر._",
+ "card ar material_hint full": "📦 *المواد مطلوبة*\n🔎 *المرئي:* pipes, boards\n\n_أرسل القائمة الكاملة مع الكميات._",
+ "card ar material_hint none": "📦 *المواد مطلوبة*\n🔎 *المرئي:* pipes, boards\n\n_أرسل القائمة الكاملة مع الكميات._",
+ "card ar material_hint one photo": "📦 *المواد مطلوبة*\n🔎 *المرئي:* pipes, boards\n\n_أرسل القائمة الكاملة مع الكميات._",
+ "card ar material_hint read": "📦 *المواد مطلوبة*\n🔎 *المرئي:* pipes, boards\n\n_أرسل القائمة الكاملة مع الكميات._",
+ "card ar mode full": "🚚 *وضع تصريح البوابة*\n📷 *1. الصور:* الشاحنة وبطاقة المركبة (الملكية) وهوية السائق\n📦 *2. المواد:* ما سيخرج والكمية\n\n_أرسل الصور والمواد للبدء._",
+ "card ar mode none": "🚚 *وضع تصريح البوابة*\n📷 *1. الصور:* الشاحنة وبطاقة المركبة (الملكية) وهوية السائق\n📦 *2. المواد:* ما سيخرج والكمية\n\n_أرسل الصور والمواد للبدء._",
+ "card ar mode one photo": "🚚 *وضع تصريح البوابة*\n📷 *1. الصور:* الشاحنة وبطاقة المركبة (الملكية) وهوية السائق\n📦 *2. المواد:* ما سيخرج والكمية\n\n_أرسل الصور والمواد للبدء._",
+ "card ar mode read": "🚚 *وضع تصريح البوابة*\n📷 *1. الصور:* الشاحنة وبطاقة المركبة (الملكية) وهوية السائق\n📦 *2. المواد:* ما سيخرج والكمية\n\n_أرسل الصور والمواد للبدء._",
+ "card ar photos full": "📷 *صور الشاحنة مطلوبة*\n\n_أرسل صور الشاحنة ثم المواد._",
+ "card ar photos none": "📷 *صور الشاحنة مطلوبة*\n\n_أرسل صور الشاحنة ثم المواد._",
+ "card ar photos one photo": "📷 *صور الشاحنة مطلوبة*\n\n_أرسل صور الشاحنة ثم المواد._",
+ "card ar photos read": "📷 *صور الشاحنة مطلوبة*\n\n_أرسل صور الشاحنة ثم المواد._",
+ "card ar plate full": "🚚 *رقم اللوحة مطلوب*\n🔎 *تم فحص:* 3 صور · الملكية · هوية السائق\n🔎 *المقروء:* DUBAI A 12345\n\n_أرسل رقم اللوحة، مثال: دبي A 12345._",
+ "card ar plate none": "🚚 *رقم اللوحة مطلوب*\n\n_أرسل رقم اللوحة، مثال: دبي A 12345._",
+ "card ar plate one photo": "🚚 *رقم اللوحة مطلوب*\n🔎 *تم فحص:* 1 صورة\n\n_أرسل رقم اللوحة، مثال: دبي A 12345._",
+ "card ar plate read": "🚚 *رقم اللوحة مطلوب*\n\n_أرسل رقم اللوحة، مثال: دبي A 12345._",
+ "card ar plate_confirm full": "🚚 *أكّد اللوحة*\n🔎 *تم فحص:* 3 صور · الملكية · هوية السائق\n🔎 *المقروء:* DUBAI A 12345\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+ "card ar plate_confirm none": "🚚 *أكّد اللوحة*\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+ "card ar plate_confirm one photo": "🚚 *أكّد اللوحة*\n🔎 *تم فحص:* 1 صورة\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+ "card ar plate_confirm read": "🚚 *أكّد اللوحة*\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+ "card ar plate_conflict full": "❓ *اللوحات غير متطابقة*\n📝 *القائمة:* DUBAI A 111\n🚚 *الشاحنة:* DUBAI A 222\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict kind=None": "❓ *اللوحات غير متطابقة*\n📝 *القائمة:* A 1\n🚚 *الشاحنة:* B 2\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict kind=card": "❓ *اللوحات غير متطابقة*\n📄 *الملكية (مولكية):* A 1\n🚚 *صور الشاحنة:* B 2\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict kind=list": "❓ *اللوحات غير متطابقة*\n📝 *القائمة:* A 1\n🚚 *الشاحنة:* B 2\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict kind=other": "❓ *اللوحات غير متطابقة*\n📄 *القائمة:* A 1\n🚚 *الشاحنة:* B 2\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict kind=photos": "❓ *اللوحات غير متطابقة*\n📄 *القراءة الأولى:* A 1\n🚚 *القراءة الثانية:* B 2\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict kind=register": "❓ *اللوحات غير متطابقة*\n📄 *السجل:* A 1\n🚚 *صور الشاحنة:* B 2\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict none": "❓ *اللوحات غير متطابقة*\n📝 *القائمة:* DUBAI A 111\n🚚 *الشاحنة:* DUBAI A 222\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict one photo": "❓ *اللوحات غير متطابقة*\n📝 *القائمة:* DUBAI A 111\n🚚 *الشاحنة:* DUBAI A 222\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_conflict read": "❓ *اللوحات غير متطابقة*\n📝 *القائمة:* DUBAI A 111\n🚚 *الشاحنة:* DUBAI A 222\n\n_أرسل اللوحة المعتمدة._",
+ "card ar plate_emirate full": "🚚 *الإمارة مطلوبة*\n🔎 *تم فحص:* 3 صور · الملكية · هوية السائق\n🔎 *المقروء:* DUBAI A 12345\n\n_أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345._",
+ "card ar plate_emirate none": "🚚 *الإمارة مطلوبة*\n\n_أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345._",
+ "card ar plate_emirate one photo": "🚚 *الإمارة مطلوبة*\n🔎 *تم فحص:* 1 صورة\n\n_أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345._",
+ "card ar plate_emirate read": "🚚 *الإمارة مطلوبة*\n\n_أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345._",
+ "card ar plate_pick full": "🚚 *أي لوحة؟*\n🔎 *المقروء:* DUBAI A 12345\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "card ar plate_pick none": "🚚 *أي لوحة؟*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "card ar plate_pick one photo": "🚚 *أي لوحة؟*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "card ar plate_pick read": "🚚 *أي لوحة؟*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "card ar plate_range full": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اللوحة._",
+ "card ar plate_range none": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اللوحة._",
+ "card ar plate_range one photo": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اللوحة._",
+ "card ar plate_range read": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اللوحة._",
+ "card ar plate_unread full": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 3 صور · الملكية · هوية السائق\n🔎 *المقروء:* DUBAI A 12345\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "card ar plate_unread none": "🚚 *تعذرت قراءة اللوحة*\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "card ar plate_unread one photo": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 1 صورة\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "card ar plate_unread read": "🚚 *تعذرت قراءة اللوحة*\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "card ar preparing full": "⏳ *جاري تجهيز تصريح البوابة*\n\n_أقرأ الصور والسجل. لحظة من فضلك._",
+ "card ar preparing none": "⏳ *جاري تجهيز تصريح البوابة*\n\n_أقرأ الصور والسجل. لحظة من فضلك._",
+ "card ar preparing one photo": "⏳ *جاري تجهيز تصريح البوابة*\n\n_أقرأ الصور والسجل. لحظة من فضلك._",
+ "card ar preparing read": "⏳ *جاري تجهيز تصريح البوابة*\n\n_أقرأ الصور والسجل. لحظة من فضلك._",
+ "card ar renamed full": "ℹ️ *تغيّر أمر التصريح*\n\n_أرسل /gp لبدء تصريح البوابة._",
+ "card ar renamed none": "ℹ️ *تغيّر أمر التصريح*\n\n_أرسل /gp لبدء تصريح البوابة._",
+ "card ar renamed one photo": "ℹ️ *تغيّر أمر التصريح*\n\n_أرسل /gp لبدء تصريح البوابة._",
+ "card ar renamed read": "ℹ️ *تغيّر أمر التصريح*\n\n_أرسل /gp لبدء تصريح البوابة._",
+ "card ar unavailable full": "⛔ *التصاريح غير متاحة الآن*\n\n_حاول لاحقاً._",
+ "card ar unavailable none": "⛔ *التصاريح غير متاحة الآن*\n\n_حاول لاحقاً._",
+ "card ar unavailable one photo": "⛔ *التصاريح غير متاحة الآن*\n\n_حاول لاحقاً._",
+ "card ar unavailable read": "⛔ *التصاريح غير متاحة الآن*\n\n_حاول لاحقاً._",
+ "card ar vehicle full": "🚚 *نوع المركبة مطلوب*\n🚚 *اللوحة:* DUBAI C 54321\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+ "card ar vehicle none": "🚚 *نوع المركبة مطلوب*\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+ "card ar vehicle one photo": "🚚 *نوع المركبة مطلوب*\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+ "card ar vehicle read": "🚚 *نوع المركبة مطلوب*\n🚚 *اللوحة:* AJMAN 9\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+ "card ar which full": "❓ *أي واحد تقصد؟*\n🚚 *اللوحة:* DUBAI C 54321\n📄 *التصريح:* TEST-4, TEST-5\n\n_رد بـ YES على البطاقة التي تقصدها._",
+ "card ar which none": "❓ *أي واحد تقصد؟*\n🚚 *اللوحة:* DUBAI C 54321\n📄 *التصريح:* TEST-4, TEST-5\n\n_رد بـ YES على البطاقة التي تقصدها._",
+ "card ar which one photo": "❓ *أي واحد تقصد؟*\n🚚 *اللوحة:* DUBAI C 54321\n📄 *التصريح:* TEST-4, TEST-5\n\n_رد بـ YES على البطاقة التي تقصدها._",
+ "card ar which read": "❓ *أي واحد تقصد؟*\n🚚 *اللوحة:* DUBAI C 54321\n📄 *التصريح:* TEST-4, TEST-5\n\n_رد بـ YES على البطاقة التي تقصدها._",
+ "card ar which_pass full": "❓ *أي تصريح؟*\n🚚 *التصريح:* TEST-4\n\n_التصحيحات تذهب إلى أحدث مسودة، TEST-4. أرسل EDIT مع الرقم لتعديل تصريح آخر._",
+ "card ar which_pass none": "❓ *أي تصريح؟*\n🚚 *التصريح:* TEST-4\n\n_التصحيحات تذهب إلى أحدث مسودة، TEST-4. أرسل EDIT مع الرقم لتعديل تصريح آخر._",
+ "card ar which_pass one photo": "❓ *أي تصريح؟*\n🚚 *التصريح:* TEST-4\n\n_التصحيحات تذهب إلى أحدث مسودة، TEST-4. أرسل EDIT مع الرقم لتعديل تصريح آخر._",
+ "card ar which_pass read": "❓ *أي تصريح؟*\n🚚 *التصريح:* TEST-4\n\n_التصحيحات تذهب إلى أحدث مسودة، TEST-4. أرسل EDIT مع الرقم لتعديل تصريح آخر._",
+ "card ar working full": "⏳ *جاري العمل عليه*\n\n_أقرأ الصور. المسودة ستصلك قريباً._",
+ "card ar working none": "⏳ *جاري العمل عليه*\n\n_أقرأ الصور. المسودة ستصلك قريباً._",
+ "card ar working one photo": "⏳ *جاري العمل عليه*\n\n_أقرأ الصور. المسودة ستصلك قريباً._",
+ "card ar working read": "⏳ *جاري العمل عليه*\n\n_أقرأ الصور. المسودة ستصلك قريباً._",
+ "card en approvals_off full": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card en approvals_off none": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card en approvals_off one photo": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card en approvals_off read": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card en blocked full": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card en blocked none": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card en blocked one photo": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card en blocked read": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card en cancelled full": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card en cancelled none": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card en cancelled one photo": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card en cancelled read": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card en driver full": "👤 *Driver needed*\n🚚 *Plate:* DUBAI C 54321\n\n_Send the driver's name or phone._",
+ "card en driver none": "👤 *Driver needed*\n\n_Send the driver's name or phone._",
+ "card en driver one photo": "👤 *Driver needed*\n\n_Send the driver's name or phone._",
+ "card en driver read": "👤 *Driver needed*\n🚚 *Plate:* AJMAN 9\n\n_Send the driver's name or phone._",
+ "card en driver_pick full": "👤 *Which driver?*\n🚚 *Plate:* DUBAI C 54321\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card en driver_pick none": "👤 *Which driver?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card en driver_pick one photo": "👤 *Which driver?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card en driver_pick read": "👤 *Which driver?*\n🚚 *Plate:* AJMAN 9\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card en driver_range full": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card en driver_range none": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card en driver_range one photo": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card en driver_range read": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card en edit_gone full": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card en edit_gone none": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card en edit_gone one photo": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card en edit_gone read": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card en edit_none full": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card en edit_none none": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card en edit_none one photo": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card en edit_none read": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card en edit_not_found full": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card en edit_not_found none": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card en edit_not_found one photo": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card en edit_not_found read": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card en edit_same full": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card en edit_same none": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card en edit_same one photo": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card en edit_same read": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card en edit_unclear full": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card en edit_unclear none": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card en edit_unclear one photo": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card en edit_unclear read": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card en edit_what full": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card en edit_what none": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card en edit_what one photo": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card en edit_what read": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card en edit_which full": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card en edit_which none": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card en edit_which one photo": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card en edit_which read": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card en expired full": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card en expired none": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card en expired one photo": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card en expired read": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card en list_unread full": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card en list_unread none": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card en list_unread one photo": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card en list_unread read": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card en material full": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card en material none": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card en material one photo": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card en material read": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card en material_hint full": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card en material_hint none": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card en material_hint one photo": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card en material_hint read": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card en mode full": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card en mode none": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card en mode one photo": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card en mode read": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card en photos full": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card en photos none": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card en photos one photo": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card en photos read": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card en plate full": "🚚 *Plate needed*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card en plate none": "🚚 *Plate needed*\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card en plate one photo": "🚚 *Plate needed*\n🔎 *Checked:* 1 photo\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card en plate read": "🚚 *Plate needed*\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card en plate_confirm full": "🚚 *Confirm the plate*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card en plate_confirm none": "🚚 *Confirm the plate*\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card en plate_confirm one photo": "🚚 *Confirm the plate*\n🔎 *Checked:* 1 photo\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card en plate_confirm read": "🚚 *Confirm the plate*\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card en plate_conflict full": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card en plate_conflict kind=None": "❓ *Plates do not match*\n📝 *List:* A 1\n🚚 *Truck:* B 2\n\n_Send the plate to use._",
+ "card en plate_conflict kind=card": "❓ *Plates do not match*\n📄 *Registration card:* A 1\n🚚 *Truck photos:* B 2\n\n_Send the plate to use._",
+ "card en plate_conflict kind=list": "❓ *Plates do not match*\n📝 *List:* A 1\n🚚 *Truck:* B 2\n\n_Send the plate to use._",
+ "card en plate_conflict kind=other": "❓ *Plates do not match*\n📄 *List:* A 1\n🚚 *Truck:* B 2\n\n_Send the plate to use._",
+ "card en plate_conflict kind=photos": "❓ *Plates do not match*\n📄 *First read:* A 1\n🚚 *Second read:* B 2\n\n_Send the plate to use._",
+ "card en plate_conflict kind=register": "❓ *Plates do not match*\n📄 *Register:* A 1\n🚚 *Truck photos:* B 2\n\n_Send the plate to use._",
+ "card en plate_conflict none": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card en plate_conflict one photo": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card en plate_conflict read": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card en plate_emirate full": "🚚 *Emirate needed*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card en plate_emirate none": "🚚 *Emirate needed*\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card en plate_emirate one photo": "🚚 *Emirate needed*\n🔎 *Checked:* 1 photo\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card en plate_emirate read": "🚚 *Emirate needed*\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card en plate_pick full": "🚚 *Which plate?*\n🔎 *Read:* DUBAI A 12345\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card en plate_pick none": "🚚 *Which plate?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card en plate_pick one photo": "🚚 *Which plate?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card en plate_pick read": "🚚 *Which plate?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card en plate_range full": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card en plate_range none": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card en plate_range one photo": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card en plate_range read": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card en plate_unread full": "🚚 *Plate not readable*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Send the plate number, or a closer photo of the plate._",
+ "card en plate_unread none": "🚚 *Plate not readable*\n\n_Send the plate number, or a closer photo of the plate._",
+ "card en plate_unread one photo": "🚚 *Plate not readable*\n🔎 *Checked:* 1 photo\n\n_Send the plate number, or a closer photo of the plate._",
+ "card en plate_unread read": "🚚 *Plate not readable*\n\n_Send the plate number, or a closer photo of the plate._",
+ "card en preparing full": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card en preparing none": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card en preparing one photo": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card en preparing read": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card en renamed full": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card en renamed none": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card en renamed one photo": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card en renamed read": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card en unavailable full": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card en unavailable none": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card en unavailable one photo": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card en unavailable read": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card en vehicle full": "🚚 *Vehicle type needed*\n🚚 *Plate:* DUBAI C 54321\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card en vehicle none": "🚚 *Vehicle type needed*\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card en vehicle one photo": "🚚 *Vehicle type needed*\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card en vehicle read": "🚚 *Vehicle type needed*\n🚚 *Plate:* AJMAN 9\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card en which full": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card en which none": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card en which one photo": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card en which read": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card en which_pass full": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card en which_pass none": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card en which_pass one photo": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card en which_pass read": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card en working full": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card en working none": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card en working one photo": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card en working read": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card fr approvals_off full": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card fr approvals_off none": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card fr approvals_off one photo": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card fr approvals_off read": "📄 *TEST-4 draft ready*\nℹ️ *Note:* Approvals are off\n\n_The draft is saved. Nothing was sent._",
+ "card fr blocked full": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card fr blocked none": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card fr blocked one photo": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card fr blocked read": "⛔ *Pass not prepared*\nℹ️ *Reason:* driving licence expired on 1 Jan 2026\n\n_Fix this and send the request again._",
+ "card fr cancelled full": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card fr cancelled none": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card fr cancelled one photo": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card fr cancelled read": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "card fr driver full": "👤 *Driver needed*\n🚚 *Plate:* DUBAI C 54321\n\n_Send the driver's name or phone._",
+ "card fr driver none": "👤 *Driver needed*\n\n_Send the driver's name or phone._",
+ "card fr driver one photo": "👤 *Driver needed*\n\n_Send the driver's name or phone._",
+ "card fr driver read": "👤 *Driver needed*\n🚚 *Plate:* AJMAN 9\n\n_Send the driver's name or phone._",
+ "card fr driver_pick full": "👤 *Which driver?*\n🚚 *Plate:* DUBAI C 54321\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card fr driver_pick none": "👤 *Which driver?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card fr driver_pick one photo": "👤 *Which driver?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card fr driver_pick read": "👤 *Which driver?*\n🚚 *Plate:* AJMAN 9\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the driver's name._",
+ "card fr driver_range full": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card fr driver_range none": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card fr driver_range one photo": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card fr driver_range read": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the driver's name._",
+ "card fr edit_gone full": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card fr edit_gone none": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card fr edit_gone one photo": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card fr edit_gone read": "📌 *TEST-4 cannot be edited*\n\n_It is no longer waiting for your YES._",
+ "card fr edit_none full": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card fr edit_none none": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card fr edit_none one photo": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card fr edit_none read": "🔎 *Nothing to edit*\n\n_No pass is waiting for your YES._",
+ "card fr edit_not_found full": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card fr edit_not_found none": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card fr edit_not_found one photo": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card fr edit_not_found read": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "card fr edit_same full": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card fr edit_same none": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card fr edit_same one photo": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card fr edit_same read": "📌 *Nothing changed*\n\n_That is already on the pass. Reply YES to send it, or correct it._",
+ "card fr edit_unclear full": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card fr edit_unclear none": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card fr edit_unclear one photo": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card fr edit_unclear read": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "card fr edit_what full": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card fr edit_what none": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card fr edit_what one photo": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card fr edit_what read": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "card fr edit_which full": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card fr edit_which none": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card fr edit_which one photo": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card fr edit_which read": "❓ *Which pass?*\n\n1. *TEST-4*\n2. *TEST-5*\n\n_Reply EDIT TEST-4._",
+ "card fr expired full": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card fr expired none": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card fr expired one photo": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card fr expired read": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "card fr list_unread full": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card fr list_unread none": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card fr list_unread one photo": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card fr list_unread read": "📝 *Items not readable*\nℹ️ *Note:* I couldn't read the items from that photo\n\n_Type them, e.g. 3 compressors, 1 cable._",
+ "card fr material full": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card fr material none": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card fr material one photo": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card fr material read": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "card fr material_hint full": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card fr material_hint none": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card fr material_hint one photo": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card fr material_hint read": "📦 *Material needed*\n🔎 *Seen:* pipes, boards\n\n_Reply with the full list and the quantities._",
+ "card fr mode full": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card fr mode none": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card fr mode one photo": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card fr mode read": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "card fr photos full": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card fr photos none": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card fr photos one photo": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card fr photos read": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "card fr plate full": "🚚 *Plate needed*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card fr plate none": "🚚 *Plate needed*\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card fr plate one photo": "🚚 *Plate needed*\n🔎 *Checked:* 1 photo\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card fr plate read": "🚚 *Plate needed*\n\n_Send the plate number, e.g. DUBAI A 12345._",
+ "card fr plate_confirm full": "🚚 *Confirm the plate*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card fr plate_confirm none": "🚚 *Confirm the plate*\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card fr plate_confirm one photo": "🚚 *Confirm the plate*\n🔎 *Checked:* 1 photo\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card fr plate_confirm read": "🚚 *Confirm the plate*\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "card fr plate_conflict full": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card fr plate_conflict kind=None": "❓ *Plates do not match*\n📝 *List:* A 1\n🚚 *Truck:* B 2\n\n_Send the plate to use._",
+ "card fr plate_conflict kind=card": "❓ *Plates do not match*\n📄 *Registration card:* A 1\n🚚 *Truck photos:* B 2\n\n_Send the plate to use._",
+ "card fr plate_conflict kind=list": "❓ *Plates do not match*\n📝 *List:* A 1\n🚚 *Truck:* B 2\n\n_Send the plate to use._",
+ "card fr plate_conflict kind=other": "❓ *Plates do not match*\n📄 *List:* A 1\n🚚 *Truck:* B 2\n\n_Send the plate to use._",
+ "card fr plate_conflict kind=photos": "❓ *Plates do not match*\n📄 *First read:* A 1\n🚚 *Second read:* B 2\n\n_Send the plate to use._",
+ "card fr plate_conflict kind=register": "❓ *Plates do not match*\n📄 *Register:* A 1\n🚚 *Truck photos:* B 2\n\n_Send the plate to use._",
+ "card fr plate_conflict none": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card fr plate_conflict one photo": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card fr plate_conflict read": "❓ *Plates do not match*\n📝 *List:* DUBAI A 111\n🚚 *Truck:* DUBAI A 222\n\n_Send the plate to use._",
+ "card fr plate_emirate full": "🚚 *Emirate needed*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card fr plate_emirate none": "🚚 *Emirate needed*\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card fr plate_emirate one photo": "🚚 *Emirate needed*\n🔎 *Checked:* 1 photo\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card fr plate_emirate read": "🚚 *Emirate needed*\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "card fr plate_pick full": "🚚 *Which plate?*\n🔎 *Read:* DUBAI A 12345\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card fr plate_pick none": "🚚 *Which plate?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card fr plate_pick one photo": "🚚 *Which plate?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card fr plate_pick read": "🚚 *Which plate?*\n\n1. *DUBAI A 1*\n2. *DUBAI A 2*\n\n_Reply the number, or send the plate._",
+ "card fr plate_range full": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card fr plate_range none": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card fr plate_range one photo": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card fr plate_range read": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "card fr plate_unread full": "🚚 *Plate not readable*\n🔎 *Checked:* 3 photos · registration card · driver ID\n🔎 *Read:* DUBAI A 12345\n\n_Send the plate number, or a closer photo of the plate._",
+ "card fr plate_unread none": "🚚 *Plate not readable*\n\n_Send the plate number, or a closer photo of the plate._",
+ "card fr plate_unread one photo": "🚚 *Plate not readable*\n🔎 *Checked:* 1 photo\n\n_Send the plate number, or a closer photo of the plate._",
+ "card fr plate_unread read": "🚚 *Plate not readable*\n\n_Send the plate number, or a closer photo of the plate._",
+ "card fr preparing full": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card fr preparing none": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card fr preparing one photo": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card fr preparing read": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "card fr renamed full": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card fr renamed none": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card fr renamed one photo": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card fr renamed read": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "card fr unavailable full": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card fr unavailable none": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card fr unavailable one photo": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card fr unavailable read": "⛔ *Gate pass not available*\n\n_Try again later._",
+ "card fr vehicle full": "🚚 *Vehicle type needed*\n🚚 *Plate:* DUBAI C 54321\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card fr vehicle none": "🚚 *Vehicle type needed*\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card fr vehicle one photo": "🚚 *Vehicle type needed*\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card fr vehicle read": "🚚 *Vehicle type needed*\n🚚 *Plate:* AJMAN 9\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "card fr which full": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card fr which none": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card fr which one photo": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card fr which read": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI C 54321\n📄 *Pass:* TEST-4, TEST-5\n\n_Swipe-reply YES to the card you mean._",
+ "card fr which_pass full": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card fr which_pass none": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card fr which_pass one photo": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card fr which_pass read": "❓ *Which pass?*\n🚚 *Pass:* TEST-4\n\n_Corrections go to the newest draft, TEST-4. Send EDIT with the number to change another pass._",
+ "card fr working full": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card fr working none": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card fr working one photo": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "card fr working read": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "command ' /gp. '": "start",
+ "command ''": null,
+ "command '/GP'": "start",
+ "command '/cancel'": "cancel",
+ "command '/gate-pass'": "retired",
+ "command '/gate_pass'": "retired",
+ "command '/gatepass'": "retired",
+ "command '/gp'": "start",
+ "command 'Gate Pass!'": "start",
+ "command '\\u200fتصريح  خروج'": "start",
+ "command 'cancel'": null,
+ "command 'gate  pass'": "start",
+ "command 'gate pass for a pump'": null,
+ "command 'gate pass'": "start",
+ "command 'gate-pass'": "start",
+ "command 'gatepass'": "start",
+ "command 'gp'": null,
+ "command 'تصريح خروج'": "start",
+ "command 'تصريح'": null,
+ "doc labels": {
+  "emirates_id": "Emirates ID",
+  "licence": "driving licence",
+  "vehicle_registration": "vehicle registration"
+ },
+ "draft ar check driver": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* اسم السائق — يرجى التأكيد\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check driver_missing": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* لم أجد السائق — أرسل مثلاً 'driver is Ali Khan'\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check expiry": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* إحدى البطاقات تبدو منتهية — يرجى المراجعة\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check item_photo": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* المواد مقروءة من الصور — يرجى المراجعة\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check item_vehicle": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check material": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* المواد — يرجى التأكيد\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check not_a_code": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check photo": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* إحدى الصور غير واضحة — راجع ما قُرئ\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check plate_code": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* رمز اللوحة — يرجى التأكيد\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check plate_emirate": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* إمارة اللوحة — يرجى التأكيد\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check plate_number": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* رقم اللوحة — قارنه بالصور\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check truncated": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* تمت قراءة أول 12 صورة فقط\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check unclear": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* بعض التفاصيل غير واضحة — يرجى المراجعة\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar check vehicle": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* المركبة — يرجى التأكيد\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar empty": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar full": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI C 54321\n🚛 *المركبة:* Flatbed\n📦 *البنود:*\n• Pump: 1\n• Cable: 3\n👤 *السائق:* ALPHA TESTER\nℹ️ *ملاحظة:* القراءة دون اتصال، راجعها بعناية\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar missing ['driver']": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n❓ *سؤال:* ما الذي سيخرج؟ أرسل مثلاً: 'material is 2 compressors'.\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar missing ['material']": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n❓ *سؤال:* ما الذي سيخرج؟ أرسل مثلاً: 'material is 2 compressors'.\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar missing ['plate', 'material']": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n❓ *سؤال:* ما رقم اللوحة وما الذي سيخرج؟ أرسل مثلاً: 'plate is Dubai C 12345, material is 2 compressors'.\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar missing ['plate']": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n❓ *سؤال:* ما رقم اللوحة؟ أرسل مثلاً: 'plate is Dubai C 12345'.\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar one item": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* Pump: 1\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar three checks": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\n⚠️ *يرجى المراجعة:* اسم السائق — يرجى التأكيد\n⚠️ *يرجى المراجعة:* إحدى الصور غير واضحة — راجع ما قُرئ\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft ar updated": "✏️ *تم التحديث: اللوحة, المواد, السائق, المركبة, تبديل الصور, إضافة صورة, حذف صورة*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI C 54321\n🚛 *المركبة:* Flatbed\n📦 *البنود:*\n• Pump: 1\n• Cable: 3\n👤 *السائق:* ALPHA TESTER\nℹ️ *ملاحظة:* القراءة دون اتصال، راجعها بعناية\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "draft en check driver": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Driver name — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check driver_missing": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Driver not found — reply e.g. 'driver is Ali Khan'\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check expiry": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* A card looks expired — please check it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check item_photo": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Material read from the photos — please check\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check item_vehicle": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check material": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Material — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check not_a_code": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check photo": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* A photo is unclear — please check what was read\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check plate_code": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Plate code — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check plate_emirate": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Plate emirate — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check plate_number": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Plate number — compare it with the photos\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check truncated": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Only the first 12 photos were read\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check unclear": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Some details were unclear — please check them\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en check vehicle": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Vehicle — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en empty": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en full": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI C 54321\n🚛 *Vehicle:* Flatbed\n📦 *Items:*\n• Pump: 1\n• Cable: 3\n👤 *Driver:* ALPHA TESTER\nℹ️ *Note:* Read offline, check it carefully\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en missing ['driver']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is leaving? Reply e.g. 'material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en missing ['material']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is leaving? Reply e.g. 'material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en missing ['plate', 'material']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is the plate number and what is leaving? Reply e.g. 'plate is Dubai C 12345, material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en missing ['plate']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is the plate number? Reply e.g. 'plate is Dubai C 12345'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en one item": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* Pump: 1\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en three checks": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Driver name — please confirm it\n⚠️ *Please check:* A photo is unclear — please check what was read\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft en updated": "✏️ *Updated: plate, material, driver, vehicle, photos swapped, photo added, photo removed*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI C 54321\n🚛 *Vehicle:* Flatbed\n📦 *Items:*\n• Pump: 1\n• Cable: 3\n👤 *Driver:* ALPHA TESTER\nℹ️ *Note:* Read offline, check it carefully\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check driver": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Driver name — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check driver_missing": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Driver not found — reply e.g. 'driver is Ali Khan'\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check expiry": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* A card looks expired — please check it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check item_photo": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Material read from the photos — please check\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check item_vehicle": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check material": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Material — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check not_a_code": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check photo": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* A photo is unclear — please check what was read\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check plate_code": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Plate code — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check plate_emirate": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Plate emirate — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check plate_number": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Plate number — compare it with the photos\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check truncated": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Only the first 12 photos were read\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check unclear": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Some details were unclear — please check them\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr check vehicle": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Vehicle — please confirm it\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr empty": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr full": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI C 54321\n🚛 *Vehicle:* Flatbed\n📦 *Items:*\n• Pump: 1\n• Cable: 3\n👤 *Driver:* ALPHA TESTER\nℹ️ *Note:* Read offline, check it carefully\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr missing ['driver']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is leaving? Reply e.g. 'material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr missing ['material']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is leaving? Reply e.g. 'material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr missing ['plate', 'material']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is the plate number and what is leaving? Reply e.g. 'plate is Dubai C 12345, material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr missing ['plate']": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n❓ *Question:* What is the plate number? Reply e.g. 'plate is Dubai C 12345'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr one item": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* Pump: 1\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr three checks": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\n⚠️ *Please check:* Driver name — please confirm it\n⚠️ *Please check:* A photo is unclear — please check what was read\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "draft fr updated": "✏️ *Updated: plate, material, driver, vehicle, photos swapped, photo added, photo removed*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI C 54321\n🚛 *Vehicle:* Flatbed\n📦 *Items:*\n• Pump: 1\n• Cable: 3\n👤 *Driver:* ALPHA TESTER\nℹ️ *Note:* Read offline, check it carefully\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "expiry dl bad block": [
+  [
+   "The driving licence expiry date on file is not readable"
+  ],
+  false,
+  "The driving licence expiry date on file is not readable"
+ ],
+ "expiry dl bad warn": [
+  [
+   "The driving licence expiry date on file is not readable"
+  ],
+  false,
+  "The driving licence expiry date on file is not readable"
+ ],
+ "expiry dl expired block": [
+  [
+   "WARNING: driving licence expired on 1 Jan 2026"
+  ],
+  true,
+  "driving licence expired on 1 Jan 2026"
+ ],
+ "expiry dl expired warn": [
+  [
+   "WARNING: driving licence expired on 1 Jan 2026"
+  ],
+  false,
+  "driving licence expired on 1 Jan 2026"
+ ],
+ "expiry dl fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry dl fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry dl soon block": [
+  [
+   "Driving licence expires on 1 Dec 2026"
+  ],
+  false,
+  "Driving licence expires on 1 Dec 2026"
+ ],
+ "expiry dl soon warn": [
+  [
+   "Driving licence expires on 1 Dec 2026"
+  ],
+  false,
+  "Driving licence expires on 1 Dec 2026"
+ ],
+ "expiry eid bad block": [
+  [
+   "The Emirates ID expiry date on file is not readable"
+  ],
+  false,
+  "The Emirates ID expiry date on file is not readable"
+ ],
+ "expiry eid bad warn": [
+  [
+   "The Emirates ID expiry date on file is not readable"
+  ],
+  false,
+  "The Emirates ID expiry date on file is not readable"
+ ],
+ "expiry eid expired block": [
+  [
+   "WARNING: Emirates ID expired on 1 Jan 2026"
+  ],
+  false,
+  "Emirates ID expired on 1 Jan 2026"
+ ],
+ "expiry eid expired warn": [
+  [
+   "WARNING: Emirates ID expired on 1 Jan 2026"
+  ],
+  false,
+  "Emirates ID expired on 1 Jan 2026"
+ ],
+ "expiry eid fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry eid fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry eid soon block": [
+  [
+   "Emirates ID expires on 1 Dec 2026"
+  ],
+  false,
+  "Emirates ID expires on 1 Dec 2026"
+ ],
+ "expiry eid soon warn": [
+  [
+   "Emirates ID expires on 1 Dec 2026"
+  ],
+  false,
+  "Emirates ID expires on 1 Dec 2026"
+ ],
+ "expiry id_card bad block": [
+  [
+   "The Emirates ID expiry date on file is not readable"
+  ],
+  false,
+  "The Emirates ID expiry date on file is not readable"
+ ],
+ "expiry id_card bad warn": [
+  [
+   "The Emirates ID expiry date on file is not readable"
+  ],
+  false,
+  "The Emirates ID expiry date on file is not readable"
+ ],
+ "expiry id_card expired block": [
+  [
+   "WARNING: Emirates ID expired on 1 Jan 2026"
+  ],
+  false,
+  "Emirates ID expired on 1 Jan 2026"
+ ],
+ "expiry id_card expired warn": [
+  [
+   "WARNING: Emirates ID expired on 1 Jan 2026"
+  ],
+  false,
+  "Emirates ID expired on 1 Jan 2026"
+ ],
+ "expiry id_card fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry id_card fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry id_card soon block": [
+  [
+   "Emirates ID expires on 1 Dec 2026"
+  ],
+  false,
+  "Emirates ID expires on 1 Dec 2026"
+ ],
+ "expiry id_card soon warn": [
+  [
+   "Emirates ID expires on 1 Dec 2026"
+  ],
+  false,
+  "Emirates ID expires on 1 Dec 2026"
+ ],
+ "expiry insurance_card bad block": [
+  [
+   "The insurance card expiry date on file is not readable"
+  ],
+  false,
+  "The insurance card expiry date on file is not readable"
+ ],
+ "expiry insurance_card bad warn": [
+  [
+   "The insurance card expiry date on file is not readable"
+  ],
+  false,
+  "The insurance card expiry date on file is not readable"
+ ],
+ "expiry insurance_card expired block": [
+  [
+   "WARNING: insurance card expired on 1 Jan 2026"
+  ],
+  false,
+  "insurance card expired on 1 Jan 2026"
+ ],
+ "expiry insurance_card expired warn": [
+  [
+   "WARNING: insurance card expired on 1 Jan 2026"
+  ],
+  false,
+  "insurance card expired on 1 Jan 2026"
+ ],
+ "expiry insurance_card fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry insurance_card fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry insurance_card soon block": [
+  [
+   "Insurance card expires on 1 Dec 2026"
+  ],
+  false,
+  "Insurance card expires on 1 Dec 2026"
+ ],
+ "expiry insurance_card soon warn": [
+  [
+   "Insurance card expires on 1 Dec 2026"
+  ],
+  false,
+  "Insurance card expires on 1 Dec 2026"
+ ],
+ "expiry licence bad block": [
+  [
+   "The driving licence expiry date on file is not readable"
+  ],
+  false,
+  "The driving licence expiry date on file is not readable"
+ ],
+ "expiry licence bad warn": [
+  [
+   "The driving licence expiry date on file is not readable"
+  ],
+  false,
+  "The driving licence expiry date on file is not readable"
+ ],
+ "expiry licence expired block": [
+  [
+   "WARNING: driving licence expired on 1 Jan 2026"
+  ],
+  true,
+  "driving licence expired on 1 Jan 2026"
+ ],
+ "expiry licence expired warn": [
+  [
+   "WARNING: driving licence expired on 1 Jan 2026"
+  ],
+  false,
+  "driving licence expired on 1 Jan 2026"
+ ],
+ "expiry licence fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry licence fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry licence soon block": [
+  [
+   "Driving licence expires on 1 Dec 2026"
+  ],
+  false,
+  "Driving licence expires on 1 Dec 2026"
+ ],
+ "expiry licence soon warn": [
+  [
+   "Driving licence expires on 1 Dec 2026"
+  ],
+  false,
+  "Driving licence expires on 1 Dec 2026"
+ ],
+ "expiry mulkiya bad block": [
+  [
+   "The vehicle registration expiry date on file is not readable"
+  ],
+  false,
+  "The vehicle registration expiry date on file is not readable"
+ ],
+ "expiry mulkiya bad warn": [
+  [
+   "The vehicle registration expiry date on file is not readable"
+  ],
+  false,
+  "The vehicle registration expiry date on file is not readable"
+ ],
+ "expiry mulkiya expired block": [
+  [
+   "WARNING: vehicle registration expired on 1 Jan 2026"
+  ],
+  true,
+  "vehicle registration expired on 1 Jan 2026"
+ ],
+ "expiry mulkiya expired warn": [
+  [
+   "WARNING: vehicle registration expired on 1 Jan 2026"
+  ],
+  false,
+  "vehicle registration expired on 1 Jan 2026"
+ ],
+ "expiry mulkiya fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry mulkiya fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry mulkiya soon block": [
+  [
+   "Vehicle registration expires on 1 Dec 2026"
+  ],
+  false,
+  "Vehicle registration expires on 1 Dec 2026"
+ ],
+ "expiry mulkiya soon warn": [
+  [
+   "Vehicle registration expires on 1 Dec 2026"
+  ],
+  false,
+  "Vehicle registration expires on 1 Dec 2026"
+ ],
+ "expiry vl bad block": [
+  [
+   "The vehicle registration expiry date on file is not readable"
+  ],
+  false,
+  "The vehicle registration expiry date on file is not readable"
+ ],
+ "expiry vl bad warn": [
+  [
+   "The vehicle registration expiry date on file is not readable"
+  ],
+  false,
+  "The vehicle registration expiry date on file is not readable"
+ ],
+ "expiry vl expired block": [
+  [
+   "WARNING: vehicle registration expired on 1 Jan 2026"
+  ],
+  true,
+  "vehicle registration expired on 1 Jan 2026"
+ ],
+ "expiry vl expired warn": [
+  [
+   "WARNING: vehicle registration expired on 1 Jan 2026"
+  ],
+  false,
+  "vehicle registration expired on 1 Jan 2026"
+ ],
+ "expiry vl fine block": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry vl fine warn": [
+  [],
+  false,
+  "check the request"
+ ],
+ "expiry vl soon block": [
+  [
+   "Vehicle registration expires on 1 Dec 2026"
+  ],
+  false,
+  "Vehicle registration expires on 1 Dec 2026"
+ ],
+ "expiry vl soon warn": [
+  [
+   "Vehicle registration expires on 1 Dec 2026"
+  ],
+  false,
+  "Vehicle registration expires on 1 Dec 2026"
+ ],
+ "labels ar": [
+  "اللوحة",
+  "المواد",
+  "السائق",
+  "المركبة",
+  "تبديل الصور",
+  "إضافة صورة",
+  "حذف صورة"
+ ],
+ "labels en": [
+  "plate",
+  "material",
+  "driver",
+  "vehicle",
+  "photos swapped",
+  "photo added",
+  "photo removed"
+ ],
+ "labels fr": [
+  "plate",
+  "material",
+  "driver",
+  "vehicle",
+  "photos swapped",
+  "photo added",
+  "photo removed"
+ ],
+ "missing ['emirate', 'emirate', ' ']": "❓ Emirate?",
+ "missing ['material items', 'photos', 'driver name', 'plate number']": "📦 What material and quantity?\n📷 Please send the truck photos.\n👤 Which driver?",
+ "missing ['material items']": "📦 What material and quantity?",
+ "missing ['plate or driver name', 'plate number', 'driver name']": "🚚 Which plate or driver?\n🚚 Which plate?\n👤 Which driver?",
+ "missing ['vehicle type', 'photos']": "🚛 Which vehicle type?\n📷 Please send the truck photos.",
+ "missing []": "",
+ "no qty patterns": [
+  [
+   "\\s*[\\(\\[]\\s*(as shown in the photos?,?\\s*)?(quantity|qty)\\s+(is\\s+)?(not|un)\\s*(stated|given|mentioned|specified|provided|known)\\s*[\\)\\]]",
+   34
+  ],
+  [
+   "\\s*[,;:\\-]?\\s*\\b(quantity|qty)\\s+(is\\s+)?(not|un)\\s*(stated|given|mentioned|specified|provided|known)\\b",
+   34
+  ],
+  [
+   "\\s*[,;:\\-]?\\s*\\b(quantity|qty)\\s+(is\\s+)?missing\\b",
+   34
+  ],
+  [
+   "\\s*[\\(\\[]?\\s*\\b(no|without)\\s+(quantity|qty)(\\s+(given|stated|mentioned))?\\b\\s*[\\)\\]]?",
+   34
+  ],
+  [
+   "\\s*[\\(\\[]?\\s*الكمي[ةه]\\s+(غير|مش)\\s+\\S+\\s*[\\)\\]]?",
+   34
+  ]
+ ],
+ "off card ar": "⚠️ *تصريح الخروج غير متاح*\n\n_إعدادات تصريح الخروج على حاسوب المكتب تالفة. يرجى إبلاغ المالك._",
+ "off card en": "⚠️ *Gate pass unavailable*\n\n_The gate pass settings on the office PC are damaged. Please tell the owner._",
+ "off card fr": "⚠️ *Gate pass unavailable*\n\n_The gate pass settings on the office PC are damaged. Please tell the owner._",
+ "phrase ''": [
+  false,
+  "",
+  "",
+  "",
+  "Wood"
+ ],
+ "phrase 'Cement - quantity is missing'": [
+  true,
+  "Cement",
+  "Cement",
+  "Cement",
+  "Wood: Cement"
+ ],
+ "phrase 'Generator qty not known; Pump 2'": [
+  true,
+  "Generator; Pump 2",
+  "Generator; Pump 2",
+  "Generator; Pump 2",
+  "Wood: Generator; Pump 2"
+ ],
+ "phrase 'Pipes (without qty mentioned)'": [
+  true,
+  "Pipes",
+  "Pipes",
+  "Pipes",
+  "Wood: Pipes"
+ ],
+ "phrase 'Pipes [as shown in the photos, quantity unknown]'": [
+  true,
+  "Pipes",
+  "Pipes",
+  "Pipes",
+  "Wood: Pipes"
+ ],
+ "phrase 'Qty unspecified'": [
+  true,
+  "",
+  "",
+  "",
+  "Wood"
+ ],
+ "phrase 'Sand no quantity'": [
+  true,
+  "Sand",
+  "Sand",
+  "Sand",
+  "Wood: Sand"
+ ],
+ "phrase 'Wood (quantity not stated)'": [
+  true,
+  "Wood",
+  "Wood",
+  "Wood",
+  "Wood: Wood"
+ ],
+ "phrase 'Wood 5 logs'": [
+  false,
+  "Wood 5 logs",
+  "Wood 5 logs",
+  "Wood 5 logs",
+  "Wood: Wood 5 logs"
+ ],
+ "phrase 'Wood, qty not given'": [
+  true,
+  "Wood",
+  "Wood",
+  "Wood",
+  "Wood: Wood"
+ ],
+ "phrase 'n/a'": [
+  false,
+  "n/a",
+  "",
+  "N/a",
+  "Wood"
+ ],
+ "phrase 'no qty'": [
+  true,
+  "",
+  "",
+  "",
+  "Wood"
+ ],
+ "phrase 'quantity not provided'": [
+  true,
+  "",
+  "",
+  "",
+  "Wood"
+ ],
+ "phrase 'quantity surveyor desk'": [
+  false,
+  "quantity surveyor desk",
+  "quantity surveyor desk",
+  "Quantity surveyor desk",
+  "Wood: quantity surveyor desk"
+ ],
+ "phrase 'unknown'": [
+  false,
+  "unknown",
+  "",
+  "Unknown",
+  "Wood"
+ ],
+ "phrase 'الكمية كاملة'": [
+  false,
+  "الكمية كاملة",
+  "الكمية كاملة",
+  "الكمية كاملة",
+  "Wood: الكمية كاملة"
+ ],
+ "phrase 'خشب (الكمية غير محددة)'": [
+  true,
+  "خشب",
+  "خشب",
+  "خشب",
+  "Wood: خشب"
+ ],
+ "phrase 'خشب الكميه مش معروفه'": [
+  true,
+  "خشب",
+  "خشب",
+  "خشب",
+  "Wood: خشب"
+ ],
+ "qa card 000 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 1 صورة\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 000 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 1 photo\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 001 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 001 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 002 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 002 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 003 ar plate_confirm": "🚚 *أكّد اللوحة*\n🔎 *تم فحص:* 1 صورة\n🔎 *المقروء:* DUBAI A 45678\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+ "qa card 003 en plate_confirm": "🚚 *Confirm the plate*\n🔎 *Checked:* 1 photo\n🔎 *Read:* DUBAI A 45678\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "qa card 004 ar plate_confirm": "🚚 *أكّد اللوحة*\n🔎 *تم فحص:* 1 صورة\n🔎 *المقروء:* DUBAI T 1050\n\n_رد بـ YES لاعتمادها، أو أرسل اللوحة أو صورة ثانية._",
+ "qa card 004 en plate_confirm": "🚚 *Confirm the plate*\n🔎 *Checked:* 1 photo\n🔎 *Read:* DUBAI T 1050\n\n_Reply YES to use it, or send the plate or a second photo._",
+ "qa card 005 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 1 صورة\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 005 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 1 photo\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 006 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 006 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 007 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* عجمان B 91234\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 007 en driver": "👤 *Driver needed*\n🚚 *Plate:* عجمان B 91234\n\n_Send the driver's name or phone._",
+ "qa card 008 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 2 صور\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 008 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 2 photos\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 009 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 2 صور\n🔎 *المقروء:* 45678\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 009 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 2 photos\n🔎 *Read:* 45678\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 010 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* ABU DHABI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 010 en driver": "👤 *Driver needed*\n🚚 *Plate:* ABU DHABI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 011 ar plate_emirate": "🚚 *الإمارة مطلوبة*\n🔎 *تم فحص:* 2 صور\n🔎 *المقروء:* A 45678\n\n_أرسل الإمارة، أو اللوحة مع الإمارة، مثال: دبي A 12345._",
+ "qa card 011 en plate_emirate": "🚚 *Emirate needed*\n🔎 *Checked:* 2 photos\n🔎 *Read:* A 45678\n\n_Send the emirate, or the plate with its emirate, e.g. DUBAI A 12345._",
+ "qa card 012 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* ABU DHABI 50 12345\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 012 en driver": "👤 *Driver needed*\n🚚 *Plate:* ABU DHABI 50 12345\n\n_Send the driver's name or phone._",
+ "qa card 013 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* AJMAN 91234\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 013 en driver": "👤 *Driver needed*\n🚚 *Plate:* AJMAN 91234\n\n_Send the driver's name or phone._",
+ "qa card 014 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* AJMAN B 91234\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 014 en driver": "👤 *Driver needed*\n🚚 *Plate:* AJMAN B 91234\n\n_Send the driver's name or phone._",
+ "qa card 015 ar vehicle": "🚚 *نوع المركبة مطلوب*\n🚚 *اللوحة:* AJMAN B 91234\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+ "qa card 015 en vehicle": "🚚 *Vehicle type needed*\n🚚 *Plate:* AJMAN B 91234\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "qa card 016 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 2 صور\n🔎 *المقروء:* AJMAN B 91234\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 016 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 2 photos\n🔎 *Read:* AJMAN B 91234\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 017 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI 4533\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 017 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI 4533\n\n_Send the driver's name or phone._",
+ "qa card 018 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 018 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI 45678\n\n_Send the driver's name or phone._",
+ "qa card 019 ar plate_pick": "🚚 *أي لوحة؟*\n🔎 *المقروء:* DUBAI 90011\n\n1. *DUBAI M 90010*\n2. *DUBAI Z 90001*\n3. *DUBAI 90003*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "qa card 019 en plate_pick": "🚚 *Which plate?*\n🔎 *Read:* DUBAI 90011\n\n1. *DUBAI M 90010*\n2. *DUBAI Z 90001*\n3. *DUBAI 90003*\n\n_Reply the number, or send the plate._",
+ "qa card 020 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45679\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 020 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45679\n\n_Send the driver's name or phone._",
+ "qa card 021 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 021 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 022 ar vehicle": "🚚 *نوع المركبة مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل نوع المركبة، مثال: سطحة أو بيك أب._",
+ "qa card 022 en vehicle": "🚚 *Vehicle type needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the vehicle type, e.g. flatbed or pickup._",
+ "qa card 023 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* FUJAIRAH 5432\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 023 en driver": "👤 *Driver needed*\n🚚 *Plate:* FUJAIRAH 5432\n\n_Send the driver's name or phone._",
+ "qa card 024 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* RAK K 30011\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 024 en driver": "👤 *Driver needed*\n🚚 *Plate:* RAK K 30011\n\n_Send the driver's name or phone._",
+ "qa card 025 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* SHARJAH 3 55158\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 025 en driver": "👤 *Driver needed*\n🚚 *Plate:* SHARJAH 3 55158\n\n_Send the driver's name or phone._",
+ "qa card 026 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* SHARJAH 55158\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 026 en driver": "👤 *Driver needed*\n🚚 *Plate:* SHARJAH 55158\n\n_Send the driver's name or phone._",
+ "qa card 027 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 027 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 028 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* UAQ A 1234\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 028 en driver": "👤 *Driver needed*\n🚚 *Plate:* UAQ A 1234\n\n_Send the driver's name or phone._",
+ "qa card 029 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 2 صور\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 029 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 2 photos\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 030 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 030 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 45678\n\n_Send the driver's name or phone._",
+ "qa card 031 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* SHARJAH C 67890\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 031 en driver": "👤 *Driver needed*\n🚚 *Plate:* SHARJAH C 67890\n\n_Send the driver's name or phone._",
+ "qa card 032 ar plate_unread": "🚚 *تعذرت قراءة اللوحة*\n🔎 *تم فحص:* 2 صور · الملكية\n\n_أرسل رقم اللوحة، أو صورة أقرب للوحة._",
+ "qa card 032 en plate_unread": "🚚 *Plate not readable*\n🔎 *Checked:* 2 photos · registration card\n\n_Send the plate number, or a closer photo of the plate._",
+ "qa card 033 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI D 40404\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 033 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI D 40404\n\n_Send the driver's name or phone._",
+ "qa card 034 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* AJMAN B 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 034 en driver": "👤 *Driver needed*\n🚚 *Plate:* AJMAN B 45678\n\n_Send the driver's name or phone._",
+ "qa card 035 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 035 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI 45678\n\n_Send the driver's name or phone._",
+ "qa card 036 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 11111\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 036 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 11111\n\n_Send the driver's name or phone._",
+ "qa card 037 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI A 22222\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 037 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI A 22222\n\n_Send the driver's name or phone._",
+ "qa card 038 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI B 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 038 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI B 45678\n\n_Send the driver's name or phone._",
+ "qa card 039 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* DUBAI C 45678\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 039 en driver": "👤 *Driver needed*\n🚚 *Plate:* DUBAI C 45678\n\n_Send the driver's name or phone._",
+ "qa card 040 ar plate_pick": "🚚 *أي لوحة؟*\n🔎 *المقروء:* 90003\n\n1. *DUBAI-90003*\n2. *SHARJAH-90003*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "qa card 040 en plate_pick": "🚚 *Which plate?*\n🔎 *Read:* 90003\n\n1. *DUBAI-90003*\n2. *SHARJAH-90003*\n\n_Reply the number, or send the plate._",
+ "qa card 041 ar plate_pick": "🚚 *أي لوحة؟*\n🔎 *المقروء:* DUBAI Z 90001\n\n1. *DUBAI-Z-90001*\n2. *SHARJAH-7-90002*\n\n_أرسل الرقم، أو أرسل اللوحة._",
+ "qa card 041 en plate_pick": "🚚 *Which plate?*\n🔎 *Read:* DUBAI Z 90001\n\n1. *DUBAI-Z-90001*\n2. *SHARJAH-7-90002*\n\n_Reply the number, or send the plate._",
+ "qa card 042 ar driver": "👤 *السائق مطلوب*\n🚚 *اللوحة:* AJMAN B 91234\n\n_أرسل اسم السائق أو رقم هاتفه._",
+ "qa card 042 en driver": "👤 *Driver needed*\n🚚 *Plate:* AJMAN B 91234\n\n_Send the driver's name or phone._",
+ "qa card 043 ar driver_pick": "👤 *أي سائق؟*\n\n1. *YANKEE NEWDRIVER SECOND*\n2. *ZULU OTHER PERSON*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+ "qa card 043 en driver_pick": "👤 *Which driver?*\n\n1. *YANKEE NEWDRIVER SECOND*\n2. *ZULU OTHER PERSON*\n\n_Reply the number, or send the driver's name._",
+ "qa card 044 ar driver_pick": "👤 *أي سائق؟*\n\n1. *ZULU LICENCE HOLDER*\n2. *XRAY OTHER LICENCE*\n\n_أرسل الرقم، أو أرسل اسم السائق._",
+ "qa card 044 en driver_pick": "👤 *Which driver?*\n\n1. *ZULU LICENCE HOLDER*\n2. *XRAY OTHER LICENCE*\n\n_Reply the number, or send the driver's name._",
+ "qa card 045 ar cancelled": "❌ *تم إلغاء طلب التصريح*\n\n_أرسل /gp للبدء من جديد._",
+ "qa card 045 en cancelled": "❌ *Gate pass cancelled*\n\n_Send /gp to start again._",
+ "qa card 046 ar driver_range": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 2\n\n_أرسل رقماً من 1 إلى 2، أو أرسل اسم السائق._",
+ "qa card 046 en driver_range": "❓ *Pick from the list*\n📌 *Choices:* 1 - 2\n\n_Reply a number from 1 to 2, or send the driver's name._",
+ "qa card 047 ar edit_not_found": "🔎 *غير موجود في قائمة المواد*\n\n_لم يتغير شيء. اكتب السطر المطلوب، مثال: احذف 2._",
+ "qa card 047 en edit_not_found": "🔎 *Not on the material list*\n\n_Nothing was changed. Reply with the line to change, e.g. remove 2._",
+ "qa card 048 ar edit_unclear": "✏️ *ما الذي تريد تغييره؟*\n\n_مثال: احذف 2 · Waler beam 3.00 إلى 50 · أضف إسمنت 20 كيس · لوحة DUBAI A 12345 · السائق علي._",
+ "qa card 048 en edit_unclear": "✏️ *What should I change?*\n\n_e.g. remove 2 · Waler beam 3.00 to 50 · add Cement 20 bags · plate DUBAI A 12345 · driver Ali._",
+ "qa card 049 ar edit_what": "✏️ *تعديل التصريح*\n\n_اكتب ما تريد تغييره: المواد أو اللوحة أو السائق._",
+ "qa card 049 en edit_what": "✏️ *Edit gate pass*\n\n_Tell me what to change: material, plate or driver._",
+ "qa card 050 ar expired": "⌛ *تم إيقاف التصريح مؤقتاً*\n⏳ *السبب:* لا رسائل منذ 30 دقيقة\n\n_أرسل /gp عندما تكون جاهزاً للمتابعة._",
+ "qa card 050 en expired": "⌛ *Gate pass paused*\n⏳ *Reason:* No message for 30 minutes\n\n_Send /gp when you are ready to continue._",
+ "qa card 051 ar material": "📦 *المواد مطلوبة*\n\n_أرسل ما سيخرج والكمية، مثال: 3 كمبروسر._",
+ "qa card 051 en material": "📦 *Material needed*\n\n_Send what is leaving and the quantity, e.g. 3 compressors._",
+ "qa card 052 ar mode": "🚚 *وضع تصريح البوابة*\n📷 *1. الصور:* الشاحنة وبطاقة المركبة (الملكية) وهوية السائق\n📦 *2. المواد:* ما سيخرج والكمية\n\n_أرسل الصور والمواد للبدء._",
+ "qa card 052 en mode": "🚚 *Gate Pass Mode*\n📷 *1. Photos:* the truck, the vehicle card (mulkiya) and the driver ID\n📦 *2. Material:* what is leaving and the quantity\n\n_Send the photos and the material to begin._",
+ "qa card 053 ar photos": "📷 *صور الشاحنة مطلوبة*\n\n_أرسل صور الشاحنة ثم المواد._",
+ "qa card 053 en photos": "📷 *Truck photos needed*\n\n_Send the truck photos, then the material._",
+ "qa card 054 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *القراءة الأولى:* DUBAI A 45678\n🚚 *القراءة الثانية:* AJMAN A 45678\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 054 en plate_conflict": "❓ *Plates do not match*\n📄 *First read:* DUBAI A 45678\n🚚 *Second read:* AJMAN A 45678\n\n_Send the plate to use._",
+ "qa card 055 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *الملكية (مولكية):* DUBAI B 45678\n🚚 *صور الشاحنة:* AJMAN B 45678\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 055 en plate_conflict": "❓ *Plates do not match*\n📄 *Registration card:* DUBAI B 45678\n🚚 *Truck photos:* AJMAN B 45678\n\n_Send the plate to use._",
+ "qa card 056 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *الملكية (مولكية):* AJMAN B 45678\n🚚 *صور الشاحنة:* DUBAI 45678\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 056 en plate_conflict": "❓ *Plates do not match*\n📄 *Registration card:* AJMAN B 45678\n🚚 *Truck photos:* DUBAI 45678\n\n_Send the plate to use._",
+ "qa card 057 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *الملكية (مولكية):* DUBAI A 22222\n🚚 *صور الشاحنة:* DUBAI A 11111\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 057 en plate_conflict": "❓ *Plates do not match*\n📄 *Registration card:* DUBAI A 22222\n🚚 *Truck photos:* DUBAI A 11111\n\n_Send the plate to use._",
+ "qa card 058 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *القراءة الأولى:* DUBAI A 11111\n🚚 *القراءة الثانية:* DUBAI A 22222\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 058 en plate_conflict": "❓ *Plates do not match*\n📄 *First read:* DUBAI A 11111\n🚚 *Second read:* DUBAI A 22222\n\n_Send the plate to use._",
+ "qa card 059 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *الملكية (مولكية):* AJMAN B 11111\n🚚 *صور الشاحنة:* DUBAI A 45678\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 059 en plate_conflict": "❓ *Plates do not match*\n📄 *Registration card:* AJMAN B 11111\n🚚 *Truck photos:* DUBAI A 45678\n\n_Send the plate to use._",
+ "qa card 060 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *القراءة الأولى:* DUBAI A 11111\n🚚 *القراءة الثانية:* DUBAI B 33333\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 060 en plate_conflict": "❓ *Plates do not match*\n📄 *First read:* DUBAI A 11111\n🚚 *Second read:* DUBAI B 33333\n\n_Send the plate to use._",
+ "qa card 061 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *الملكية (مولكية):* DUBAI C 45678\n🚚 *صور الشاحنة:* DUBAI B 45678\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 061 en plate_conflict": "❓ *Plates do not match*\n📄 *Registration card:* DUBAI C 45678\n🚚 *Truck photos:* DUBAI B 45678\n\n_Send the plate to use._",
+ "qa card 062 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *السجل:* DUBAI Z 90001\n🚚 *صور الشاحنة:* SHARJAH 7 90002\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 062 en plate_conflict": "❓ *Plates do not match*\n📄 *Register:* DUBAI Z 90001\n🚚 *Truck photos:* SHARJAH 7 90002\n\n_Send the plate to use._",
+ "qa card 063 ar plate_conflict": "❓ *اللوحات غير متطابقة*\n📄 *السجل:* DUBAI Z 90001\n🚚 *صور الشاحنة:* SHARJAH 90001\n\n_أرسل اللوحة المعتمدة._",
+ "qa card 063 en plate_conflict": "❓ *Plates do not match*\n📄 *Register:* DUBAI Z 90001\n🚚 *Truck photos:* SHARJAH 90001\n\n_Send the plate to use._",
+ "qa card 064 ar plate_range": "❓ *اختر من القائمة*\n📌 *الخيارات:* 1 - 3\n\n_أرسل رقماً من 1 إلى 3، أو أرسل اللوحة._",
+ "qa card 064 en plate_range": "❓ *Pick from the list*\n📌 *Choices:* 1 - 3\n\n_Reply a number from 1 to 3, or send the plate._",
+ "qa card 065 ar preparing": "⏳ *جاري تجهيز تصريح البوابة*\n\n_أقرأ الصور والسجل. لحظة من فضلك._",
+ "qa card 065 en preparing": "⏳ *Preparing your gate pass*\n\n_Reading the photos and the register. One moment._",
+ "qa card 066 ar renamed": "ℹ️ *تغيّر أمر التصريح*\n\n_أرسل /gp لبدء تصريح البوابة._",
+ "qa card 066 en renamed": "ℹ️ *Gate pass command changed*\n\n_Send /gp to start a gate pass._",
+ "qa card 067 ar which": "❓ *أي واحد تقصد؟*\n🚚 *اللوحة:* DUBAI A 45678\n📄 *التصريح:* TEST-4\n\n_رد بـ YES على البطاقة التي تقصدها._",
+ "qa card 067 en which": "❓ *Which one do you mean?*\n🚚 *Plate:* DUBAI A 45678\n📄 *Pass:* TEST-4\n\n_Swipe-reply YES to the card you mean._",
+ "qa card 068 ar working": "⏳ *جاري العمل عليه*\n\n_أقرأ الصور. المسودة ستصلك قريباً._",
+ "qa card 068 en working": "⏳ *Working on it*\n\n_Reading the photos. Your draft follows._",
+ "qa draft 000 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n📦 *البند:* غير موجود\nℹ️ *ملاحظة:* القراءة دون اتصال، راجعها بعناية\n⚠️ *يرجى المراجعة:* لم أجد السائق — أرسل مثلاً 'driver is Ali Khan'\n❓ *سؤال:* ما رقم اللوحة وما الذي سيخرج؟ أرسل مثلاً: 'plate is Dubai C 12345, material is 2 compressors'.\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 000 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n📦 *Item:* not found\nℹ️ *Note:* Read offline, check it carefully\n⚠️ *Please check:* Driver not found — reply e.g. 'driver is Ali Khan'\n❓ *Question:* What is the plate number and what is leaving? Reply e.g. 'plate is Dubai C 12345, material is 2 compressors'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 001 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Tipper Truck\n📦 *البند:* Steel Bars: 40\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* المواد مقروءة من الصور — يرجى المراجعة\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 001 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Tipper Truck\n📦 *Item:* Steel Bars: 40\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Material read from the photos — please check\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 002 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Pickup\n📦 *البند:* Pickup: 1\nℹ️ *ملاحظة:* القراءة دون اتصال، راجعها بعناية\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n⚠️ *يرجى المراجعة:* لم أجد السائق — أرسل مثلاً 'driver is Ali Khan'\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 002 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Pickup\n📦 *Item:* Pickup: 1\nℹ️ *Note:* Read offline, check it carefully\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n⚠️ *Please check:* Driver not found — reply e.g. 'driver is Ali Khan'\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 003 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-Z-90001\n🚛 *المركبة:* Test Truck\n📦 *البند:* Test Truck: 1\n👤 *السائق:* ALPHA TESTER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 003 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-Z-90001\n🚛 *Vehicle:* Test Truck\n📦 *Item:* Test Truck: 1\n👤 *Driver:* ALPHA TESTER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 004 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* غير موجود\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n❓ *سؤال:* ما رقم اللوحة؟ أرسل مثلاً: 'plate is Dubai C 12345'.\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 004 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* not found\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n❓ *Question:* What is the plate number? Reply e.g. 'plate is Dubai C 12345'.\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 005 ar": "✏️ *تم التحديث: اللوحة*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-12345\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 005 en": "✏️ *Updated: plate*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-12345\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 006 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-12345\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 006 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-12345\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 007 ar": "✏️ *تم التحديث: إضافة صورة*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 007 en": "✏️ *Updated: photo added*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 008 ar": "✏️ *تم التحديث: اللوحة*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 008 en": "✏️ *Updated: plate*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 009 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 009 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 010 ar": "📄 *التصريح TEST-5 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 5 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 010 en": "📄 *Pass TEST-5 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 5 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 011 ar": "✏️ *تم التحديث: المركبة*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* flatbed\n📦 *البند:* Flatbed: 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 011 en": "✏️ *Updated: vehicle*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* flatbed\n📦 *Item:* Flatbed: 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 012 ar": "✏️ *تم التحديث: تبديل الصور*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* flatbed\n📦 *البند:* Flatbed: 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 012 en": "✏️ *Updated: photos swapped*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* flatbed\n📦 *Item:* Flatbed: 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 013 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* flatbed\n📦 *البند:* Flatbed: 1\n👤 *السائق:* YANKEE READER\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 013 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* flatbed\n📦 *Item:* Flatbed: 1\n👤 *Driver:* YANKEE READER\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 014 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Excavator (Hyundai R220LC-7): 1\n👤 *السائق:* ZULU LOWBED\n⚠️ *يرجى المراجعة:* البند: المركبة نفسها — صحّحه إذا كان شيء آخر سيخرج\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 014 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Excavator (Hyundai R220LC-7): 1\n👤 *Driver:* ZULU LOWBED\n⚠️ *Please check:* Item: the vehicle itself — correct it if something else is leaving\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 015 ar": "✏️ *تم التحديث: المواد*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Compressors: 2\n👤 *السائق:* YANKEE READER\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 015 en": "✏️ *Updated: material*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Compressors: 2\n👤 *Driver:* YANKEE READER\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 016 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Compressors: 2\n👤 *السائق:* YANKEE READER\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 016 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Compressors: 2\n👤 *Driver:* YANKEE READER\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 017 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Pickup\n📦 *البند:* Compressors: 3\n👤 *السائق:* YANKEE READER\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 017 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Pickup\n📦 *Item:* Compressors: 3\n👤 *Driver:* YANKEE READER\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 018 ar": "✏️ *تم التحديث: السائق*\n📄 *التصريح:* TEST-4\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Compressors: 2\n👤 *السائق:* ZULU TESTER\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 018 en": "✏️ *Updated: driver*\n📄 *Pass:* TEST-4\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Compressors: 2\n👤 *Driver:* ZULU TESTER\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "qa draft 019 ar": "📄 *التصريح TEST-4 جاهز*\n🚚 *اللوحة:* DUBAI-C-54321\n🚛 *المركبة:* Excavator (Hyundai R220LC-7)\n📦 *البند:* Compressors: 2\n👤 *السائق:* ZULU TESTER\n\n_أرسل YES 4 لإرساله إلى مدير المشروع، أو صحّحه (مثال: 'plate is Dubai C 12345'، 'material is 2 compressors')._",
+ "qa draft 019 en": "📄 *Pass TEST-4 ready*\n🚚 *Plate:* DUBAI-C-54321\n🚛 *Vehicle:* Excavator (Hyundai R220LC-7)\n📦 *Item:* Compressors: 2\n👤 *Driver:* ZULU TESTER\n\n_Reply YES 4 to send it to the CM, or correct it (e.g. 'plate is Dubai C 12345', 'material is 2 compressors')._",
+ "questions": {
+  "driver name": "👤 Which driver?",
+  "material items": "📦 What material and quantity?",
+  "photos": "📷 Please send the truck photos.",
+  "plate number": "🚚 Which plate?",
+  "plate or driver name": "🚚 Which plate or driver?",
+  "vehicle type": "🚛 Which vehicle type?"
+ },
+ "start words": [
+  "/gp",
+  "gate pass",
+  "gate-pass",
+  "gatepass",
+  "تصريح خروج"
+ ],
+ "why ''": "check the request",
+ "why '*Pass not prepared*\\nWARNING: driving licence expired on 1 Jan 2026'": "driving licence expired on 1 Jan 2026",
+ "why 'Pass not prepared\\n\\n*Something else*'": "Something else",
+ "why 'WARNING:   x'": "x",
+ "why 'pass not prepared'": "check the request"
+}

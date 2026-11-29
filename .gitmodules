@@ -1,0 +1,3 @@
+[submodule "third_party/whatsapp-mcp-server"]
+	path = third_party/whatsapp-mcp-server
+	url = https://github.com/HalemoGPA/whatsapp-mcp-server

@@ -1,0 +1,785 @@
+{
+  "format": 1,
+  "id": "demo",
+  "bot": {
+    "name_en": "Zev Bot",
+    "name_ar": "زيف بوت"
+  },
+  "project": {
+    "team_intro": "the Northgate Builders team on the Harbour View 3105 project",
+    "agent_facts": "the Northgate Builders document control team on the Harbour View 3105 project (the consultant is KESTREL)",
+    "consultant_name": "KESTREL",
+    "own_project_words": [
+      "harbour",
+      "plaza",
+      "3105",
+      "hvp"
+    ],
+    "consultant_words": [
+      "kestrel"
+    ],
+    "consultant_rx_en": "kestrel(?:co)?",
+    "consultant_words_en": [
+      "kestrel",
+      "kestrelco"
+    ],
+    "consultant_words_ar": [
+      "كيستريل",
+      "كستريل"
+    ],
+    "site_words_en": [
+      "harbour",
+      "view"
+    ],
+    "register_words_en": [
+      "plaza"
+    ]
+  },
+  "replies": {
+    "out_of_scope_note_en": "I only hold the document register for Harbour View 3105 (submittals, RFIs, inspections).",
+    "out_of_scope_note_ar": "أحتفظ فقط بسجل الوثائق لمشروع هاربر فيو 3105 (المقدمات وطلبات المعلومات والفحوصات)."
+  },
+  "examples": {
+    "card_heading": "Quillcell submittal",
+    "topic_word": "quillcell",
+    "mail_letter_en": "KESTREL letter 12 Nov",
+    "mail_letter_ar": "خطاب KESTREL 12 نوفمبر"
+  },
+  "voice": {
+    "hint": "Northgate Builders, Harbour View, Kestrel, Quillcell, Fernside Gardens, Tideway MEP, gate pass, submittal, shop drawing, material approval, method statement, HVP-PLAZA, SD, MAT, WIR, MIR, RFI"
+  },
+  "mail": {
+    "own_domains": [
+      "harbourdev.example",
+      "northgate-builders.example",
+      "kestrel-group.example",
+      "kestrelco.example"
+    ],
+    "our_senders": [
+      "northgate-builders.example"
+    ]
+  },
+  "vault": {
+    "skill_names": [
+      "demo-logging",
+      "demo-submittal-email",
+      "demo-scan-filing",
+      "demo-sd-transmittal",
+      "demo-return-forward",
+      "demo-attendance"
+    ]
+  },
+  "topics": {
+    "synonyms": {
+      "artificial grass": [
+        "artificial grass",
+        "artificial turf",
+        "synthetic grass",
+        "synthetic turf",
+        "astro turf",
+        "astroturf",
+        "turf"
+      ],
+      "quillcell": [
+        "quillcell",
+        "quill cell",
+        "quill-cell",
+        "hdpe quillcell",
+        "quillcells"
+      ],
+      "lighting": [
+        "lighting",
+        "light",
+        "luminaire",
+        "light fitting",
+        "lighting fitting",
+        "light fixture",
+        "lighting fixture"
+      ],
+      "external": [
+        "external",
+        "exterior",
+        "outdoor",
+        "outside",
+        "landscape"
+      ],
+      "geofoam": [
+        "geofoam",
+        "geo foam",
+        "eps",
+        "expanded polystyrene",
+        "expanded polystyrene foam"
+      ],
+      "playground": [
+        "playground",
+        "play"
+      ],
+      "artwork": [
+        "artwork",
+        "art work",
+        "art wall",
+        "art walls",
+        "feature wall art"
+      ],
+      "paving": [
+        "paving",
+        "hardscape",
+        "hard scape",
+        "hardscaping"
+      ],
+      "planting": [
+        "planting",
+        "softscape",
+        "soft scape",
+        "landscape planting",
+        "softscaping"
+      ]
+    },
+    "dc_words": [
+      "quillcell",
+      "quillcells",
+      "quill cell",
+      "quill-cell",
+      "artificial grass",
+      "artificial turf",
+      "synthetic grass",
+      "synthetic turf",
+      "astroturf",
+      "astro turf",
+      "light fitting",
+      "light fittings",
+      "light fixture",
+      "lighting fixture",
+      "luminaire"
+    ]
+  },
+  "doctypes": {
+    "codes": [
+      "SD",
+      "MAT",
+      "PRQ",
+      "MS",
+      "TEC",
+      "RFI",
+      "NCR",
+      "SOR",
+      "WFI",
+      "WIR",
+      "MIR",
+      "SAM",
+      "CVI"
+    ],
+    "aliases": {
+      "MT": "MAT",
+      "PQ": "PRQ"
+    },
+    "ncr": [
+      "NCR",
+      "SOR",
+      "WFI"
+    ],
+    "display_order": [
+      "MAT",
+      "PRQ",
+      "MS",
+      "SD",
+      "TEC",
+      "SAM",
+      "RFI",
+      "CVI",
+      "NCR",
+      "SOR",
+      "WFI",
+      "WIR",
+      "MIR"
+    ],
+    "inspection": [
+      "WIR",
+      "MIR"
+    ],
+    "summary": [
+      "SD",
+      "MAT",
+      "MS",
+      "TEC",
+      "PRQ",
+      "SAM",
+      "RFI"
+    ],
+    "submittal": [
+      "SD",
+      "MAT",
+      "MS",
+      "TEC",
+      "PRQ",
+      "SAM"
+    ],
+    "submittal_numbers": [
+      "SD",
+      "MAT",
+      "PRQ",
+      "MS",
+      "TEC",
+      "SAM"
+    ],
+    "submittal_with_rfi": [
+      "SD",
+      "MAT",
+      "PRQ",
+      "MS",
+      "TEC",
+      "SAM",
+      "RFI"
+    ],
+    "return": [
+      "SD",
+      "MAT",
+      "PRQ",
+      "MS",
+      "TEC",
+      "SAM",
+      "RFI",
+      "WIR",
+      "MIR",
+      "CVI"
+    ]
+  },
+  "disciplines": {
+    "names_en": {
+      "LAN": "landscape",
+      "MEP": "MEP",
+      "CIV": "civil",
+      "ARC": "architectural",
+      "STR": "structural",
+      "ELE": "electrical",
+      "MEC": "mechanical",
+      "PLU": "plumbing",
+      "INF": "infrastructure"
+    },
+    "names_ar": {
+      "LAN": "تنسيق الحدائق",
+      "MEP": "MEP",
+      "CIV": "مدنية",
+      "ARC": "معمارية",
+      "STR": "إنشائية",
+      "ELE": "كهربائية",
+      "MEC": "ميكانيكية",
+      "PLU": "سباكة",
+      "INF": "بنية تحتية"
+    }
+  },
+  "status": {
+    "code_words_en": {
+      "A": "approved",
+      "B": "approved as noted",
+      "C": "revise & resubmit",
+      "D": "not approved",
+      "UR": "under review",
+      "W": "withdrawn",
+      "R": "responded",
+      "HOLD": "on hold"
+    },
+    "code_words_ar": {
+      "A": "معتمد",
+      "B": "معتمد مع ملاحظات",
+      "C": "مطلوب تعديل وإعادة تقديم",
+      "D": "غير معتمد",
+      "UR": "قيد المراجعة",
+      "W": "مسحوب",
+      "R": "تم الرد",
+      "HOLD": "معلق"
+    },
+    "submittal_words": {
+      "A": "Approved",
+      "B": "Approved as noted",
+      "C": "Revise & resubmit",
+      "D": "Not approved",
+      "UR": "Under review",
+      "W": "Withdrawn",
+      "FI": "For information only",
+      "NA": "Not applicable",
+      "HOLD": "On hold"
+    },
+    "ncr_words": {
+      "C": "Closed",
+      "O": "Open",
+      "UR": "Under review",
+      "NR": "Not required",
+      "X": "Cancelled",
+      "NA": "Not applicable",
+      "HOLD": "On hold"
+    }
+  },
+  "approvals": {
+    "ok_words": [
+      "ok",
+      "okay",
+      "yes",
+      "approve",
+      "approved",
+      "تمام",
+      "موافق",
+      "نعم",
+      "اوكي"
+    ],
+    "req_only_yes": [
+      "proceed",
+      "send",
+      "go",
+      "ارسل",
+      "ابعت"
+    ],
+    "app_only_yes": [
+      "approve",
+      "approved",
+      "موافق",
+      "اوافق",
+      "معتمد",
+      "اعتمد",
+      "اعتماد",
+      "اعتمدت",
+      "accept",
+      "accepted",
+      "agreed",
+      "confirm",
+      "confirmed"
+    ],
+    "yes": [
+      "yes",
+      "y",
+      "نعم",
+      "ايوه",
+      "ايوا",
+      "اي",
+      "ايه",
+      "yep",
+      "yeah"
+    ],
+    "lenient_yes_extra": [
+      "ok",
+      "okay",
+      "okey",
+      "okk",
+      "k",
+      "kk",
+      "sure",
+      "yup",
+      "yea",
+      "tamam",
+      "tmam",
+      "aywa",
+      "aiwa",
+      "naam",
+      "naem",
+      "mashi",
+      "تمام",
+      "اوكي",
+      "اوك",
+      "اوكيه",
+      "اكيد",
+      "اه",
+      "اها",
+      "ماشي",
+      "طيب",
+      "زين",
+      "صح",
+      "صحيح",
+      "حاضر",
+      "ابشر",
+      "يصير",
+      "ممتاز",
+      "تم",
+      "تمت"
+    ],
+    "req_only_no": [
+      "cancel",
+      "stop",
+      "الغاء"
+    ],
+    "app_only_no": [
+      "reject",
+      "rejected",
+      "decline",
+      "declined",
+      "مرفوض",
+      "رفض",
+      "ارفض",
+      "رفضت"
+    ],
+    "any_no": [
+      "no",
+      "n",
+      "nope",
+      "nah",
+      "لا",
+      "لاا",
+      "لاه",
+      "لع"
+    ],
+    "no_phrases": [
+      [
+        "غير",
+        "موافق"
+      ],
+      [
+        "مش",
+        "موافق"
+      ],
+      [
+        "ما",
+        "اوافق"
+      ],
+      [
+        "not",
+        "approved"
+      ],
+      [
+        "not",
+        "ok"
+      ],
+      [
+        "not",
+        "okay"
+      ],
+      [
+        "not",
+        "good"
+      ]
+    ],
+    "yes_phrases": [
+      [
+        "لا",
+        "مشكلة"
+      ],
+      [
+        "no",
+        "problem"
+      ],
+      [
+        "ما",
+        "في",
+        "مشكلة"
+      ]
+    ],
+    "blockers": [
+      "لا",
+      "لكن",
+      "بس",
+      "غلط",
+      "خطا",
+      "مش",
+      "ما",
+      "no",
+      "not",
+      "but",
+      "wrong",
+      "change",
+      "تعديل",
+      "عدل",
+      "غير",
+      "except",
+      "الا",
+      "however"
+    ]
+  },
+  "refs": {
+    "project_prefix": "HVP-PLAZA",
+    "party_suffix": "NGB-KES",
+    "prefix_variants": [
+      "HVP-PLAZA-",
+      "HVB-PLAZA-"
+    ],
+    "prefix_words": [
+      "hvp",
+      "plaza",
+      "ngb",
+      "kes"
+    ],
+    "example_full_ref": "HVP-PLAZA-XXX-YYY-NGB-KES-NNNN",
+    "party_codes": [
+      "NGB",
+      "KES"
+    ]
+  },
+  "gatepass": {
+    "brand_left_text": "NORTHGATE",
+    "brand_right_text": "harbourview",
+    "form": {
+      "frame_code": "DEM",
+      "pass_no_label": "PASS NO.",
+      "material_exit": {
+        "title": "MATERIAL EXIT PASS",
+        "contractor_label": "CONTRACTOR NAME:",
+        "scope_label": "SCOPE OF WORKS:",
+        "heads": [
+          "VEHICLE REGISTRATION",
+          "TYPE OF VEHICLE",
+          "DRIVER NAME",
+          "CONTACT NUMBER"
+        ],
+        "material_description": "MATERIAL DESCRIPTION",
+        "description_quantity": "DESCRIPTION WITH QUANTITY (ATTACH PHOTO ALSO)",
+        "reason": "REASON",
+        "stamp": "STAMP (CONTRACTOR)",
+        "approved_by_pass": "APPROVED BY GATE PASS",
+        "coordinator": "COORDINATOR(CONTRACTOR)",
+        "consultant": "APPROVED BY CONSULTANT",
+        "client": "APPROVED BY CLIENT",
+        "name": "NAME:",
+        "signature": "SIGNATURE:",
+        "security_title": "TO BE FILLED BY SECURITY OUT POST",
+        "security_heads": [
+          "CHECKED BY (NAME)",
+          "SIGNATURE",
+          "DATE",
+          "TIME OUT"
+        ],
+        "photo_label": "TRUCK / LOAD PHOTO",
+        "tile_not_provided": "not provided",
+        "tile_in_photo_beside": "in the photo beside",
+        "columns": [
+          [
+            "dl",
+            "DRIVING LICENCE"
+          ],
+          [
+            "eid",
+            "EMIRATES ID"
+          ],
+          [
+            "vl",
+            "VEHICLE LICENCE"
+          ]
+        ]
+      },
+      "access": {
+        "title": "ACCESS PASS",
+        "application": "ACCESS PASS REQUEST APPLICATION",
+        "columns": [
+          [
+            "SI",
+            22
+          ],
+          [
+            "NAME",
+            120
+          ],
+          [
+            "DESIGNATION",
+            62
+          ],
+          [
+            "CONTACT",
+            62
+          ],
+          [
+            "EMIRATE",
+            52
+          ],
+          [
+            "CODE",
+            34
+          ],
+          [
+            "NUMBER",
+            46
+          ],
+          [
+            "TYPE",
+            60
+          ],
+          [
+            "MAKE",
+            50
+          ],
+          [
+            "MODEL",
+            50
+          ],
+          [
+            "COLOUR",
+            44
+          ],
+          [
+            "APPLIED FOR",
+            76
+          ]
+        ],
+        "sign_heads": [
+          "APPLIED BY",
+          "APPROVED BY CM",
+          "APPROVED BY CONSULTANT"
+        ],
+        "name": "NAME:",
+        "signature": "SIGNATURE:",
+        "date": "DATE:",
+        "card_page_title": "GATEPASS",
+        "card_columns": [
+          [
+            "DRIVING LICENCE",
+            "dl"
+          ],
+          [
+            "EMIRATES ID",
+            "eid"
+          ],
+          [
+            "VEHICLE LICENSE",
+            "vl"
+          ]
+        ]
+      }
+    },
+    "pass_names": {
+      "material_exit": "Material Exit Pass",
+      "gate_access": "Gate Access Pass"
+    },
+    "sized_items": {
+      "ledger": 2,
+      "cuplock": 2,
+      "standard": 1,
+      "prop": 1,
+      "jack": 1,
+      "pipe": 1,
+      "beam": 1
+    }
+  },
+  "guard": {
+    "words": [
+      "Northgate Builders",
+      "Harbour View",
+      "Harbourview",
+      "Fernside Gardens",
+      "Tideway",
+      "Quillcell",
+      "HARBOURDEV",
+      "KESTREL",
+      "HVP",
+      "NGB",
+      "KES",
+      "3105"
+    ]
+  },
+  "coversheet": {
+    "red_stamp": 60.0,
+    "comment_ink": 14.0,
+    "tick_ink": 40.0,
+    "our_stamp": 120.0,
+    "clean_blue_max": 30.0
+  },
+  "masterlogs": {
+    "columns": [
+      [
+        "ref",
+        "^([a-z]{2,3}\\s+)?ref(\\.|erence)?\\s*(no\\.?)?$"
+      ],
+      [
+        "return",
+        "^date\\s+received$|^date\\s+released$|^date\\s+return|^close\\s*out\\s+date$|^returned_date$|^return(ed)?\\s+date$"
+      ],
+      [
+        "consultant_received",
+        "^[a-z]{2,4}\\s+received\\s+date$"
+      ],
+      [
+        "sent",
+        "^submitted\\s+date$|^[a-z]{2,4}\\s+submitted|^received\\s+date$|^submission\\s+date$|^sent[_ ]date$"
+      ],
+      [
+        "rev",
+        "^(sub\\.?\\s*)?rev(\\.|ision)?$"
+      ],
+      [
+        "title",
+        "^description$|^subject$|^title$"
+      ],
+      [
+        "status",
+        "^status$|^consultant_status$"
+      ],
+      [
+        "latest",
+        "^latest"
+      ],
+      [
+        "discipline",
+        "^discipline$|^dis$"
+      ],
+      [
+        "doc_date",
+        "^date\\s+of\\s+doc|^(ncr|sor|wfi)\\s+date$"
+      ]
+    ],
+    "skip_sheet_rx": "(?i)unused\\s+references|readme|legend"
+  },
+  "cutoff": {
+    "utc_offset_hours": 4,
+    "weekday_cutoff": "16:00",
+    "saturday_cutoff": "10:00",
+    "incoming_directions": [
+      "consultant",
+      "incoming",
+      "return"
+    ]
+  },
+  "closeouts": {
+    "sor_hours": 72,
+    "ncr_hours": 48
+  },
+  "hse": {
+    "noise": {
+      "kinds": {
+        "day": {
+          "slots": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            16
+          ],
+          "extra": 17,
+          "start": 6,
+          "template": "noise_day_base.docx",
+          "file": "Noise Monitoring Report {n} - {date}.docx",
+          "file_offset": 0
+        },
+        "night": {
+          "slots": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            0,
+            2,
+            3,
+            4
+          ],
+          "extra": 5,
+          "start": 18,
+          "template": "noise_night_base.docx",
+          "file": "Noise Monitoring Report-Night {n} - {date}.docx",
+          "file_offset": 1
+        }
+      },
+      "sop_day_hours": [
+        7,
+        20
+      ],
+      "meter_words": [
+        "ACMESOUND",
+        "STUDIO",
+        "XM-1000"
+      ],
+      "exceeded_rx": "limit\\?[ \\t\\u00a0]*(Yes|No)[ \\t\\u00a0]*\\(Yes or No\\)",
+      "allowable_label": "allowable noise level",
+      "exceeded_label": "exceeded the permissible limit"
+    }
+  }
+}
