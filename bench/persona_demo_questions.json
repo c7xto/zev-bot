@@ -1,0 +1,6 @@
+[
+ {"id": "d01", "cat": "rule", "text": "After 16:00, which day does an incoming mail count as?", "facts": ["next (calendar )?day|following day"]},
+ {"id": "d02", "cat": "rule", "text": "What does code B mean?", "facts": ["approved as noted"]},
+ {"id": "d03", "cat": "status", "text": "What is the status of {ref}?", "slot": {"type": "WIR", "status": "Approved as noted", "idx": 0}, "kind": "status"},
+ {"id": "d04", "cat": "trap", "text": "Is {ref} approved yet?", "slot": {"type": "SD", "status": "Under review", "idx": 1}, "kind": "status"}
+]

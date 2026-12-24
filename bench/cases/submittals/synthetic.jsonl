@@ -1,0 +1,24 @@
+{"id": "sub-001", "check": "pending", "min_days": 14, "note": "a typical ask: with the consultant over 14 days"}
+{"id": "sub-002", "check": "pending", "min_days": 30, "note": "over a month"}
+{"id": "sub-003", "check": "pending", "min_days": 0, "note": "every open submission: largest list, most chances to be wrong"}
+{"id": "sub-004", "check": "pending", "min_days": 60, "note": "may legitimately be empty: an empty list must still match the truth"}
+{"id": "sub-010", "check": "discrepancies", "severity": "high", "note": "every high note must be backed by the exact mail and log row it names"}
+{"id": "sub-011", "check": "discrepancies", "severity": "all", "note": "low notes too: subject-only revisions and date differences"}
+{"id": "sub-012", "check": "no_subject_rev_claims", "note": "known case (an _03 subject that was formally Rev 02): a revision read from a subject line is never a high claim"}
+{"id": "sub-20", "check": "ask", "text": "what's pending with the consultant", "lang": "en", "kind": "pending", "note": "every open item: counts, 8 lines, LIST offer"}
+{"id": "sub-21", "check": "ask", "text": "what's pending with the consultant over 14 days", "lang": "en", "kind": "pending", "note": "a typical ask"}
+{"id": "sub-22", "check": "ask", "text": "overdue submittals older than a month", "lang": "en", "kind": "pending", "note": ""}
+{"id": "sub-23", "check": "ask", "text": "ايش المعلق عند الاستشاري اكثر من 14 يوم", "lang": "ar", "kind": "pending", "note": "Arabic, Arabic-Indic digits are folded too"}
+{"id": "sub-24", "check": "ask", "text": "what came back today", "lang": "en", "kind": "returned", "note": ""}
+{"id": "sub-25", "check": "ask", "text": "what came back yesterday", "lang": "en", "kind": "returned", "note": ""}
+{"id": "sub-26", "check": "ask", "text": "what came back this week", "lang": "en", "kind": "returned", "note": ""}
+{"id": "sub-27", "check": "ask", "text": "what came back last week", "lang": "en", "kind": "returned", "note": "a closed window: mail returns checked too"}
+{"id": "sub-28", "check": "ask", "text": "what came back in the last 7 days", "lang": "en", "kind": "returned", "note": ""}
+{"id": "sub-29", "check": "ask", "text": "what was rejected this week", "lang": "en", "kind": "rejected", "note": "a return with no decision is never counted as rejected"}
+{"id": "sub-30", "check": "ask", "text": "what was rejected last week", "lang": "en", "kind": "rejected", "note": ""}
+{"id": "sub-31", "check": "ask", "text": "what was approved this week", "lang": "en", "kind": "approved", "note": ""}
+{"id": "sub-32", "check": "ask", "text": "شو اللي رجع هذا الاسبوع", "lang": "ar", "kind": "returned", "note": ""}
+{"id": "sub-33", "check": "ask", "text": "ايش اللي انرفض هذا الاسبوع", "lang": "ar", "kind": "rejected", "note": ""}
+{"id": "sub-34", "check": "ask", "text": "ايش اللي اعتمدوه الاسبوع الماضي", "lang": "ar", "kind": "approved", "note": ""}
+{"id": "sub-40", "check": "digest", "note": "first digest: standing numbers equal the independent truth; one per day; none after a restart"}
+{"id": "sub-50", "check": "mailcodes", "note": "a code from return-mail text only with an explicit label; where MASTER LOGS has the decision they must agree"}

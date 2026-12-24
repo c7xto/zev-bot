@@ -1,0 +1,71 @@
+.env*
+*.key
+*.pem
+secrets/
+store/
+*.db
+*.sqlite*
+*.sqlite3
+*.cbm
+memory/
+logs/
+outbox/
+state/
+cache/
+out/
+# generated passes
+*.pdf
+signatures/
+assets/private/*.png
+# whatsapp session folders
+whatsapp-session*/
+.wwebjs_auth/
+session/
+node_modules/
+__pycache__/
+.venv/
+*.log
+*.jsonl
+# bench case files are hand-written synthetic text: tracked
+!bench/cases/*.jsonl
+!bench/cases/submittals/*.jsonl
+!bench/heldout/*.jsonl
+# private data lives in ../zevbot-private, never in Git
+bench/cases/dc_real*
+bench/cases/dc_synthetic*
+bench/cases/mailfiles*
+bench/cases/learned.jsonl
+bench/brain/
+bench/reports/
+bench/live/LESSONS.md
+profiles/*
+!profiles/demo/
+zevbot-private/
+# real data lives here, never committed
+data/
+employees*.csv
+expiry_register*.csv
+# synthetic examples are the exception
+!fixtures/synthetic/
+!fixtures/synthetic/*.csv
+
+# pilot (local only, never commit)
+config.local.json
+bin/
+bridge_data/
+.sessions/
+
+# pilot kill switch file (local only)
+STOP_BOT
+
+# boot/supervision runtime files (local only)
+logs/
+state/
+state/pids.json
+logs/watchdog_alert.txt
+*.err.log
+
+# Docker: the config folder the compose file mounts (docs/DOCKER.md)
+docker-config/
+
+.build_public_marker
