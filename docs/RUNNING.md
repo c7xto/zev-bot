@@ -7,12 +7,45 @@ All commands are run in PowerShell from the repo folder.
 ## 1. First time only: pairing
 1. Build the bridge once: `scripts\start_bridge.ps1 -BuildOnly` (needs the MinGW gcc already set up). This always
    runs `scripts\build_bridge_patched.ps1`: newer whatsmeow plus the zevbot logout marker and the media DirectPath
-   fix (patch id `zevbot-bridge-patch-v2`). Every start script refuses a bridge built any other way (no plain
+   fix (patch id `zevbot-bridge-patch-v3`). Every start script refuses a bridge built any other way (no plain
    `go build`, no Docker bridge, no older v1 build), because only the patched bridge writes and clears
    `bridge_data\store\LOGGED_OUT` and downloads /o1/ media.
 2. Run `scripts\start_bridge.ps1 -NoBuild`. A QR appears in the window (or `bridge_data\store\qr.png`).
    On the bot phone: WhatsApp > Linked devices > Link a device > scan within 3 minutes.
 3. When it says it is connected, press Ctrl+C. The session is saved; you should not need a QR again.
+
+## 1b. The bridge password
+The bridge writes a random token to `bridge_data\store\bridge_token` at its first start (kept after that; never
+logged, never in Git). Every request except `GET /api/health` must send `Authorization: Bearer <token>`; without it
+the answer is 401 with the file's name in it. Browser requests (an `Origin` header) and a `Host` that is not
+loopback get 403. The bot reads the file itself. Another script on this PC has to read it too:
+
+```python
+token = open(r"<repo>\bridge_data\store\bridge_token").read().strip()
+headers = {"Content-Type": "application/json", "Authorization": "Bearer " + token}
+```
+
+It stops web pages and programs that can only reach the port; a program running as your Windows user can read the
+file. To change the token, stop everything, delete the file and start again.
+
+**If the file is changed or deleted while the bridge runs**, the bot treats the bridge as down (nothing is sent) and
+the watchdog writes `logs\watchdog_alert.txt`. Stop and start the bot.
+
+**Upgrading from a bridge without the password** (`...patch-v2`). Build to a second file first, so a failed build or
+a PC restart in between leaves the old bot working:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build_bridge_patched.ps1 -Exe "$PWD\bin\whatsapp-bridge.new.exe"
+New-Item STOP_BOT          # or the watchdog starts the bot again during the swap
+powershell -ExecutionPolicy Bypass -File scripts\stop_all.ps1
+Move-Item -Force bin\whatsapp-bridge.new.exe bin\whatsapp-bridge.exe
+Remove-Item STOP_BOT
+powershell -ExecutionPolicy Bypass -File scripts\start_all.ps1
+```
+
+Run it from the repo folder, and go on only if the build ends with `built ...`. Between merging and the swap the
+start scripts refuse the older binary and say so, so do not restart the PC in between. A new bot with a
+still-running old bridge keeps working, and logs "the running bridge has no password".
 
 ## 2. Start, stop, check
 | What | Command |
@@ -25,14 +58,15 @@ All commands are run in PowerShell from the repo folder.
 `STOP_BOT` makes the pilot stop answering and makes `start_all` and the watchdog refuse to start anything.
 `stop_all.ps1` alone only stops the programs; the watchdog would bring them back. To keep the bot off, create
 `STOP_BOT` first, then run `stop_all.ps1`. Add `-DryRun` to any script to see what it would do without doing it.
-Logs are in `logs\bridge.log` and `logs\pilot.log`. `status.ps1` shows them with phone numbers hidden.
+Logs are in `logs\bridge.log` and `logs\pilot.log` (each pilot line starts with the date and time). `status.ps1` shows them with phone numbers hidden.
 
 `status.ps1`, `python -m zevbot.pilot --status` and `--review` only read: they are safe while the bot runs.
 Only one bot can run at a time; a second `python -m zevbot.pilot` exits at once.
 
 ### Backup of the private folders (off until you set it up)
 - First time: `python scripts\backup_private.py --target G:\ --init` (add `--dry-run` to see the counts first).
-  It copies `zevbot-private` and `zevbot-state` into `G:\zevbot-backup` (plain copy, no password, checked by hash).
+  It copies `zevbot-private` and `zevbot-state` into `G:\zevbot-backup` (plain copy, no password, checked by hash),
+  and the bot's settings file `config.local.json` (that one file only, never session or login files).
 - Later: the same without `--init`; `--verify` checks the whole copy. Deletions follow the source; more than 10%
   at once needs `--allow-delete`.
 - Daily by itself: in `config.local.json` set `"backup": {"enabled": true, "target": "G:\\"}`. The watchdog starts
@@ -57,7 +91,8 @@ Remove them with `scripts\uninstall_autostart.ps1`. That does not stop a bot tha
   Set the PC to never sleep while plugged in if you want it always available (the scripts do not change power settings).
 - Messages people send meanwhile are not lost: WhatsApp holds them and delivers them when the bridge
   reconnects. The pilot answers those up to `jobs.missed_hard_limit_days` (14) old; anything older gets one short
-  note instead of an answer. `max_message_age_s` (600 s) applies only to messages that arrive while the bot runs.
+  note instead of an answer. `max_message_age_s` (600 s) applies only to messages that arrive while the bot runs and the
+  bridge is on WhatsApp; if one is dropped by that rule the owner gets an "Old message not handled" card.
 - After the PC starts and you log in, the start task (or you, with `start_all.ps1`) brings it back using the
   saved session. No QR is needed.
 

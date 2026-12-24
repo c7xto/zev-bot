@@ -19,9 +19,9 @@ RUN python3 /build/docker/patch_bridge.py /build/upstream /build/src
 WORKDIR /build/src
 RUN go get "go.mau.fi/whatsmeow@$(python3 /build/docker/patch_bridge.py --version)" \
  && go mod tidy \
- && go test -tags sqlite_fts5 -run "TestLoggedOutMarker|TestZevbotDirectPath" -count=1 . \
+ && go test -tags sqlite_fts5 -run "TestLoggedOutMarker|TestZevbotDirectPath|TestZevbotStream|TestZevbotAuth" -count=1 . \
  && go build -tags sqlite_fts5 -trimpath -o /out/whatsapp-bridge . \
- && grep -aq zevbot-bridge-patch-v2 /out/whatsapp-bridge
+ && grep -aq zevbot-bridge-patch-v3 /out/whatsapp-bridge
 
 # ---- stage 2: runtime (Node for the claude CLI, Python for the bot) -----------------------------------------------
 FROM node:22.23.5-bookworm-slim AS runtime

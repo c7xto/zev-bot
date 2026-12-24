@@ -31,7 +31,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DM_SUFFIX = "@s.whatsapp.net"
-PATCH_ID = "zevbot-bridge-patch-v2"
+PATCH_ID = "zevbot-bridge-patch-v3"
 MIN_PYTHON = (3, 10)
 CHAT_ROLES = ("owner", "director")
 PASSWORD_ENV = "ZEVBOT_IMAP_PASSWORD"

@@ -190,6 +190,11 @@ def result_card(rec: dict, plan: dict, lang: str, now: _dt.datetime) -> str:
             if lost:                                  # never a silent skip: say how many could not be read
                 mail_row += (f"، تعذّرت قراءة {lost} محادثة" if lang == "ar" else
                              f". {lost} thread{'s' * (lost != 1)} could not be read")
+            skipped = int(mail.get("given_up") or 0)          # IMAP: single messages the server keeps refusing
+            if skipped:
+                lost += skipped
+                mail_row += (f"، تعذّرت قراءة {skipped} رسالة" if lang == "ar" else
+                             f". {skipped} message{'s' * (skipped != 1)} could not be read")
     else:
         age = plan.get("mail_age_min")
         nxt = plan.get("next_mail_at")

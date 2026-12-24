@@ -279,6 +279,34 @@ class TestPilot(MediaCase):
         out = self.ask("send me the latest SD-LAN-0043")
         self.assertEqual(out[0]["payload"]["message"], FR.file_caption(new.name))
 
+    def test_a_folder_named_old_plus_the_reference_is_an_old_copy(self):
+        for name in ("OLD_SD-LAN-0043", "Old - HVP-PLAZA-SD-LAN-NGB-KES-0043", "BACKUP_SD-LAN-0043_02"):
+            write(self.root / name / "HVP-PLAZA-SD-LAN-NGB-KES-0043_02 Planting copy.pdf", b"%PDF x", time.time())
+        out = self.ask("send me the latest SD-LAN-0043")
+        self.assertEqual(out[0]["payload"]["message"], FR.file_caption(self.r2.name))
+        self.assertFalse(FR.old_folder_name("Old Town planting"))
+        self.assertFalse(FR.old_folder_name("Backup Generator"))
+
+    def test_a_title_starting_with_backup_or_old_is_not_an_old_copy(self):
+        ref = "HVP-PLAZA-SD-LAN-NGB-KES-0088"
+        for title in ("Backup Generator", "Old Fence Removal"):
+            self.assertFalse(FR.old_folder_name(f"{title} {ref}"), title)
+        for name in (f"OLD_{ref}", f"02- Archive_{ref} Pumps", "OLD_SD-LAN-0043"):
+            self.assertTrue(FR.old_folder_name(name), name)
+        f = write(self.root / "02- Materials" / f"Backup Generator {ref}" / f"{ref}_00.pdf")
+        out = self.ask("send me SD-LAN-0088")
+        self.assertEqual(out[0]["payload"]["message"], FR.file_caption(f.name))
+        from zevbot import transmittals as TX
+        self.assertEqual(len(TX.ref_dirs([str(self.root)], ("SD", "LAN", 88))), 1)
+
+    def test_the_old_copies_note_stays_after_more(self):
+        for i in range(8):
+            write(self.root / "Draft" / f"HVP-PLAZA-SD-LAN-NGB-KES-0077_0{i} Paving.pdf")
+        first = self.ask("send me SD-LAN-0077")[0]["payload"]["message"]
+        second = self.ask("MORE")[0]["payload"]["message"]
+        for text in (first, second):
+            self.assertIn("only draft, backup or old copies", text)
+
     def test_the_only_match_in_draft_is_never_sent_unasked(self):
         write(self.root / "Draft" / "HVP-PLAZA-SD-LAN-NGB-KES-0077_01 Paving.pdf")
         out = self.ask("send me SD-LAN-0077")
@@ -390,6 +418,18 @@ class TestPilot(MediaCase):
 
     def test_no_roots(self):
         self.make(files={"request_roots": []})
+        out = self.ask("send me the latest SD-LAN-0043 drawing")
+        self.assertEqual([d["payload"]["message"] for d in out], [FR.message("en", "not_set_up")])
+
+    def test_an_unreachable_server_is_not_called_not_set_up(self):
+        self.make(files={"request_roots": [str(self.root / "no-such-server")]})
+        for q, lang in (("send me the latest SD-LAN-0043 drawing", "en"), ("ارسل لي ملف SD-LAN-0043", "ar")):
+            out = self.ask(q)
+            self.assertEqual([d["payload"]["message"] for d in out], [FR.message(lang, "offline")])
+        self.assertIn("cannot be reached", FR.message("en", "offline"))
+
+    def test_a_denied_root_stays_not_set_up(self):
+        self.make(files={"request_roots": [str(self.root / "Accounts"), "relative/folder"]})
         out = self.ask("send me the latest SD-LAN-0043 drawing")
         self.assertEqual([d["payload"]["message"] for d in out], [FR.message("en", "not_set_up")])
 

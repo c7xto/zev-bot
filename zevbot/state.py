@@ -205,6 +205,12 @@ class StateStore:
                           "ON o.key = p.key WHERE o.status='deferred' ORDER BY p.created_at, p.rowid").fetchall()
         return [dict(zip(("key", "recipient_key", "text", "origin_ts", "klass"), r)) for r in rows]
 
+    def lost_file_steps(self) -> set[str]:
+        """The steps (key without its last part) whose file send was lost in a restart: file sends are not saved."""
+        rows = self._read("SELECT key FROM outbox WHERE status='failed' AND reason='deferred_lost_on_restart' "
+                          "AND klass LIKE 'file:%'").fetchall()
+        return {r[0].rsplit(":", 1)[0] for r in rows if r[0].count(":") > 1}
+
     def pending_count(self) -> int:
         return self._read("SELECT COUNT(*) FROM pending").fetchone()[0]
 

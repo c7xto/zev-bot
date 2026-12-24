@@ -53,6 +53,7 @@ KEY_RX = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 PASS_RX = re.compile(r"(?:[A-Za-z]{0,6}-?)?(\d{1,9})")          # 1043 or the engine's draft id GP-1043
 EXPIRED_RX = re.compile(r"^WARNING: (driving licence|vehicle registration) expired", re.I)
 H = 3600
+UNSENT_KEEP_S = 24 * H      # a saved admin order's message that still cannot go by then is dropped
 
 
 class ApprovalError(ValueError):
@@ -62,6 +63,12 @@ class ApprovalError(ValueError):
 def _act(to, text, n=None, file=None):
     return {"klass": None, "to": to, "text": text, "file": str(file) if file else None,
             "pass": str(n) if n is not None else None, "key": None}
+
+
+def _waits(act, role):
+    """Mark a message that only holds while its pass still waits for `role` ('cm' | 're'): a late resend drops it."""
+    act["waits"] = role
+    return act
 
 
 def _finalize(acts, sender, event_id):
@@ -494,6 +501,22 @@ class Engine:
                 return pure, []
         if ov and self.is_owner(sender):
             return True, self._override(db, sender, ov, now)
+
+        # "NO 1168, 1169": one "no" names one pass. More of them reject nothing, and every number is named back
+        if reply and reply.kind == "no" and reply.num:
+            more, only = W.more_nums(reply.reason)
+            if not (only or any(n in db["passes"] for n in more)):
+                more = []
+            more += W.again_nums(reply.reason, {n for n, r in db["passes"].items()
+                                                if r["state"] in OPEN_STATES and n != reply.num})
+            events = self._events(db, sender, my_roles, msg_ts)
+            if events and more:
+                who, rec, _ = events[-1]
+                cmds = ", ".join(f"NO {n}" for n in dict.fromkeys([reply.num] + more))
+                self._log(rec, who, "no_with_several_numbers", "", now)
+                if who == "req":
+                    return True, [self._req(rec, "one_at_a_time", cmds=cmds)]
+                return True, [_act(sender, self._ap(sender, "one_at_a_time", who, n=reply.num, cmds=cmds), rec["id"])]
 
         # an approver who said "no" and was asked why: this message is the reason
         lapsed = skipped = None
@@ -948,10 +971,33 @@ class Engine:
         return True
 
     # ---- transitions ------------------------------------------------------------------------------------
+    def _not_twice(self, sender, acts) -> list:
+        """One message per event: an approver who is also an owner hears a failed stamp from the owners' line only."""
+        return [] if self.is_owner(sender) else acts
+
+    def _reason(self, why: str, lang: str) -> str:
+        """The block reason in the reader's language: the sign card's own wording where there is one."""
+        if lang != "ar":
+            return why
+        key = next((k for mark, k in (("signature boxes", "no_boxes"), ("changed or is missing", "file_changed"),
+                                      ("image", "no_image")) if mark in why), None)
+        return AS.NEXT["ar"][key] if key else why
+
+    def _blocked_line(self, to, rec, why) -> str:
+        if self._lang_of(to) == "ar":
+            return f"⛔ تعذر اعتماد أو إرسال التصريح {self.label(rec['id'])}: {self._reason(why, 'ar')}"
+        return T.owner("unsafe", n=rec["id"], why=why)
+
     def _block(self, rec, why, now, requester_key="unsafe"):
         self._log(rec, "system", "blocked", why, now)
-        acts = [self._req(rec, requester_key)] if requester_key else []
-        return acts + self._owner_acts(T.owner("unsafe", n=rec["id"], why=why), rec["id"])
+        rec["blocked_why"] = why
+        me = rec["requester"] if requester_key else None
+        acts = []
+        if me and self.is_owner(me):        # "the owners are told" would tell this person nothing: give the reason
+            acts.append(_act(me, self._blocked_line(me, rec, why), rec["id"]))
+        elif me:
+            acts.append(self._req(rec, requester_key))
+        return acts + [_act(o, self._blocked_line(o, rec, why), rec["id"]) for o in self.s["owners"] if o != me]
 
     def _licence_held(self, rec) -> bool:
         expired = set((rec.get("meta") or {}).get("expired") or [])
@@ -1054,12 +1100,12 @@ class Engine:
         desc_ar = f" ({plate})" if plate else ""
         to = self._approver_jid(role)
         if file and not self._arabic(to):          # English approver (e.g. an owner in the test phase): a card
-            return _act(to, self._card(rec, f"ask_{role}" if key == "ask" else key, "en"), rec["id"], file)
+            return _waits(_act(to, self._card(rec, f"ask_{role}" if key == "ask" else key, "en"), rec["id"], file), role)
         text = self._ap(to, key, role, n=rec["id"], desc_ar=desc_ar)
         if key == "ask" and self._review(rec):          # an Arabic approver reads the notes in Arabic
             from zevbot.gatepass.docread import review_ar
             text += "\n" + "\n".join("🔎 " + review_ar(w) for w in (rec.get("meta") or {}).get("review") or [])
-        return _act(to, text, rec["id"], file)
+        return _waits(_act(to, text, rec["id"], file), role)
 
     def _src_key(self, rec, role) -> str:
         """The file this stage signs. Normally CM <- stamped / draft and RE <- the CM's copy. An admin may sign the RE
@@ -1076,7 +1122,7 @@ class Engine:
         src = rec["files"].get(src_key)
         if not src or not Path(src).is_file() or sha256_file(src) != rec["sha"].get(src_key):
             acts = self._block(rec, f"file to sign for the {role.upper()} changed or is missing", now, None)
-            return [_act(sender, self._ap(sender, "all_failed", role, n=rec["id"]), rec["id"])] + acts
+            return self._not_twice(sender, [_act(sender, self._ap(sender, "all_failed", role, n=rec["id"]), rec["id"])]) + acts
         person = self.s["approvers"][role]
         base = Path(rec["files"]["draft"])
         out = base.with_name(f"{base.stem}__{role}.pdf")
@@ -1086,7 +1132,7 @@ class Engine:
                               extra={"input_sha": rec["sha"][src_key][:16]})
         except S.StampRefused as e:
             acts = self._block(rec, f"{role.upper()} stamp: {e}", now, None)
-            return [_act(sender, self._ap(sender, "all_failed", role, n=rec["id"]), rec["id"])] + acts
+            return self._not_twice(sender, [_act(sender, self._ap(sender, "all_failed", role, n=rec["id"]), rec["id"])]) + acts
         rec["files"][role], rec["sha"][role] = str(out), sha256_file(out)
         rec["approved"][role] = {"at": when, "name": person["name"], "by": sender}
         if admin:
@@ -1094,9 +1140,10 @@ class Engine:
         rec["awaiting_reason"] = None
         self._log(rec, role, "approved", f"stamped sha={rec['sha'][role][:16]}", now)
         # the requester acting as CM / RE (test phase) gets the requester line only, not a second 'signed' line
-        quiet = quiet or sender == rec["requester"]
-        acts = [] if quiet else [_act(sender, self._ap(sender, "thanks", role, n=rec["id"]), rec["id"])]
         both = bool(rec["approved"].get("cm") and rec["approved"].get("re"))
+        # an owner who signs last gets the owners' 'done' line with the final PDF, not a 'signed' line too
+        quiet = quiet or sender == rec["requester"] or (both and self.s["final_to_owners"] and self.is_owner(sender))
+        acts = [] if quiet else [_act(sender, self._ap(sender, "thanks", role, n=rec["id"]), rec["id"])]
         try:
             if both:
                 final = base.with_name(f"{base.stem}__FINAL.pdf")
@@ -1116,7 +1163,7 @@ class Engine:
         if not both:
             rec["state"], rec["sent"]["re"] = AWAIT_RE, now
             self._log(rec, "system", "sent_to_re", "", now)
-            return acts + [self._ask(rec, "re", send), self._req(rec, "cm_ok")]
+            return acts + [self._ask(rec, "re", send), _waits(self._req(rec, "cm_ok"), "re")]
         rec["files"]["final"], rec["sha"]["final"] = str(final), sha256_file(final)
         rec["state"], rec["finished"] = DONE, now
         self._log(rec, "system", "done", f"final sha={rec['sha']['final'][:16]}"
@@ -1143,7 +1190,7 @@ class Engine:
                                                       reason=reason), rec["id"]))
         if self.s["rejections_to_owners"]:
             acts += self._owner_acts(T.owner("rejected", n=rec["id"], desc=_desc(rec), role=role.upper(),
-                                             reason=reason), rec["id"], skip=(rec["requester"],))
+                                             reason=reason), rec["id"], skip=(rec["requester"], sender))
         return acts
 
     def _override(self, db, sender, n, now):
@@ -1157,13 +1204,15 @@ class Engine:
         return [_act(sender, T.owner("override_ok", n=n), n), self._req(rec, "cleared")]
 
     # ---- admin sign orders (owner, 23 Nov: "it must do when said to, no more denying") -----------------
-    def admin_sign(self, sender, stages, n, msg_id, now=None, text="") -> tuple[str, list]:
+    def admin_sign(self, sender, stages, n, msg_id, now=None, text="", grouped=False) -> tuple[str, list]:
         """An owner / admin ordered the `stages` ('cm' | 're' or a tuple of them, CM first) signature on pass `n`. The
         caller has checked from trusted config that `sender` is an owner / admin; nothing here refuses on policy grounds.
         Runs the normal stamping and sending path exactly as if the CM / RE had approved (company stamp first when the
         requester has not said YES yet; an expired-licence hold is released by the order; RE before CM is allowed) and
         records the order in the audit. ONE card to the admin for the whole order.
         -> ('done', actions) | ('failed', actions) a stage could not be signed (the card names what is missing) |
+           The actions are also kept in the store until sent(actions) says they went (redeliver after an error or a crash);
+           grouped: the caller reports in its own card, so the per-pass admin card (without a file) is not kept.
            ('none', []) the pass is not on record | ('dead', actions) it ended (rejected, cancelled, expired): nothing
            is signed, not even a PDF of it. A replayed message signs once."""
         now = self.clock() if now is None else now
@@ -1210,7 +1259,40 @@ class Engine:
             finally:
                 self._msg_from, self._msg_text = None, ""
             db["seen"][k] = {"at": now, "consumed": True}
-        return status, _finalize(acts, sender, k)
+            acts = _finalize(acts, sender, k)
+            keep = [a for a in acts if not (grouped and a.get("admin_card") and not a.get("file"))]
+            if keep:                        # saved with the signature, in one write
+                db.setdefault("unsent", {})[k] = {"at": now, "acts": keep}
+        return status, acts
+
+    def unsent(self, now, older_than: float) -> list:
+        """The actions of each admin order signed at least `older_than` seconds ago that were never marked sent, as the
+        passes stand now: a message about a stage no longer waited for is left out. Given up after UNSENT_KEEP_S."""
+        db = self.store.read()
+        out, gone = [], []
+        for k, e in (db.get("unsent") or {}).items():
+            if now - e["at"] < older_than:
+                continue
+            acts = [a for a in e["acts"] if not a.get("waits")
+                    or (db["passes"].get(a["pass"]) or {}).get("state") == STATE_OF[a["waits"]]]
+            if acts and now - e["at"] < UNSENT_KEEP_S:
+                out.append(acts)
+            else:
+                gone.append(k)
+        if gone:
+            with self.store.tx() as tx:
+                for k in gone:
+                    (tx.get("unsent") or {}).pop(k, None)
+        return out
+
+    def sent(self, acts) -> None:
+        keys = {a["key"] for a in acts}
+        if not keys:
+            return
+        with self.store.tx() as db:
+            for k, e in list((db.get("unsent") or {}).items()):
+                if any(a["key"] in keys for a in e["acts"]):
+                    del db["unsent"][k]
 
     def _admin_ready(self, rec, stage, src_key) -> str | None:
         """What stops the `stage` stamp (a key of AS.NEXT), or None when nothing does. Checked BEFORE anything changes."""
@@ -1268,7 +1350,14 @@ class Engine:
             final = final if final and Path(final).is_file() else None
             wait = N["complete"] if st == DONE else N["waiting_" + ("re" if stage == "cm" else "cm")]
             return "done", [say("done", [("status", wait)], "", final)]
+        def failed(held):
+            """The stage was blocked. An owner who gave the order gets the reason in this one card."""
+            row = (self._reason(rec.get("blocked_why") or "", "ar" if lang == "ar" else "en")
+                   if self.is_owner(sender) and rec.get("blocked_why") else N["not_ready"])
+            rec.pop("blocked_why", None)
+            return "failed", [say("cannot", [("missing", row)], "f_fix")] + [a for a in held if a["to"] != sender]
         was = st
+        rec.pop("blocked_why", None)
         why = self._admin_ready(rec, stage, "draft" if st == AWAIT_PROCEED else self._src_key(rec, stage))
         if why:
             return "failed", [say("cannot", [("missing", N[why])], "f_fix")]
@@ -1280,7 +1369,7 @@ class Engine:
             if rec["state"] != AWAIT_CM:
                 if released:
                     rec.pop("override", None)               # nothing was signed: the hold stays
-                return "failed", [say("cannot", [("missing", N["not_ready"])], "f_fix")] + held
+                return failed(held)
             if released:
                 self._log(rec, "admin", "licence_override", "admin sign order", now)
             why = self._admin_ready(rec, stage, self._src_key(rec, stage))
@@ -1291,11 +1380,11 @@ class Engine:
                   f"{stage} signed on an admin order; state was {was}" + ("; RE before CM" if early else ""), now)
         acts = self._approve(db, rec, stage, sender, now, quiet=True, admin=True)
         if rec["approved"].get(stage) is None:           # the stamp was refused: _approve already blocked and told the owners
-            return "failed", [say("cannot", [("missing", N["not_ready"])], "f_fix")] + acts
+            return failed(acts)
         if early and was == AWAIT_PROCEED:               # nobody asked the CM yet: ask now, with the RE-signed copy
             acts.append(self._ask(rec, "cm", self._send_copy(rec, "re", Path(rec["files"]["re"]), now)))
             if rec["requester"] != sender:
-                acts.append(self._req(rec, "sent_cm"))
+                acts.append(_waits(self._req(rec, "sent_cm"), "cm"))
         rows = [("next", N["final"] if rec["state"] == DONE else N["to_re"] if stage == "cm" else N["to_cm"])]
         if early:
             rows.insert(0, ("note", N["re_first"]))

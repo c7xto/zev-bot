@@ -169,3 +169,36 @@ class TestFailureNotes(OutboxCase):
             self.assertEqual(st.unnotified_failures(), [])
         finally:
             st.close()
+
+
+class TestLostFileIsNotClaimed(OutboxCase):
+    """A saved text saying something was sent is not resent when the file of the same step was lost in a restart."""
+
+    def restart(self, cfg):
+        self.state.close()
+        self.state = StateStore(self.tmp / "state.db", clock=self.clock)
+        ob = self.outbox(cfg)
+        ob.restore_pending()
+        return ob
+
+    def held(self, texts):
+        cfg = self.live_cfg(rate_limit={"max": 1, "window_s": 60})
+        ob = self.outbox(cfg)
+        self.send_one(ob, key="first", text="first")
+        for key, text in texts:
+            self.send_one(ob, key=key, text=text)
+        # the file of step apv:e1 was held behind the text (file sends are not saved)
+        self.state.outbox_insert("apv:e1:1", "***", "deferred", "behind_deferred", "x", "file:approver")
+        return cfg
+
+    def test_the_claim_is_not_resent_and_the_sender_is_told(self):
+        cfg = self.held([("apv:e1:0", "📤 Pass 12 sent to the CM")])
+        ob = self.restart(cfg)
+        self.assertEqual(ob.deferred, [])
+        row = self.state.outbox_get("apv:e1:0")
+        self.assertEqual((row["status"], row["reason"]), ("failed", "file_lost_on_restart"))
+
+    def test_other_texts_are_still_resent(self):
+        cfg = self.held([("apv:e1:2", "⚠️ Licence expired"), ("apv:e2:0", "📤 Pass 13 sent to the CM")])
+        ob = self.restart(cfg)
+        self.assertEqual([d["key"] for d in ob.deferred], ["apv:e1:2", "apv:e2:0"])

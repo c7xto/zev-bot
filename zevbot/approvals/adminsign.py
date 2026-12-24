@@ -265,14 +265,14 @@ WORD = {"en": {"cm": "CM", "re": "RE", "both": "CM and RE"},
 T = {
     "en": {"signed": "{who} signed", "pass": "Pass", "by": "By", "by_v": "admin order", "date": "Date",
            "next": "Next", "note": "Note", "missing": "Missing", "status": "Status",
-           "which": "Which pass?", "which_v": "not found",
+           "which": "Which pass?", "which_v": "not found", "sign_as": "Sign as",
            "cannot": "{who} signature not applied", "done": "{who} already signed",
            "f_pdf": "Signed PDF attached.", "f_which": "Reply to the PDF, or send the pass number.",
            "f_fix": "Send the original pass PDF, or tell me and I will set it up.",
            "f_done": "Say it again to sign it once more."},
     "ar": {"signed": "توقيع {who}", "pass": "التصريح", "by": "بواسطة", "by_v": "أمر الإدارة", "date": "التاريخ",
            "next": "التالي", "note": "ملاحظة", "missing": "الناقص", "status": "الحالة",
-           "which": "أي تصريح؟", "which_v": "غير موجود",
+           "which": "أي تصريح؟", "which_v": "غير موجود", "sign_as": "التوقيع بصفة",
            "cannot": "لم يُطبَّق توقيع {who}", "done": "{who} موقّع مسبقاً",
            "f_pdf": "الملف الموقّع مرفق.", "f_which": "رُدّ على الملف أو أرسل رقم التصريح.",
            "f_fix": "أرسل ملف التصريح الأصلي أو أخبرني لأجهّز التوقيع.", "f_done": "أعد الأمر لأوقّعه مرة أخرى."},
@@ -299,8 +299,8 @@ def card(lang: str, kind: str, stage: str = "re", number=None, when=None, rows=(
         return HS.card("ℹ️", t["done"].format(who=who), head + extra, footer=t.get(footer, ""))
     if kind == "cannot":
         return HS.card("⚠️", t["cannot"].format(who=who), head + extra, footer=t.get(footer, ""))
-    return HS.card("❓", t["which"], [(ICON["pass"], t["pass"], str(number) if number else t["which_v"])] + extra,
-                   footer=t["f_which"])
+    rows = [(ICON["pass"], t["pass"], str(number) if number else t["which_v"]), ("✍️", t["sign_as"], who)]
+    return HS.card("❓", t["which"], rows + extra, footer=t["f_which"])
 
 
 NEXT = {

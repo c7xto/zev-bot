@@ -81,6 +81,29 @@ class Backup(unittest.TestCase):
         c.commit()
         c.close()
 
+    def test_the_live_settings_file_is_copied_and_only_that_one(self):
+        repo = Path(self.tmp.name) / "repo"
+        (repo / ".sessions").mkdir(parents=True)
+        (repo / ".sessions" / "login.db").write_text("never")
+        (repo / "other.json").write_text("never")
+        self.cfg = repo / "config.local.json"
+        self.cfg.write_text("{}")
+        rc, out = self.run_backup("--init")
+        self.assertEqual(rc, 0, out)
+        kept = self.out_dir / "repo-config"
+        self.assertEqual([p.name for p in kept.rglob("*")], ["config.local.json"])
+        self.assertEqual(self.run_backup("--verify")[0], 0)
+        self.cfg.write_text('{"a": 1}')
+        self.assertEqual(self.run_backup()[0], 0)
+        self.assertEqual((kept / "config.local.json").read_text(), '{"a": 1}')
+        self.cfg.unlink()                                  # no config: the files still copy, the old copy stays
+        self.put("a/new.txt", "after")
+        rc, out = self.run_backup()
+        self.assertEqual(rc, 0, out)
+        self.assertTrue((self.out_dir / "zz-private" / "a" / "new.txt").is_file())
+        self.assertTrue((kept / "config.local.json").is_file())
+        self.assertEqual(self.run_backup("--verify")[0], 0)
+
     def test_a_case_only_rename_stays_in_the_copy(self):
         self.run_backup("--init")
         (self.src / "a").rename(self.src / "a-tmp")

@@ -183,6 +183,7 @@ Only Document Control data is in scope (no HR, vehicles, drivers or gate passes)
   Reply LIST to see all 124.
   ```
   - Several types: counts per type; one type ("30 NCRs:"): counts per status. 8 or fewer: the normal list.
+  - "how many NCRs are closed?" is headed with the closed number ("106 of 157 NCRs are closed"), the breakdown under it.
   - `LIST` (or `القائمة`, "show all") as the next message: every key grouped by type, as many as fit in one message
     (`All 124, newest first, by type:` ... `+72 more. Ask for one type, e.g. 'shop drawings under review'.`).
     It uses the sender's last question (30 minutes); with none it asks which document.
@@ -377,7 +378,8 @@ Revision numbers, durations ("14 days"), dates and times are not item numbers. E
   - At most one short note line per answer when the sources disagree, saying what disagrees, which source was trusted
     and why, e.g. `Email of 20 Oct was labelled Rev 03; the consultant returned it as Rev 2.`,
     `Return mail of 20 Oct says Revise & resubmit; MASTER LOGS says Approved as noted, and MASTER LOGS is the record used.`,
-    `MASTER LOGS return date 2 Oct is before its submission date 20 Oct; one of the two dates may be a typo.` (Arabic too).
+    `MASTER LOGS return date 2 Oct is before its submission date 20 Oct; one of the two dates may be a typo.`,
+    `MASTER LOGS lists Rev 0 more than once: Approved as noted is shown, another row says Revise & resubmit.` (only when duplicate rows' statuses differ; which row wins is unchanged) (Arabic too).
 - **Answer guard** (`zevbot/dc/guard.py`). Before a found / multiple answer leaves, its claims are checked against the
   resolver's OWN record of the revision shown (the guard has no coverage rule of its own): no "not returned yet" for a
   revision the resolver has returned or withdrawn, no revision absent from every source, no "MASTER LOGS missing / not

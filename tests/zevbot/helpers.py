@@ -114,6 +114,8 @@ class StubBridge:
         self.stream_requests = 0
         self.health_calls = 0
         self.health_redirect = False
+        self.token = ""                              # set: every path but health needs it, like zevbot_auth.go
+        self.auth_seen: dict[str, list] = {}
         stub = self
 
         class Handler(BaseHTTPRequestHandler):
@@ -128,6 +130,14 @@ class StubBridge:
                 self.end_headers()
                 self.wfile.write(data)
 
+            def _refused(self, path):
+                auth = self.headers.get("Authorization")
+                stub.auth_seen.setdefault(path, []).append(auth)
+                if not stub.token or (path == "/api/health" and auth is None) or auth == "Bearer " + stub.token:
+                    return False
+                self.send_error(401, "unauthorized")
+                return True
+
             def _redirect(self):
                 self.send_response(302)
                 self.send_header("Location", "http://127.0.0.2:1/elsewhere")
@@ -136,6 +146,8 @@ class StubBridge:
 
             def do_GET(self):
                 path = self.path.split("?", 1)[0]
+                if self._refused(path):
+                    return
                 if path == "/api/health":
                     stub.health_calls += 1
                     if stub.health_redirect:
@@ -171,6 +183,9 @@ class StubBridge:
                 self.send_error(404)
 
             def do_POST(self):
+                if self._refused(self.path.split("?", 1)[0]):
+                    self.rfile.read(int(self.headers.get("Content-Length", "0")))
+                    return
                 if self.path.split("?", 1)[0] != "/api/send":
                     return self.send_error(404)
                 length = int(self.headers.get("Content-Length", "0"))

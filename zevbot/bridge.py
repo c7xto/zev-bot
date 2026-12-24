@@ -18,8 +18,9 @@ docs/PILOT.md, "Verified contract"):
 Bridge message store (read-only here): store/messages.db, table messages(id, chat_jid, sender, content,
 timestamp, is_from_me, media_type, filename, ...; PRIMARY KEY (id, chat_jid)); rows are written with
 INSERT OR REPLACE before the SSE event is emitted (and the event bus drops events when full).
-The bridge has no auth at all, so this client refuses any host that is not a literal loopback IP and
-never uses a proxy.
+Every request but health carries "Authorization: Bearer <token>" (bridge_data/store/bridge_token, written by the
+patched bridge; an older bridge writes none and ignores the header). This client refuses any host that is not a
+literal loopback IP and never uses a proxy.
 """
 from __future__ import annotations
 
@@ -36,7 +37,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from zevbot.config import normalize_account_jid
+from zevbot.config import normalize_account_jid, resolve_repo_path
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -53,8 +54,18 @@ SENT, FAILED, UNKNOWN, DRY_RUN = "sent", "failed", "unknown", "dry_run"
 INLINE_DOWNLOAD_CAP = 20 << 20   # main.go maxInlineBytes for /api/download_bytes
 BRIDGE_MEDIA_CAP = 64 << 20      # main.go maxMediaBytes for /api/send media_path
 MAX_DELIVERY_TIMEOUT_S = 300     # main.go accepts delivery_timeout_seconds 1..300
+TOKEN_FILE = ("store", "bridge_token")   # under bridge_data: written by the patched bridge (zevbot_auth.go)
+_TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{16,128}")
+AUTH_REFUSED = (401, 403)
+AUTH_HINT = "bridge token missing or wrong (bridge_data/store/bridge_token)"
+
+
+def http_reason(code: int) -> str:
+    return f"http_{code}" + (f": {AUTH_HINT}" if code in AUTH_REFUSED else "")
+
+
 # Status codes the bridge returns BEFORE it calls WhatsApp (main.go /api/send): definitely not sent.
-DEFINITE_REJECT = {400, 404, 405, 413, 429, 503}
+DEFINITE_REJECT = {400, 401, 403, 404, 405, 413, 429, 503}
 
 
 class BridgeError(Exception):
@@ -72,7 +83,7 @@ def require_loopback(host) -> str:
     except ValueError:
         raise NonLoopbackHost("bridge host must be a literal loopback IP such as 127.0.0.1") from None
     if not ip.is_loopback:
-        raise NonLoopbackHost("bridge host is not loopback; the bridge API has no auth, refusing")
+        raise NonLoopbackHost("bridge host is not loopback; the bridge API is for this computer only, refusing")
     return str(ip)
 
 
@@ -152,7 +163,8 @@ def parse_event(data: dict, sse_event: str = "message") -> dict:
 
 
 class BridgeClient:
-    def __init__(self, host, port, timeout: float = 10.0, opener=None, send_timeout: float | None = None):
+    def __init__(self, host, port, timeout: float = 10.0, opener=None, send_timeout: float | None = None,
+                 data_dir: Path | str | None = None):
         ip = require_loopback(host)
         self.send_timeout = send_timeout  # HTTP read timeout for /api/send; default delivery timeout + 10 s
         port = int(port)
@@ -161,23 +173,49 @@ class BridgeClient:
         self.base = f"http://[{ip}]:{port}" if ":" in ip else f"http://{ip}:{port}"
         self.timeout = timeout
         self.opener = opener or NOPROXY
+        self.data_dir = Path(data_dir) if data_dir else None   # None: health checks only (no token)
+
+    @classmethod
+    def from_config(cls, cfg: dict, **kw) -> "BridgeClient":
+        return cls(cfg["bridge"]["host"], cfg["bridge"]["port"],
+                   data_dir=resolve_repo_path(cfg.get("bridge_data_dir", "bridge_data")), **kw)
+
+    def _auth(self, headers: dict | None = None) -> dict:
+        """Headers plus the token, read on every call (a restarted bridge may have written a new one). No file
+        (an older bridge without auth) or junk in it: no header. The token is never logged."""
+        headers = dict(headers or {})
+        if self.data_dir is not None:
+            try:
+                token = self.data_dir.joinpath(*TOKEN_FILE).read_text(encoding="utf-8-sig").strip()
+            except (OSError, ValueError):
+                token = ""
+            if _TOKEN_RE.fullmatch(token):
+                headers["Authorization"] = f"Bearer {token}"
+        return headers
 
     def _open(self, req, timeout):
         return self.opener.open(req, timeout=timeout)
 
     def health(self) -> dict:
-        req = urllib.request.Request(self.base + "/api/health", method="GET")
+        # With a data dir, health also checks the token: a bridge that would refuse every send counts as down.
+        # A new bridge refuses any wrong header, so a missing token file is found too; an older one ignores it.
+        headers = self._auth()
+        if self.data_dir is not None:
+            headers.setdefault("Authorization", "Bearer none")
+        req = urllib.request.Request(self.base + "/api/health", method="GET", headers=headers)
         try:
             with self._open(req, self.timeout) as r:
                 data = json.loads(r.read() or b"{}")
         except (urllib.error.URLError, OSError, ValueError, http.client.HTTPException) as e:
             if isinstance(e, urllib.error.HTTPError):
                 e.close()
+                if e.code in AUTH_REFUSED:
+                    raise BridgeError("health_refused:" + http_reason(e.code)) from None
             raise BridgeError(f"health_unreachable:{type(e).__name__}") from None
         return {"connected": data.get("connected") is True, "logged_in": data.get("logged_in") is True}
 
     def qr_png(self) -> bytes | None:
-        req = urllib.request.Request(self.base + "/api/qr", method="GET")
+        req = urllib.request.Request(self.base + "/api/qr", method="GET", headers=self._auth())
         try:
             with self._open(req, self.timeout) as r:
                 if r.headers.get("Content-Type", "").startswith("image/png"):
@@ -187,7 +225,7 @@ class BridgeClient:
             with e:
                 if e.code == 404:
                     return None
-                raise BridgeError(f"qr_http_{e.code}") from None
+                raise BridgeError("qr_" + http_reason(e.code)) from None
         except (urllib.error.URLError, OSError) as e:
             raise BridgeError(f"qr_unreachable:{type(e).__name__}") from None
 
@@ -205,7 +243,7 @@ class BridgeClient:
         body = json.dumps(payload).encode("utf-8")
         url = f"{self.base}/api/send?delivery_timeout_seconds={delivery_timeout_s}"
         req = urllib.request.Request(url, data=body, method="POST",
-                                     headers={"Content-Type": "application/json"})
+                                     headers=self._auth({"Content-Type": "application/json"}))
         try:
             with self._open(req, self.send_timeout or delivery_timeout_s + 10) as r:
                 status, raw = r.status, r.read()
@@ -213,7 +251,7 @@ class BridgeClient:
             with e:
                 code = e.code
             if code in DEFINITE_REJECT:
-                return SendResult(FAILED, code, f"http_{code}")
+                return SendResult(FAILED, code, http_reason(code))
             return SendResult(UNKNOWN, code, f"http_{code}")  # 500: send error OR timeout after dispatch
         except urllib.error.URLError as e:
             if isinstance(e.reason, ConnectionRefusedError):
@@ -237,7 +275,7 @@ class BridgeClient:
         max_bytes = max(0, min(int(max_bytes), INLINE_DOWNLOAD_CAP))
         body = json.dumps(download_payload(message_id, chat_jid)).encode("utf-8")
         req = urllib.request.Request(self.base + "/api/download_bytes", data=body, method="POST",
-                                     headers={"Content-Type": "application/json"})
+                                     headers=self._auth({"Content-Type": "application/json"}))
         try:
             with self._open(req, timeout or max(self.timeout, 60.0)) as r:
                 if r.status != 200:
@@ -253,7 +291,7 @@ class BridgeClient:
         except urllib.error.HTTPError as e:
             with e:
                 code = e.code
-            raise BridgeError("media_too_large" if code == 413 else f"download_http_{code}") from None
+            raise BridgeError("media_too_large" if code == 413 else "download_" + http_reason(code)) from None
         except (urllib.error.URLError, OSError, http.client.HTTPException) as e:
             raise BridgeError(f"download_unreachable:{type(e).__name__}") from None
         if len(data) > max_bytes:
@@ -263,7 +301,7 @@ class BridgeClient:
 
     def open_stream(self, read_timeout: float):
         req = urllib.request.Request(self.base + "/api/events/stream", method="GET",
-                                     headers={"Accept": "text/event-stream"})
+                                     headers=self._auth({"Accept": "text/event-stream"}))
         return self._open(req, read_timeout)
 
 
@@ -339,6 +377,8 @@ class EventStream:
                 if isinstance(e, urllib.error.HTTPError):
                     e.close()
                 reason = f"stream error {type(e).__name__}"
+                if isinstance(e, urllib.error.HTTPError) and e.code in AUTH_REFUSED:
+                    reason = "stream refused " + http_reason(e.code)
             if self.connects > before:
                 attempt = 0  # it did connect; start the backoff over
                 self._hook(self.on_disconnect)

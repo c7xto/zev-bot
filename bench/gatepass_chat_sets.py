@@ -294,7 +294,7 @@ def main(argv=None) -> int:
     client = None
     if a.redownload:
         from zevbot.bridge import BridgeClient
-        client = BridgeClient(cfg["bridge"]["host"], cfg["bridge"]["port"])
+        client = BridgeClient.from_config(cfg)
     res = build(cfg, store, state, roots, a.gap_s, a.window_min, a.redownload, a.max_download, client,
                 write=not a.dry_run)
     print(" ".join(f"{k}={v}" for k, v in res.items()))

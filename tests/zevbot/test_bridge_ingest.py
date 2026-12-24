@@ -98,7 +98,7 @@ class TestIngest(ZevbotTestCase):
             "identity_mismatch": dict(chat=OWNER, sender="000000000002", mid="i"),
             "self_chat": dict(chat=BOT, mid="self"),
             "non_message": dict(type_="receipt", mid="r"),
-            "stale": dict(mid="old", ts=T0 - 601),
+            "stale": dict(chat="000000000002@s.whatsapp.net", sender="000000000002", mid="old", ts=T0 - 601),
             "future_timestamp": dict(mid="fut", ts=T0 + 3600),
             "empty_text": dict(mid="e", content="  "),
         }

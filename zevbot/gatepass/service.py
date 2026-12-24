@@ -507,6 +507,10 @@ class GatepassService:
                         return {**_unresolved(rules.MATERIAL_EXIT, nres, [], warnings), "plate_info": info}
                     return {**_unresolved(rules.MATERIAL_EXIT, _no_driver(res, new_plate), [], warnings),
                             "plate_info": info}
+        if res["status"] == "ambiguous" and a["plate"] and name_match(reg, a["driver_name"])[0]:
+            byp = resolve(reg, res["plate"] or a["plate"], None)      # one driver's plate, another's full name: the
+            if byp["status"] == "found":                              # one "Confirm the driver" rule, never a loop
+                res = byp
         if res["status"] != "found":
             extra = [] if lines else ["material items"]
             sug = closest_plates(reg, pr["read"] or res["plate"]) if (res["status"] == "not_found"

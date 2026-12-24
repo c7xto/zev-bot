@@ -36,7 +36,7 @@ It was not a crash: `pilot.log` and `bridge.log` simply stop at the shutdown wit
    and ignored; a marker while whatsmeow's store still holds the paired device is stale and removed (by
    `start_bridge.ps1` before it starts the bridge, and by the watchdog's probe). Every build goes through
    `build_bridge_patched.ps1`, which fails if a patch target or patch file is missing and checks the built binary
-   for the patch id `zevbot-bridge-patch-v2` (v2 = logout marker + media DirectPath, bumped so a v1 build is
+   for the patch id `zevbot-bridge-patch-v3` (v3 = v2 plus the API password; v2 = logout marker + media DirectPath, bumped so a v1 build is
    refused too); `start_bridge.ps1` and `start_all` refuse a binary without it, and
    the Docker bridge (unpatched upstream image) is disabled. Nothing else is a logout: not `logged_in=false`
    (cleared by whatsmeow on any stream error), not log text (the startup "not logged in (scan the QR code to pair)"

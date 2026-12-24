@@ -68,6 +68,8 @@ running (`--force` overrides). `--dry-run` runs the read-only steps against the 
 `brain.nightly.drop` (default 0.03, absolute) in recall@3, route accuracy or lessons precision, or any hallucinated claim
 above 0 (the offline bench, which needs no history), is a regression. A step that failed or timed out has no value and is
 shown on the page as amber, never as a regression.
+A slow slide drags the 7-night median down with it, so a metric is also flagged on the night it gets more than twice
+`drop` under the usual best of the last 30 nights (median of the three best); it is not repeated while any of the last 7 nights was already that low.
 
 **Notice.** Only when `brain.nightly.notify` is true (default false): ONE owner card per night through the watchdog's
 outbox path (same gates, pacing and daily cap; the last cap slot is left to the pilot): `**Brain check: drop found**` and

@@ -249,6 +249,30 @@ def does_not_act(text: str | None, reason: str | None = None) -> str | None:
     return None
 
 
+_MORE_RX = re.compile(r"\s*(?:[,،;&+/]\s*|(?:and|or|also|then|plus|with|as\s+well\s+as)\b\s*|(?:و|أو|او|ثم|كمان)\s*)?(?:(?:no|reject|لا|pass|gp-?|test-?)\b\s*)?#?\s*(\d{1,9})(?![\w:.-])", re.I)
+
+
+def more_nums(reason: str | None) -> tuple[list, bool]:
+    """The further pass numbers a 'no' goes on to list ("NO 1168, 1169"): (the numbers at the start of its reason,
+    True when the reason is nothing but them)."""
+    t, nums, at = clean(reason).rstrip(_TRAILING), [], 0
+    while m := _MORE_RX.match(t, at):
+        nums.append(str(int(m.group(1))))
+        at = m.end()
+    return nums, at == len(t)
+
+
+# a waiting pass named again further on: "REJECT 4 wrong truck, 5 no driver", "... and 5 too", a second "NO 5" line
+_AGAIN_RX = re.compile(r"(?:[,،;؛\n&+]|\.(?=\s)|(?<=\s)-(?=\s)|\b(?:and|or|also|then|plus|with|as\s+well\s+as|no|reject)\b|(?<!\w)(?:و|أو|او|ثم|لا))[\s#]*"
+                       r"(?:(?:no|reject|لا|pass|gp-?|test-?)\b[\s#]*)?(\d{1,9})(?![\w:./-])", re.I)
+
+
+def again_nums(reason: str | None, waiting) -> list:
+    """The waiting passes (`waiting`) a reason names at the start of a clause; other numbers are quantities or dates."""
+    found = (str(int(n)) for n in _AGAIN_RX.findall(clean(reason).rstrip(_TRAILING)))
+    return [n for n in found if n in waiting]
+
+
 def _parse_no(text: str | None) -> Reply | None:
     """Rejections / cancels, unchanged: no / لا / 👎 / REJECT n reason / NO n / cancel."""
     t = clean(text)

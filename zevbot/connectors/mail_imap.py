@@ -155,8 +155,17 @@ class State:
             "create table if not exists folders(folder text primary key, uidvalidity text, last_uid integer, "
             "updated text);"
             "create table if not exists msgs(id text primary key, folder text, uidvalidity text, uid integer, "
-            "msgid text);")
+            "msgid text);"
+            "create table if not exists fails(folder text, uidvalidity text, uid integer, n integer, "
+            "primary key(folder, uidvalidity, uid));")
         return con
+
+    def fetch_failed(self, folder: str, uidvalidity: str, uid: int) -> int:
+        """Count one more failed fetch of this message (kept even when the round imports nothing). -> the count."""
+        key = (folder, uidvalidity, uid)
+        with contextlib.closing(self._con()) as con, con:
+            con.execute("insert into fails values(?,?,?,1) on conflict(folder, uidvalidity, uid) do update set n=n+1", key)
+            return con.execute("select n from fails where folder=? and uidvalidity=? and uid=?", key).fetchone()[0]
 
     def folder(self, name: str):
         with contextlib.closing(self._con()) as con:
@@ -446,17 +455,31 @@ def build_record(folder: str, header: bytes, text: bytes, meta: str, now: _dt.da
 
 
 # ---------------------------------------------------------------- one fetch round
+def _reads(conn, uid: int) -> bool:
+    """Does the folder still serve this other message? Proof that a refusal is one mail's, not the server's."""
+    try:
+        typ, got = conn.uid("FETCH", str(uid), FETCH_ITEMS)
+    except imaplib.IMAP4.abort:
+        raise
+    except imaplib.IMAP4.error:
+        return False
+    return typ == "OK" and "header" in _split_fetch(got)[0]
+
+
+FETCH_GIVE_UP = 3       # rounds a refused message is tried before it is skipped (only while another one still reads)
+
+
 def collect(s: dict, password: str, state: State, factory=None, clock=time.time, sleep=time.sleep,
             deadline_s: float | None = None) -> dict:
     """Read the new mail of every folder. -> {records, pending, partial, stats}. Touches nothing on the server and
     nothing local: the caller imports the records, then calls state.commit(pending)."""
     t0 = time.monotonic()
     now = _dt.datetime.fromtimestamp(clock(), _dt.timezone.utc)
-    stats = {"folders": 0, "folders_failed": 0, "fetched_messages": 0, "gone": 0, "bad_messages": 0,
+    stats = {"folders": 0, "folders_failed": 0, "fetched_messages": 0, "gone": 0, "bad_messages": 0, "given_up": 0,
              "skipped_drafts": 0, "uidvalidity_resets": 0}
     records: list[dict] = []
     pending = {"folders": {}, "msgs": []}
-    partial = False
+    partial = held_any = False
     conn = connect(s, password, factory)
     try:
         for folder in s["folders"]:
@@ -483,15 +506,26 @@ def collect(s: dict, password: str, state: State, factory=None, clock=time.time,
                 stats["folders_failed"] += 1
                 continue
             last = floor
-            for uid in sorted(u for u in _uid_list(data) if u > floor):
+            todo, held = sorted(u for u in _uid_list(data) if u > floor), False
+            for uid in todo:
                 if stats["fetched_messages"] + stats["skipped_drafts"] >= s["max_per_run"] or (
                         deadline_s is not None and time.monotonic() - t0 > deadline_s):
                     partial = True
                     break
-                typ, got = conn.uid("FETCH", str(uid), FETCH_ITEMS)
+                try:
+                    typ, got = conn.uid("FETCH", str(uid), FETCH_ITEMS)
+                except imaplib.IMAP4.abort:
+                    raise                                               # the connection, not this message
+                except imaplib.IMAP4.error:
+                    typ, got = "NO", None
                 if typ != "OK":
-                    partial = True                                      # hold here: the next round tries this one again
-                    break
+                    others = [u for u in todo if u > uid][:1] + ([last] if last else [])
+                    if state.fetch_failed(folder, uv, uid) < FETCH_GIVE_UP or not any(_reads(conn, u) for u in others):
+                        held = held_any = True                          # hold here: the next round tries this one again
+                        break
+                    stats["given_up"] += 1                              # never for ever: skipped and counted
+                    last = uid
+                    continue
                 lits, meta = _split_fetch(got)
                 if "header" not in lits:
                     stats["gone"] += 1                                  # expunged between the search and the fetch
@@ -511,13 +545,13 @@ def collect(s: dict, password: str, state: State, factory=None, clock=time.time,
                 last = uid
                 if s["gap_s"]:
                     sleep(s["gap_s"])
-            if not partial and nxt:
+            if not partial and not held and nxt:
                 last = max(last, nxt - 1)                               # an empty window stays empty next time
             pending["folders"][folder] = (uv, last)
     finally:
         with contextlib.suppress(Exception):
             conn.logout()
-    return {"records": records, "pending": pending, "partial": partial, "stats": stats}
+    return {"records": records, "pending": pending, "partial": partial or held_any, "stats": stats}
 
 
 def write_pages(records: list[dict], folder: Path) -> int:

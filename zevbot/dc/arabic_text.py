@@ -126,6 +126,8 @@ _RULES = [
      lambda m: f"آخر تحديث لبيانات البريد {m.group(1)}؛ هذه الإجابة من MASTER LOGS فقط."),
     (re.compile(r"^Email data is not available; this answer uses MASTER LOGS only\.$"),
      lambda m: "بيانات البريد غير متاحة؛ هذه الإجابة من MASTER LOGS فقط."),
+    (re.compile(r"^MASTER LOGS lists Rev (\S+) more than once: (.+) is shown, another row says (.+)\.$"),
+     lambda m: f"في MASTER LOGS أكثر من مرة للمراجعة {m.group(1)}: المعروض {state(m.group(2))}، وصف آخر يقول {state(m.group(3))}."),
     (re.compile(r"^Also (\d+) inspection requests? match(?:es)?\.$"),
      lambda m: f"وأيضاً {m.group(1)} من طلبات الفحص مطابقة."),
     (re.compile(r"^Not yet: it is dated (.+) \(upcoming\)\.$"), lambda m: f"ليس بعد: بتاريخ {m.group(1)} (قادم)."),

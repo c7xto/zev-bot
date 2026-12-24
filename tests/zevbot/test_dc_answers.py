@@ -413,3 +413,67 @@ class TestWithdrawnInLists(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestClosedCount(DCCase):
+    def setUp(self):
+        super().setUp()
+        spec = [("NCR", i, "Closed") for i in range(1, 8)] + [("NCR", i, "Open") for i in range(8, 11)]
+        make_workbook(self.wb, rows=_rows(spec))
+        self.svc = self.service()
+
+    def test_how_many_closed_is_headed_with_the_closed_number(self):
+        head = self.ask("how many NCRs are closed?")["display"].splitlines()[0]
+        self.assertIn("*7 of 10 NCRs are closed*", head)
+
+    def test_how_many_alone_keeps_the_total(self):
+        self.assertIn("*10 NCRs*", self.ask("how many NCRs?", sender="s2")["display"].splitlines()[0])
+
+    def test_a_negated_question_is_headed_with_the_not_closed_number(self):
+        asks = ["how many NCRs are not closed?", "how many NCRs are not yet closed?", "how many NCRs aren't closed?",
+                "how many NCRs have not been closed?", "how many NCRs are still to be closed?",
+                "كم عدد تقارير NCR غير المغلقة؟"]
+        for i, q in enumerate(asks):
+            head = self.ask(q, sender=f"n{i}")["display"].splitlines()[0]
+            self.assertRegex(head, r"3 of 10 NCRs are not closed|3 من 10 .*غير مغلق", q)
+
+    def test_a_type_with_no_closed_status_keeps_the_earlier_heading(self):
+        for typ, st in (("RFI", "Responded"), ("SD", "B")):
+            make_workbook(self.wb, rows=_rows([(typ, i, st) for i in range(1, 11)]))
+            self.svc = self.service()
+            head = self.ask(f"how many {'RFIs' if typ == 'RFI' else 'shop drawings'} are closed?", sender=typ)["display"]
+            self.assertNotIn("closed", head.splitlines()[0], typ)
+            self.assertIn("10", head.splitlines()[0])
+
+    def test_arabic(self):
+        head = self.ask("كم عدد تقارير NCR المغلقة؟", sender="s4")["display"].splitlines()[0]
+        self.assertIn("7 من 10", head)
+
+
+class TestDuplicateLogRows(DCCase):
+    def _ask(self, *statuses, sender="s1"):
+        rows = []
+        for st in statuses:
+            ret = _dt.date(2026, 10, 20) if st in ("A", "B", "C") else ""
+            rows.append(("ZZ-TEST-MAT-ZZA-AA-BB-0001", "0", "Widget Item", _dt.date(2026, 10, 12), ret, st))
+        make_workbook(self.wb, rows=rows)
+        self.svc = self.service()
+        return self.ask("MAT-ZZA-0001", sender=sender)["display"]
+
+    def test_a_note_when_the_two_rows_differ(self):
+        text = self._ask("B", "C")
+        self.assertIn("more than once", text)
+        self.assertEqual(text.count("*Note:*"), 1, text)
+        self.assertRegex(text, r"(?i)status:\* approved as noted")          # the same row still wins
+
+    def test_returned_beside_unreturned(self):
+        text = self._ask("UR", "B")
+        self.assertIn("more than once", text)
+        self.assertRegex(text, r"(?i)status:\* approved as noted")
+
+    def test_no_note_when_they_agree(self):
+        self.assertNotIn("more than once", self._ask("B", "B"))
+
+    def test_arabic(self):
+        self._ask("B", "C")
+        self.assertIn("أكثر من مرة", self.ask("ما حالة MAT-ZZA-0001؟", sender="s2")["display"])

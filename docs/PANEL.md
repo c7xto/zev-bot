@@ -60,6 +60,8 @@ change made anywhere in the panel.
 - *Remove*: deletes the person, their role and their access.
 - More than one owner is fine. The panel will not let you remove, disable or demote the last
   active owner, or remove, disable, renumber or demote the person who is currently the CM or RE. Change the approver first.
+- One exception: a person who is both the current CM and the current RE can change their own number; both roles move
+  with the name and signature, after you type `CHANGE`. Demoting them stays blocked.
 - A changed number takes its rights along; a removed or demoted person loses the approval rights.
 
 **Approvals**: the gate pass approval settings: on/off, mode (test or LIVE), the CM and RE numbers

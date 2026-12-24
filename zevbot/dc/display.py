@@ -202,6 +202,9 @@ def conflict_note(rec: dict, today: _dt.date | None = None, consultant: str = ""
     if k == "rev_jump":
         return (f"Email of {_short(c.get('day') or c.get('date'), today)} is labelled Rev {int(c['rev']):02d}, but "
                 f"MASTER LOGS' latest is Rev {int(c['top'])}; no source has the revisions in between.")
+    if k == "log_duplicate_row":
+        return (f"MASTER LOGS lists {_rev(rec)} more than once: {plain_status(rec.get('status_raw'), rt)} is shown, "
+                f"another row says {plain_status(c['other'], rt)}.")
     if k == "return_before_submission":
         return (f"MASTER LOGS return date {_short(c['log_returned'], today)} is before its submission date "
                 f"{_short(c['log_sent'], today)}; one of the two dates may be a typo.")

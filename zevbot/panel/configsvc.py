@@ -350,7 +350,9 @@ class ConfigService:
                         if isinstance(cfg.get("reply_modes"), dict) and (cfg.get("reply_modes") or {}).get(jid) in REPLY_MODES
                         else NORMAL,
                         "disabled": bool(p.get("disabled")),
-                        "can_message": jid in senders, "receives": jid in recips})
+                        "can_message": jid in senders, "receives": jid in recips,
+                        "cm_and_re": (cfg.get("approvals") or {}).get("cm_jid") == jid
+                        == (cfg.get("approvals") or {}).get("re_jid")})
         return out
 
     def reveal(self, pid, who: str) -> str:
@@ -435,7 +437,7 @@ class ConfigService:
             self._commit(cfg, who, "person added", f"{name} {mask_id(jid)} role={role} language={language}")
         return self.pid(jid)
 
-    def edit_person(self, pid, name, number, role, language, who: str) -> str:
+    def edit_person(self, pid, name, number, role, language, who: str, confirm=None) -> str:
         name, role = _clean_name(name), _clean_role(role)
         language = _clean_language(language) if language else ""      # not chosen: the stored one stays as it is
         with self._lock:
@@ -454,7 +456,14 @@ class ConfigService:
             if new != old:
                 if new in self._person_jids(cfg):
                     raise ConfigError("The new number is already in the list.")
-                self._guard_in_use(cfg, old)
+                ap = cfg.get("approvals") if isinstance(cfg.get("approvals"), dict) else {}
+                both = ap.get("cm_jid") == old == ap.get("re_jid")     # one person is CM and RE: both roles move
+                if new == cfg.get("bot_account_jid"):
+                    raise ConfigError("This is the bot's own WhatsApp number.")
+                if both and confirm != CONFIRM_APPROVER:
+                    raise ConfigError(f"Type {CONFIRM_APPROVER} to confirm the approver change.")
+                if not both:
+                    self._guard_in_use(cfg, old)
                 if not _is_active_approver(cfg, new):
                     _drop_rights(cfg, new)
                 for lst in (senders, recips):
@@ -462,6 +471,9 @@ class ConfigService:
                         lst[lst.index(old)] = new
                 for lst in _rights_lists(cfg):
                     lst[:] = list(dict.fromkeys(new if j == old else j for j in lst))
+                if both:                     # name and signature stay; the lists moved above
+                    ap["cm_jid"] = ap["re_jid"] = new
+                    changes.append("CM and RE moved")
                 roles.pop(old, None)
                 people[new] = people.pop(old, {}) if isinstance(people.get(old), dict) else {}
                 if cfg.get("owner_jid") == old:

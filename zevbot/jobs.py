@@ -67,6 +67,9 @@ def masked_traceback() -> str:
 TOO_OLD_TEXT = ("Some messages you sent while I was offline were too old, so I skipped them. "
                 "Please send again anything you still need.")
 LATE_TEXT = "Sorry for the late reply, I was offline."
+# the owner's card for a message the 600 s stale rule dropped (never silently)
+STALE_CARD_TEXT = ("⚠️ *Old message not handled*\n{rows}\n\n_It reached me too late, so nothing was done with it. "
+                   "Please check there. If it was just sent, check the date and time on the PC._")
 # the one card for a message an internal error left without an answer
 ERROR_TEXT = {"en": "⚠️ *Something went wrong*\n💬 *Note:* I may not have finished your last message.\n\n"
                     "_Please check before you send it again._",

@@ -132,7 +132,7 @@ _NUMBERS = ("files", "exit", "fetched_messages", "threads_still_short", "bad_fil
             "mail_rows", "gmail_refs", "docs", "latest", "parse_ms", "seconds", "total_in_index",
             # a partial / suspect fetch says so on the Sync card (never a silent skip)
             "bad_date_hold", "bad_date_given_up", "threads_missing", "short_queries", "unsplittable_windows",
-            "given_up_large", "given_up_threads", "incomplete_threads", "canary_threads")
+            "given_up_large", "given_up_threads", "incomplete_threads", "canary_threads", "given_up")
 _WORDS = {"masterlogs": 20, "newest_mail": 40, "newest_date": 40, "mail_checked_at": 40, "error": 80}
 
 

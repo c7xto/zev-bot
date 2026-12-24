@@ -3,7 +3,7 @@
   Build the pinned upstream whatsapp-bridge into bin\ and run it bound to 127.0.0.1 only.
 
 .DESCRIPTION
-  Upstream binds 0.0.0.0 by default and has NO auth on /api/send. This script always sets
+  Upstream binds 0.0.0.0 by default and has no auth (the patched build adds a token: zevbot_auth.go). This script always sets
   WA_BRIDGE_BIND=127.0.0.1, removes WHATSAPP_WEBHOOK_URL / WHATSAPP_WEBHOOK_SECRET, and refuses to
   start if the bind or the configured host is anything else. The bridge runs with working directory
   bridge_data\ (gitignored), so its session (store\whatsapp.db), message db and qr.png live there.

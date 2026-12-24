@@ -439,6 +439,34 @@ class TestStaleMarker(WDCase):
         self.assertFalse((self.tmp / "logs").exists())       # no round ran
 
 
+class TestTokenRefused(WDCase):
+    def test_a_refused_token_is_written_to_the_alert_file_once(self):
+        self.h.round(probe(auth_refused=True))
+        self.h.round(probe(auth_refused=True))
+        text = self.h.alert_file.read_text()
+        self.assertEqual(text.count("bridge_token"), 1)
+        self.assertEqual(self.h.restarts, [])
+
+    def test_the_probe_tries_the_token(self):
+        import json
+        from unittest import mock
+        out = json.dumps({"bridge_alive": True, "pilot_alive": True, "stop_bot": False, "needs_qr": False,
+                          "port": 1})
+        ok = {"connected": True, "logged_in": True}
+        from zevbot.bridge import BridgeClient, BridgeError
+
+        def health(client):
+            if client.data_dir is not None:
+                raise BridgeError("health_refused:http_401")
+            return ok
+
+        with mock.patch.object(wd, "run_ps", return_value=(0, out)), \
+                mock.patch.object(BridgeClient, "health", health):
+            p = wd.real_probe(self.tmp, data_dir=self.tmp / "bridge_data")
+        self.assertTrue(p.auth_refused)
+        self.assertEqual(p.health, ok)
+
+
 class TestIncident13Nov(WDCase):
     """PC powered off 08:44, logged on 09:12, bot restarted by hand 09:46: the gap itself is an outage."""
 

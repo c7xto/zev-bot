@@ -40,7 +40,7 @@ from zevbot.gatepass import listread as LR
 from zevbot.gatepass import material as MAT
 from zevbot.gatepass import plateread as PR
 from zevbot.gatepass import smartread as SR
-from zevbot.gatepass.correct import _PUNCT, _ar_emirate, _valid_driver, _valid_plate, driver_verdict, vehicle_verdict   # noqa: F401 (moved to correct.py; re-exported)
+from zevbot.gatepass.correct import _ITEM_WORDS_RX, _PUNCT, _ar_emirate, _valid_driver, _valid_plate, driver_verdict, vehicle_verdict   # noqa: F401 (moved to correct.py; re-exported)
 from zevbot.gatepass.resolve import name_match, parse_plate
 from zevbot.messages import LANGS, msg, words
 from zevbot.router import (_EMIRATE, CHAT_RX, GP_WORDS_RX, PLATE_RX, approval_command)
@@ -253,11 +253,11 @@ CREATE TABLE IF NOT EXISTS gp_mode (skey TEXT PRIMARY KEY, started REAL NOT NULL
 
 _PLATE_WORD_RX = re.compile(r"(?:\bplate(?:\s*(?:no|number))?\.?|لوحة|اللوحة|رقم اللوحة)\s*[:#\-]?\s*"
                             r"([A-Za-z؀-ۿ]{0,12}[\s\-]*[A-Za-z]{0,2}[\s\-]*[0-9٠-٩]{3,6})", re.I)
-_DRIVER_RX = re.compile(r"(?:\bdriver(?:\s*name)?|السائق|سائق|السواق|سواق)\s*[:\-]?\s*(?:(?:is|هو)\s+)?([^,\n;،؛\x01]+)", re.I)     # \x01: where split_text cut the plate
+_DRIVER_RX = re.compile(r"(?:\b(?:driver|chauffeur)(?:\s*name)?|السائق|سائق|السواق|سواق)\s*[:\-]?\s*(?:(?:is|هو)\s+)?([^,\n;،؛\x01]+)", re.I)     # \x01: where split_text cut the plate
 _AFTER_NAME_RX = re.compile(r"\s+(?:carrying|with|loaded|loading|and)\b|\s+(?=\d{1,5}\b)", re.I)     # load after a name
 # The rule: a request that mentions a driver and gives no name we could read ASKS, unless the words after every mention
 # are one of these few. When in doubt it asks: one extra card is fine, a wrong ID is not. Keep this list short.
-_DRIVER_WORD_RX = re.compile(r"\bdrivers?\b|سائق|سواق", re.I)
+_DRIVER_WORD_RX = re.compile(r"\b(?:drivers?|chauffeur)\b|سائق|سواق", re.I)
 _AFTER_DRIVER_RX = re.compile(r"(?:['’]s\b)?\s*[:\-]?\s*([^,\n;،؛\x01]*)")
 _HARMLESS_RX = re.compile(
     r"(?:reached|arrived|وصل|وصلت|(?:(?:id|licen[cs]e|details)\s+)?(?:attached|needed)|has\s+(?:the|his)\s+(?:id|licen[cs]e)|"
@@ -375,7 +375,31 @@ def plate_from(text: str, whole: bool = False) -> str:
     return ""
 
 
-def split_text(text: str) -> dict:
+# words of a load, a place or a status that are never somebody's name (with the item words and _valid_driver's own)
+_NOT_NAME_WORDS = frozenset(("waste material materials debris scrap soil furniture unit units ac urgent urgently main gate "
+                             "site office store asap please pls plz thanks sir").split())
+_NAME_SAID_RX = re.compile(r"(?i)^(?:(?:his|the|driver)\s+)?name\s*(?:is\b|[:\-])\s*")
+
+
+def _names_someone(part: str, known=None) -> bool:
+    """Does this piece of a driver message name a person? "name is ...", two or more words in a row that are no load or
+    status word, or one word that `known` says is a registered driver's."""
+    said = _NAME_SAID_RX.match(part)
+    if said:
+        return bool(_valid_driver(part[said.end():], min_words=1, max_words=5))
+    run = []
+    for w in part.split() + ["0"]:                        # "0" closes the last run
+        if (_valid_driver(w, min_words=1) and not _ITEM_WORDS_RX.fullmatch(w) and w.lower() not in _NOT_NAME_WORDS
+                and not is_noise(w)):
+            run.append(w)
+            continue
+        if len(run) >= 2 or (run and known is not None and known(" ".join(run))):
+            return True
+        run = []
+    return False
+
+
+def split_text(text: str, known=None) -> dict:
     """Free request text -> {plate, driver, material, long}. 'long' = too much left for the regexes."""
     t = W.clean(text)
     plate = plate_from(t)
@@ -418,6 +442,8 @@ def split_text(text: str) -> dict:
     rest = _TRUCK_LEAD_RX.sub("", rest).strip(_PUNCT)
     rest = re.sub(r"\s{2,}", " ", rest)
     material = rest if re.search(r"[^\W\d_]", rest) else ""
+    if not driver and not unread and _DRIVER_WORD_RX.search(t):    # "driver reached, Bravo Sample": a name beside it
+        unread = any(_names_someone(x.strip(_PUNCT + " "), known) for x in re.split(r"[,\n;،؛]", material))
     long = len(material.split()) > 8 or "?" in material or "؟" in material
     return {"plate": plate, "driver": driver, "contact": contact, "unread": unread,
             "material": material, "long": long}
@@ -699,6 +725,12 @@ class GatepassFlow:
         name or a phone number; one word only when it names a registered driver ("sending" is nobody)."""
         m = _DRIVER_RX.search(text)
         name, contact = _driver_parts(m.group(1) if m else text)
+        if not name:                                  # a registered full name the word filter refuses ("... One")
+            try:
+                if name_match(self.service().registry(), text)[0]:
+                    return text.strip(_PUNCT)[:80], ""
+            except Exception:
+                pass
         if m or not name or name == contact:
             return name, contact
         if _valid_driver(name, max_words=5):
@@ -712,7 +744,8 @@ class GatepassFlow:
     # ---------- "Confirm the driver": a partial name never brings a stored ID without a yes ----------
     def _ask_driver(self, skey, d, ask, say, lang, repeat=True) -> dict:
         again = d.get("asked") == "driver_confirm" and (d.get("ask_driver") or {}).get("key") == ask["key"]
-        d["ask_driver"] = ask
+        again = again and d["ask_driver"].get("typed") == d.get("driver")     # a newly typed name is answered
+        d["ask_driver"] = {**ask, "typed": d.get("driver")}
         d["asked"] = "driver_confirm"
         if not self.mode_open(skey):                          # a correction after the draft: the answer needs the mode
             self.store.mode_put(skey, self.clock(), self.clock())
@@ -1253,10 +1286,15 @@ class GatepassFlow:
             return self._ask(skey, NEED_PHOTOS, d, say, lang, repeat=bool(texts))
         return self._build_smart(skey, d, say, register, lang, repeat=bool(useful) or answered)
 
-    @staticmethod
-    def _note_unread(d: dict, text: str) -> None:
+    def _registered(self, name: str) -> bool:
+        try:
+            return any(name_match(self.service().registry(), name))
+        except Exception:
+            return False
+
+    def _note_unread(self, d: dict, text: str) -> None:
         """A driver was named but not read: the earlier driver is dropped and the service asks before using anyone's ID."""
-        if not d.get("need_id") and split_text(text)["unread"]:  # after a NO the plate alone already names nobody
+        if not d.get("need_id") and split_text(text, self._registered)["unread"]:  # after a NO the plate alone already names nobody
             d["unread_driver"] = True
             d.pop("driver", None)
             d.pop("contact", None)

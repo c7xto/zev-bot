@@ -43,13 +43,43 @@ _TOPIC_RX = re.compile(r"(?i)\b(?:fix(?:ed|es|ing)?|broken|review(?:ed|s)?|statu
 _CODE_RX = re.compile(
     r"(?i)^\W*(?:the\s+|a\s+|my\s+)?" + _CODE_NOUN + r"(?:\s+(?:for|from|of|on)\s+[\w .&-]{2,40}?)?(?:\s+(?:please|pls|plz|now|asap))?\W*$"
     r"|رمز\s*(?:التحقق|الدخول|التفعيل|التأكيد)|كود\s*(?:التحقق|التفعيل|الدخول|التأكيد)|رمز\s*OTP")
-# "my password", "the wifi password", "password for the router", "send / what is the password"; not "password protected pdf"
-_PASSWORD_RX = re.compile(
-    r"(?i)\b(?:my|the|his|her|our|your|wifi|wi-fi|email|e-mail|account|login|bank)\s+pass-?words?\b"
-    r"|\bpass-?words?\s+(?:for|of|to)\b"
-    r"|\b(?:send|give|get|fetch|tell|share|show|forgot|reset)\b[^.?!\n]{0,30}\bpass-?words?\b"
-    r"|\bwhat(?:'s| is)\b[^.?!\n]{0,15}\bpass-?words?\b"
-    r"|كلمة\s*(?:المرور|السر)|باسورد|الباسوورد")
+# A password FAILS CLOSED: a message that holds the word is refused, unless the word only names a thing ("password
+# protected drawing", "password reader"), or it is a gate pass request whose every mention says it is lost / removed and
+# nothing in it asks for it. When in doubt, refuse.
+_PW_AR = r"(?:كلم(?:[ةه]|ات)\s*(?:ال)?(?:مرور|سر)|(?:ال)?(?:رقم|رمز)\s*(?:ال)?سري|(?:ال)?باسو?ورد)"
+_PW_RX = re.compile(r"(?i)\b(?:pass-?words?|passwd|pwd)\b|" + _PW_AR)
+# other names for one, read as "password". "credentials" only of a login or an online service (a company's credentials are
+# a document); a "passcode" after verification / login words is a code, not a password.
+_PW_ALSO_RX = re.compile(
+    r"(?i)(?<!verification )(?<!login )(?<!sign-in )(?<!time )(?<!authentication )(?<!2fa )(?<!factor )\bpasscodes?\b"
+    r"|\bwi-?fi[\s-]+pass\b|\blog-?in\s+details\b")
+_CRED_OF_RX = re.compile(r"(?i)\b(?:log-?in|account|user(?:name)?|portal|online|aconex|autodesk|e-?mail|gmail|outlook|google|"
+                         r"microsoft|wi-?fi|server|router|system|bank|dropbox|zoom|github|app|software|website)\b")
+# "PIN" and "PW" are also site words (anchor pins, a pin joint, the PW pump room): a secret only when one is asked for
+_PIN = (r"(?<!\d )(?<!\d-)(?<!anchor )(?<!dowel )(?<!hinge )(?<!split )(?<!cotter )(?<!shear )(?<!lock )(?<!locking )"
+        r"(?<!safety )\b(?:pin|pw)\b(?!-)(?!\s*(?:joints?|connections?|bolts?|plugs?|sockets?|type|details?|drawings?|pumps?|room|"
+        r"pipes?|lines?|tanks?|system|layout|shop)\b)")
+_PIN_ASKED_RX = re.compile(
+    r"(?i)\b(?:what(?:'?s)?|send|give|get|fetch|tell|share|show|need|want|find|check|know|forgot|reset)\b[^.?!,\n]{0,30}?" + _PIN
+    + r"|" + _PIN + r"\s*(?:please|pls|plz|\?)")
+_PW_THING_RX = re.compile(
+    r"(?i)\bpass-?words?[\s-]*(?:protect\w*|(?:lock|manager|field|box|panel|policy|reader|sticker|label|system)s?)\b"
+    r"(?!\s*(?:(?:code|codes|log-?in|value|number|key|is|details)\b|[:=]))"
+    r"|\bwithout\s+(?:a\s+|the\s+|any\s+)?pass-?words?\b(?!\s*(?:for|of|to)\b)"
+    r"|(?:قفل|محمي[ةه]?\s*ب|حماي[ةه]\s*ب?)\s*" + _PW_AR)
+_PW_THING_ASKED_RX = re.compile(r"(?i)\b(?:send|give|tell|share|show)\s+(?:me|us)\s+(?:the\s+)?pass-?words?\b(?![\s-]*protect)")
+_GATE_PASS_RX = re.compile(
+    r"(?i)^\W*(?:(?:hi|hello|please|pls|kindly|need|make|prepare|create|want|i|we|can|could|you|a|new)\W+)*gate\s*pass\b"
+    r"|^\W*تصريح")
+_PW_ASK_RX = re.compile(
+    r"(?i)\b(?:what(?:'?s)?|which|send|give|get|fetch|tell|share|show|need|want|find|check|know|look|search|read|remind|email|"
+    r"forward|text|message|post|type|write|please|pls|plz|kindly|can|could|forgot|reset)\b"
+    r"|(?<!\w)(?:ما|ماهي|ماهو|ارسل\w*|أرسل\w*|ابعت\w*|اعطني|أعطني|عطني|ابي|أبي|اريد|أريد|ابغى|أبغى|احتاج|أحتاج|شو|ايش|وش|هات|"
+    r"ممكن|وين|أين|ابحث|البحث|تعرف|نسيت)(?!\w)")
+_PW_ASK_ANYWHERE_RX = re.compile(r"(?i)[?؟]|\b(?:send|give|tell|share)\s+(?:it|me|us)\b")
+_PW_GONE_RX = re.compile(
+    r"(?i)\b(?:lost|missing|forgotten|unknown|locked|removed?|erased?|wiped?|deleted?|disabled?|without|broken|damaged)\b"
+    r"|(?<!\w)(?:مفقود|ضاع|ضائع|حذف|ازال[ةه]|إزال[ةه]|بدون|منسي)")
 _SERVICE_RX = re.compile(r"(?i)\b(?:for|from|of|on)\s+(?:the\s+)?(.{2,60}?)\s*(?:please|pls|plz|now|asap|thanks?|thank you|[.?!]|$)")
 _FILLER = frozenset({"the", "a", "an", "my", "our", "email", "mail", "gmail", "inbox", "me", "us", "code", "otp", "please",
                      "verification", "login", "that", "this", "it"})
@@ -87,10 +117,28 @@ WRITE_TOOLS = ("send_message", "forward", "reply", "create_draft", "update_draft
                "apply_sensitive_message_label", "apply_sensitive_thread_label", "download_gmail_attachment")
 
 
+def _asks_password(t: str) -> bool:
+    t = _PW_ALSO_RX.sub(" password ", t)
+    if _CRED_OF_RX.search(t):
+        t = re.sub(r"(?i)\bcredentials?\b", " password ", t)
+    if _PIN_ASKED_RX.search(t):
+        t = re.sub("(?i)" + _PIN, " password ", t)
+    if _PW_THING_ASKED_RX.search(t):
+        return True
+    rest = _PW_THING_RX.sub(" ", t)
+    if not _PW_RX.search(rest):
+        return False
+    gate = _GATE_PASS_RX.search(rest)
+    if not gate or _PW_ASK_ANYWHERE_RX.search(rest):
+        return True
+    return any(_PW_ASK_RX.search(c) or not _PW_GONE_RX.search(c)
+               for c in re.split(r"[,.;!\n،؛]| - ", rest[gate.end():]) if _PW_RX.search(c))
+
+
 def ask_kind(text: str) -> str | None:
     """'password' | 'code' for a request that is about a password / a login code; None otherwise. A password wins."""
     t = str(text or "")
-    if _PASSWORD_RX.search(t):
+    if _asks_password(t):
         return "password"
     if _CODE_RX.search(t):
         return "code"

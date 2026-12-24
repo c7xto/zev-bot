@@ -37,12 +37,12 @@ class TestDockerfile(unittest.TestCase):
     def test_the_bridge_is_built_patched_and_the_claude_cli_is_installed(self):
         self.assertIn("patch_bridge.py", DOCKERFILE)
         self.assertIn("sqlite_fts5", DOCKERFILE)
-        self.assertIn("zevbot-bridge-patch-v2", DOCKERFILE)
+        self.assertIn("zevbot-bridge-patch-v3", DOCKERFILE)
         self.assertIn("@anthropic-ai/claude-code", DOCKERFILE)
         self.assertIn("TestLoggedOutMarker|TestZevbotDirectPath", DOCKERFILE)
 
     def test_the_patch_id_matches_the_start_scripts(self):
-        self.assertIn("zevbot-bridge-patch-v2", (REPO / "scripts" / "start_all.sh").read_text(encoding="utf-8"))
+        self.assertIn("zevbot-bridge-patch-v3", (REPO / "scripts" / "start_all.sh").read_text(encoding="utf-8"))
 
 
 class TestCompose(unittest.TestCase):

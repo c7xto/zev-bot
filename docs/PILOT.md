@@ -25,12 +25,17 @@ not been started, nothing has been paired, nothing has been sent. Default mode i
   `scripts/send_test.py`: one fixed test message to the owner.
 
 ## Verified contract (read from `third_party/whatsapp-mcp-server/whatsapp-bridge/main.go`)
-- No auth on any endpoint. Default bind `0.0.0.0` (`WA_BRIDGE_BIND` overrides). Port 8080 or
+- Upstream has no auth. The Zev Bot patch (`zevbot_auth.go`) asks for `Authorization: Bearer <token>` on every
+  endpoint (the token is `bridge_data/store/bridge_token`), refuses a non-loopback `Host` or any `Origin` header
+  (403), and answers only `GET /api/health` without the token (no `push_name`). Default bind `0.0.0.0` (`WA_BRIDGE_BIND` overrides). Port 8080 or
   `WHATSAPP_BRIDGE_PORT`. **The REST server starts only after pairing succeeds.**
 - `GET /api/health` -> `{"connected": bool, "logged_in": bool, "push_name"?: string}`. No own JID.
 - `GET /api/events/stream` -> SSE. Each event: `event: message` / `data: <json>`; a comment
   `: ping - <time>` every 15 s. No event ids, no `Last-Event-ID`, no replay: events emitted while no
   client is connected are lost from the stream; a slow client's events are dropped (buffer 64).
+  Upstream's 5-minute `WriteTimeout` cut this stream every 5 minutes; the Zev Bot patch (`zevbot_stream.go`) moves
+  the write deadline forward before each write, on this endpoint only. A dead connection is still noticed: the
+  client's 45 s read timeout (three missed pings) reconnects it.
 - Event JSON (`bridgeEvent`): `type` ("message" is the only value emitted), `chat_jid`,
   `message_id`, `sender`, `is_from_me` (omitted when false), `content`, `media_type` (omitted when
   empty), `timestamp` (RFC 3339 with offset).
@@ -96,7 +101,8 @@ history flag -> duplicate (durable `seen` table, marked before Claude, so a rest
 -> sender not in `allowed_senders` (silent, masked log) -> role (`role_for`, trusted config) -> no /
 stale / future timestamp -> media -> empty -> accept.
 - Stale: older than `max_message_age_s` (600 s) is dropped, EXCEPT messages received while the bot
-  was down (see "Durable inbox") which are processed up to `jobs.missed_hard_limit_days` (14).
+  was down (see "Durable inbox") and any stale message of the owner, an admin or an approver; these are
+  processed up to `jobs.missed_hard_limit_days` (14).
 - Media: with `media.enabled` false (the default) a media message gets the old fixed "text only"
   note. With it on, image / PDF / voice become a job; video and anything else are dropped silently.
 - Call order: `role_for` -> `hooks.intercept(event, role, cfg)` -> job -> responder. A handled event
@@ -136,8 +142,13 @@ stale / future timestamp -> media -> empty -> accept.
 - Restart: jobs left running are re-queued once (the reply idempotency key prevents a double send);
   queued jobs are all processed.
 - PC off / reconnect: a message first seen within `jobs.catchup_minutes` (15) after a start or a
-  stream reconnect, or timestamped inside a recorded downtime, counts as received while down. It is
-  read and acted on (all filters still apply). Consecutive missed messages from one sender whose send
+  stream reconnect, or timestamped inside a recorded downtime, counts as received while down. Downtime is: the
+  bot stopped, the stream lost, the bridge off WhatsApp (health checked each housekeeping turn, counted from 5
+  minutes before it was noticed) and the PC asleep (no heartbeat for two turns). A stale message of the owner,
+  an admin or an approver (role, or `approvals.cm_jid` / `re_jid`) always counts as received while down. It is
+  read and acted on (all filters still apply). Any other message older than 600 s from an allowed sender is not
+  acted on, and the owner gets a card naming the chats (no content; at most one card per 10 minutes). If new
+  messages show up on that card, the PC clock is wrong. Consecutive missed messages from one sender whose send
   times are within `catchup_batch_gap_s` (300 s) become one job (text + photos together). The
   responder gets `sent_at` and `delay_minutes` and each message's own time; a reply later than
   `late_reply_after_minutes` (60) starts with "Sorry for the late reply, I was offline." once per
@@ -199,7 +210,8 @@ Dry run records `{"recipient": masked, "message": caption, "media_path": file NA
    "may not have arrived" line. **Queued and held replies survive a crash or restart**: their text is saved in the state db
    (`pending` table, `.sessions/`, gitignored, recipient as a keyed hash) and the next run puts them back in the
    held queue (`Outbox.restore_pending`, run only by the pilot loop, never by `--status` or the watchdog), or
-   gives the line if they are too old. **Never twice**: the saved text is deleted in the same transaction that
+   gives the line if they are too old. A saved text that says something was sent is not resent when the file of the
+   same step was lost in the restart (file sends are not saved): its recipient gets the line. **Never twice**: the saved text is deleted in the same transaction that
    marks the send `sending`, before the network call, and that mark is a compare-and-set (only a queued or
    deferred row can be claimed), so when the pilot and the watchdog hold the same row exactly one sends. Only
    rows still `deferred` are restored, never the watchdog's alerts (it never saves them, and the pilot's startup

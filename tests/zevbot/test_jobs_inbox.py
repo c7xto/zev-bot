@@ -164,10 +164,10 @@ class TestCatchUp(MediaCase):
         self.assertEqual(self.dry_texts()[-1], "Gate pass draft is ready.")
         self.assertEqual(sum(t.startswith(LATE_TEXT) for t in self.dry_texts()), 1)
 
-    def test_without_catchup_old_message_is_stale(self):
+    def test_without_catchup_old_message_of_site_staff_is_stale(self):
         fake = FakeResponder()
         p, _ = self.pilot(self.mcfg(), fake)
-        self.assertEqual(p.handle(event(mid="old", ts=T0 - 3 * H))["reason"], "stale")
+        self.assertEqual(p.handle(event(chat=SECOND, mid="old", ts=T0 - 3 * H))["reason"], "stale")
         self.assertEqual(fake.calls, [])
 
     def test_catchup_after_reconnect_too(self):

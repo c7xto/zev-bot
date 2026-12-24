@@ -87,7 +87,7 @@ DEFAULTS = {
     "drain_s": 30,                 # how long a round waits for a paced / rate-held alert to go out
     "net_host": "web.whatsapp.com",  # connectivity probe: DNS + TCP connect (no data sent) before any restart
     "net_port": 443,
-    "net_timeout_s": 4,
+    "net_timeout_s": 10,
     "net_log_s": 1800,             # "network down, waiting" is logged at most this often
     "max_alert_tries": 50,         # an alert the outbox keeps refusing is dropped (logged) after this many rounds
 }
@@ -231,6 +231,7 @@ class Probe:
     net_up: bool | None = True   # DNS + TCP to WhatsApp worked; False = internet down (restarts cannot help); None = unknown
 
     beat: float | None = None     # the bot's last heartbeat (epoch), None when there is none to judge
+    auth_refused: bool = False    # the bridge is up but refuses the token the bot reads: nothing can be sent
 
     @property
     def bridge_healthy(self) -> bool:
@@ -374,6 +375,21 @@ class Supervisor:
                         "Fix the cause, then delete this file.\n")
         except OSError:
             pass
+
+    def alert_token_refused(self, now: float) -> None:
+        """WhatsApp cannot be used to say this, so it goes to the alert file (once until the file is deleted).
+        No restart budget is touched: the fix is the token file."""
+        line = ("the bridge refuses the token in bridge_data/store/bridge_token, nothing can be sent. "
+                "Restart the bot (docs/RUNNING.md 1b), then delete this file.")
+        try:
+            if self.alert_file.exists() and line in self.alert_file.read_text(encoding="ascii", errors="replace"):
+                return
+            self.alert_file.parent.mkdir(parents=True, exist_ok=True)
+            with open(self.alert_file, "a", encoding="ascii", errors="replace") as f:
+                f.write(f"{datetime.fromtimestamp(now).isoformat(timespec='seconds')} watchdog: {line}\n")
+            self.log("bridge refuses the token: written to logs/watchdog_alert.txt")
+        except OSError:
+            self.log("bridge refuses the token: could not write logs/watchdog_alert.txt")
 
     def _net_caused_giveup(self, inc: dict) -> bool:
         """A give-up the internet outage caused: the outage was seen in this incident and the give-up was not made
@@ -682,8 +698,7 @@ class OutboxSender:
         from zevbot.state import StateStore
         self.owner = cfg.get("owner_jid") if is_dm_jid(cfg.get("owner_jid")) else None
         self.state = StateStore(state_db, clock=clock, recover=False)
-        bc = cfg["bridge"]
-        self.outbox = Outbox(cfg, self.state, bridge=BridgeClient(bc["host"], bc["port"]), log=log, clock=clock,
+        self.outbox = Outbox(cfg, self.state, bridge=BridgeClient.from_config(cfg), log=log, clock=clock,
                              persist_held=False, **outbox_kw)   # a held alert dies with this process
         self.drain_s, self.sleep, self.log = float(s["drain_s"]), sleep, log
 
@@ -823,7 +838,7 @@ def network_up(host: str = "web.whatsapp.com", port: int = 443, timeout: float =
 
 
 def real_probe(repo: Path, host: str = "127.0.0.1", log=lambda m: None, dry_run: bool = False,
-               net_fn=None) -> Probe:
+               net_fn=None, data_dir: Path | None = None) -> Probe:
     from zevbot.bridge import BridgeClient, BridgeError
     try:
         code, out = run_ps(SCRIPTS / "probe.ps1", ["-Repo", str(repo)], STEP_LIMITS_S["probe"])
@@ -843,6 +858,11 @@ def real_probe(repo: Path, host: str = "127.0.0.1", log=lambda m: None, dry_run:
     alive = lambda v: None if v is None else bool(v)
     p = Probe(alive(j["bridge_alive"]), alive(j["pilot_alive"]), health, bool(j["stop_bot"]), bool(j["needs_qr"]),
               bool(j.get("logged_out")) and not clear_stale_marker(repo, log, dry_run=dry_run))
+    if health is not None and data_dir is not None:
+        try:
+            BridgeClient(host, int(j["port"]), timeout=5, data_dir=data_dir).health()
+        except (BridgeError, ValueError) as e:
+            p.auth_refused = str(e).startswith("health_refused:")
     if net_fn is not None and not p.bridge_healthy:          # only when something is wrong: no probe traffic otherwise
         p.net_up = bool(net_fn())
     return p
@@ -1230,6 +1250,8 @@ def run_round(st: dict, s: dict, probe_fn, restart_fn, sender_fn, log, now: floa
     if p.beat is None and p.pilot_alive:
         p.beat = read_beat(inbox_db)
     d = sup.decide(p, now)
+    if p.auth_refused and not dry_run:
+        sup.alert_token_refused(now)
     word = {True: "up", False: "DOWN", None: "unknown"}
     log(f"probe bridge={word[p.bridge_alive]} health={'ok' if p.bridge_healthy else p.health} "
         f"pilot={word[p.pilot_alive]} -> {d.action} {d.detail}".rstrip())
@@ -1332,7 +1354,8 @@ def main(argv=None) -> int:
         try:
             d = run_round(st, s, lambda: real_probe(repo, cfg["bridge"]["host"], log, a.dry_run,
                                              lambda: network_up(s["net_host"], int(s["net_port"]),
-                                                                float(s["net_timeout_s"]))),
+                                                                float(s["net_timeout_s"])),
+                                             resolve_repo_path(cfg.get("bridge_data_dir", "bridge_data"))),
                           lambda kind: real_restart(repo, kind, log),
                           lambda: OutboxSender(cfg, s, log, state_db), log, now,
                           logs / "watchdog_alert.txt", state_db, inbox_db, int(cfg.get("daily_cap", 100)),

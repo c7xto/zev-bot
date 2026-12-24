@@ -9,10 +9,13 @@ Order (first match wins):
 
 Stale rule: older than max_message_age_s (600 s) is dropped, EXCEPT a message received while the pilot
 was down: first seen within the catch-up period after a start or a stream reconnect (jobs.catchup_minutes),
-or timestamped inside a recorded downtime interval. Such a message is READ AND ACTED ON like any other
-(all sender/role filters still apply) as long as it is within jobs.missed_hard_limit_days (default 14,
+or timestamped inside a recorded downtime interval (bot stopped, stream lost, bridge off WhatsApp, PC asleep).
+A stale message of the owner, an admin or an approver (role, or approvals.cm_jid / re_jid) is always treated
+as received while down, so a late sign order or OK still counts. Such a message is READ AND ACTED ON like any
+other (all sender/role filters still apply) as long as it is within jobs.missed_hard_limit_days (default 14,
 WhatsApp's linked-device offline limit); older ones become 'missed' (logged; the sender gets one short
 'too old, skipped' note). Approver events received late go to the interceptor with their original time.
+Any other stale message from an allowed sender is told to the owner by the pilot (no content).
 The reply recipient is always the verified chat JID from the bridge event, never anything in the text.
 """
 from __future__ import annotations
@@ -25,7 +28,7 @@ from zevbot.jobs import job_settings
 from zevbot.media import kind_of, media_settings
 from zevbot.state import StateStore
 
-from zevbot.roles import may_chat_with_model, role_for as _role_for
+from zevbot.roles import PRIVILEGED, may_chat_with_model, normalize_role, role_for as _role_for
 
 MAX_FUTURE_SKEW_S = 300
 
@@ -85,6 +88,8 @@ class Ingest:
         self.max_chars = int(cfg.get("max_inbound_chars", 2000))
         self.media = media_settings(cfg)
         self.jobs = job_settings(cfg)
+        ap = cfg.get("approvals") if isinstance(cfg.get("approvals"), dict) else {}
+        self.approver_jids = frozenset(j for j in (ap.get("cm_jid"), ap.get("re_jid")) if is_dm_jid(j))
         self.role_fn = role_fn or _role_for
         self.while_down = while_down or (lambda ts: False)   # pilot: catch-up period or recorded downtime
         self.skip_after_stop = skip_after_stop or (lambda ts: False)   # pilot: hours old, sent while STOP_BOT was set
@@ -170,6 +175,9 @@ class Ingest:
         role_s = role if isinstance(role, str) else ""
         hook_only = approver or not may_chat   # interceptor only, never the model (docs/ROLES.md order)
         why, down = self._age_rule(ev.get("timestamp"))
+        if (why == "stale" and (approver or normalize_role(role) in PRIVILEGED or chat in self.approver_jids)
+                and self.clock() - ev["timestamp"].timestamp() <= self.jobs.missed_hard_limit_s):
+            why, down = None, True   # their orders and OKs are read however late (all while-down guards apply)
         if why is None and down and not hook_only and self.skip_after_stop(ev["timestamp"].timestamp()):
             why = "too_old_after_stop"
         if why in ("too_old_while_down", "too_old_after_stop") and not hook_only:

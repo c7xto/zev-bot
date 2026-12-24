@@ -77,3 +77,12 @@ class ServeTests(PanelCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRemovedModelWording(unittest.TestCase):
+    def test_no_panel_text_names_the_local_brain(self):
+        from pathlib import Path
+        panel = Path(__file__).resolve().parents[2] / "zevbot" / "panel"
+        hits = [p.name for p in panel.rglob("*") if p.suffix in (".py", ".js", ".html")
+                and "local brain" in p.read_text(encoding="utf-8").lower()]
+        self.assertEqual(hits, [])

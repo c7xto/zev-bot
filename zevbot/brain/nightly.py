@@ -18,6 +18,7 @@ TASK_NAME = names.PRODUCT.replace(" ", "") + "-Nightly"      # ZevBot-Nightly (s
 HISTORY_NAME = "nightly_history.jsonl"
 KEEP = 400
 WINDOW = 7
+LONG_WINDOW = 30             # nights looked back for a slow slide
 MIN_NIGHTS_FOR_NOTICE = 3    # fewer nights of history: the page only, no notice
 DEFAULT_DROP = 0.03          # an absolute drop (3 points) below the 7-night median counts as a regression
 METRICS = (("recall3", "Recall@3"), ("route_accuracy", "Route accuracy"), ("lessons_precision", "Lessons precision"))
@@ -68,6 +69,10 @@ def baseline(history: list[dict], day: str, window: int = WINDOW) -> dict:
     hv = [v for v in (_num(h.get("hallucinated")) for h in last) if v is not None]
     out["hallucinated"] = statistics.median(hv) if hv else None
     out["hallucinated_last"] = _num(last[-1].get("hallucinated")) if last else None
+    for key, _ in METRICS:       # the long view: a slide of small steps drags the 7-night median down with it
+        vals = [v for v in (_num(by_day[d].get(key)) for d in sorted(by_day)[-LONG_WINDOW:]) if v is not None]
+        out[key + "_high"] = statistics.median(sorted(vals)[-3:]) if len(vals) >= 3 else None
+        out[key + "_low"] = min(vals[-WINDOW:]) if vals else None
     return out
 
 
@@ -78,6 +83,11 @@ def regressions(tonight: dict, base: dict, drop: float = DEFAULT_DROP) -> list[d
         now, usual = _num(tonight.get(key)), base.get(key)
         if now is not None and usual is not None and usual - now > drop + 1e-9:
             found.append({"metric": key, "now": now, "usual": usual})
+            continue
+        high, low = base.get(key + "_high"), base.get(key + "_low")
+        # twice the drop under the best nights of the month, and only when none of the last 7 nights was that low yet
+        if now is not None and high is not None and high - now > 2 * drop + 1e-9 and high - low <= 2 * drop + 1e-9:
+            found.append({"metric": key, "now": now, "usual": high})
     h = _num(tonight.get("hallucinated"))
     if h is not None and h > 0:
         med, prev = base.get("hallucinated"), base.get("hallucinated_last")

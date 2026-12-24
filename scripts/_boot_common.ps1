@@ -27,10 +27,12 @@ function Write-Log([string]$Text)  { Write-Host ("{0} {1}" -f (Get-Date -Format 
 # Never print phone numbers or JIDs.
 function Hide-Ids([string]$Text) {
     if ($null -eq $Text) { return "" }
+    $stamp = ""                                   # a log line's own date and time is not a phone number
+    if ($Text -match '^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d ') { $stamp = $Matches[0]; $Text = $Text.Substring($stamp.Length) }
     $t = [regex]::Replace($Text, '\+?\d{5,}(:\d+)?@[A-Za-z0-9.\-]+', '<jid>')
     $t = [regex]::Replace($t, '[A-Za-z0-9_\-]{8,}@(lid|g\.us|s\.whatsapp\.net|broadcast|newsletter)', '<jid>')
     $t = [regex]::Replace($t, '\+?\d[\d \-]{7,}\d', '<num>')
-    return $t
+    return $stamp + $t
 }
 
 function Get-BridgePort($P) {
@@ -193,9 +195,10 @@ function Test-LoggedOutMarker($P, $Since = $null) {
 }
 
 # The patched bridge carries this id (scripts\bridge_patch\zevbot_logged_out.go). An unpatched build never writes or
-# clears store\LOGGED_OUT, and a v1 build lacks the media DirectPath fix, so every start path refuses both.
+# clears store\LOGGED_OUT, a v1 build lacks the media DirectPath fix and a v2 build has no password, so every start
+# path refuses them all.
 # Keep in sync with zevbotPatchID.
-$script:ZevbotPatchId = "zevbot-bridge-patch-v2"
+$script:ZevbotPatchId = "zevbot-bridge-patch-v3"
 function Test-BridgePatched([string]$Exe) {
     if (-not (Test-Path -LiteralPath $Exe)) { return $false }
     try {
@@ -249,7 +252,7 @@ function Start-BridgeProc($P, [int]$Port, [int]$WaitTimeoutSec, [switch]$DryRun)
         Write-Plan ("binary carries the Zev Bot logout marker: " + $(if (Test-BridgePatched $P.Exe) { "yes" } else { "NO - a real start would refuse (rebuild with scripts\build_bridge_patched.ps1)" }))
         return $true
     }
-    if (-not (Test-BridgePatched $P.Exe)) { Write-Log "FAIL: bin\whatsapp-bridge.exe is an UNPATCHED build (no logout marker); rebuild with scripts\build_bridge_patched.ps1"; return $false }
+    if (-not (Test-BridgePatched $P.Exe)) { Write-Log "FAIL: bin\whatsapp-bridge.exe is an UNPATCHED or OLDER build (needs $script:ZevbotPatchId); bridge not started. Run: powershell -ExecutionPolicy Bypass -File scripts\build_bridge_patched.ps1  then scripts\start_all.ps1"; return $false }
     $busy = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
     if ($busy.Count -gt 0) { Write-Log "FAIL: port $Port is in use by a process that is not our recorded bridge; not starting"; return $false }
     New-Item -ItemType Directory -Force -Path $P.Logs | Out-Null

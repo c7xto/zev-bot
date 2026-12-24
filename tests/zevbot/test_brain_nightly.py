@@ -79,6 +79,27 @@ class Logic(unittest.TestCase):
         self.assertEqual(N.regressions({"recall3": 0.99}, base), [])             # a rise is not a regression
         self.assertEqual(N.regressions({"recall3": None}, base), [])             # a missing step is not a drop
 
+    def test_a_slow_slide_is_flagged_once_when_it_becomes_clear(self):
+        hist = [night(i, recall=r) for i, r in enumerate([0.967] * 10 + [0.94] * 7 + [0.915] * 7)]   # small steps
+        day = lambda n: (T0 + timedelta(days=n)).strftime("%Y-%m-%d")  # noqa: E731
+        check = lambda h, now: [r["metric"] for r in N.regressions({"recall3": now}, N.baseline(h, day(len(h))))]  # noqa: E731
+        self.assertEqual(check(hist, 0.915), [])                     # 5 points under the best nights: noise room
+        self.assertEqual(check(hist, 0.895), ["recall3"])            # clear, though only 2 under the 7-night median
+        self.assertEqual(check(hist + [night(len(hist), recall=0.895)], 0.885), [])   # and not again the next night
+        self.assertEqual(check(hist, None), [])                      # a missing number never alerts
+        lucky = [night(i, recall=r) for i, r in enumerate([0.9] * 8 + [1.0])]         # one lucky night is not the usual
+        self.assertEqual(check(lucky, 0.9), [])
+
+    def test_a_score_swinging_around_the_limit_is_not_flagged_again_and_again(self):
+        hist = [night(i, recall=0.967) for i in range(10)]
+        flagged = 0
+        for i in range(30):
+            now = 0.90 if i % 2 == 0 else 0.915
+            day = (T0 + timedelta(days=len(hist))).strftime("%Y-%m-%d")
+            flagged += i >= 7 and bool(N.regressions({"recall3": now}, N.baseline(hist, day)))   # before that the 7-night median rule speaks
+            hist.append(night(len(hist), recall=now))
+        self.assertEqual(flagged, 0)
+
     def test_any_hallucination_is_a_regression_even_without_history(self):
         r = N.regressions({"hallucinated": 1}, N.baseline([], "2026-12-01"))
         self.assertEqual(r[0]["metric"], "hallucinated")

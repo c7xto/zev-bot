@@ -5,7 +5,7 @@ scripts/build_bridge_patched.ps1, which stays the single source of truth).
 
 Copies the bridge's .go / .mod / .sum files and the Zev Bot patch files into WORK_DIR, then applies the source patch table
 READ FROM scripts/build_bridge_patched.ps1: every target must occur exactly once or the build stops (exit 5). With
---version only the pinned whatsmeow version is printed. Standard library only. The patch id (zevbot-bridge-patch-v2)
+--version only the pinned whatsmeow version is printed. Standard library only. The patch id (zevbot-bridge-patch-v3)
 is checked in the built binary by the Dockerfile.
 """
 from __future__ import annotations
@@ -18,7 +18,9 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 PS1 = REPO / "scripts" / "build_bridge_patched.ps1"
 PATCH_DIR = REPO / "scripts" / "bridge_patch"
-REQUIRED = ("zevbot_logged_out.go", "zevbot_logged_out_test.go", "zevbot_media.go", "zevbot_media_test.go")
+REQUIRED = ("zevbot_logged_out.go", "zevbot_logged_out_test.go", "zevbot_media.go", "zevbot_media_test.go",
+            "zevbot_stream.go", "zevbot_stream_test.go",
+            "zevbot_auth.go", "zevbot_auth_test.go")
 _ROW = re.compile(r"^\s*'([^']*)'\s*=\s*'([^']*)'\s*$")
 _VERSION = re.compile(r'\$WhatsmeowVersion\s*=\s*"(v\d+\.\d+\.\d+(?:-[0-9]{14}-[0-9a-f]{12})?)"')
 

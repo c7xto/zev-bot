@@ -293,7 +293,8 @@ Nothing is built and no number is used for `needs_input`, `ambiguous`, `not_foun
     every build, so a mulkiya or a list sent later is still checked until a person types or confirms the plate.
 * At "Driver needed" / "Which plate?" the text must be a name or a phone number. Words about the plate or the photos, a
   negation, a question or a sentence are asked again and never become the driver; "wrong plate" / "that is not the plate"
-  goes back to the plate question and that number is never offered again.
+  goes back to the plate question and that number is never offered again. A registered full name is always taken. Without the smart read, one driver's plate with another driver's full
+  name gets the "Confirm the driver" card (NO uses the typed name), and a newly typed name is answered again, never silent.
 * "read the plate number" / "check the photos" / "the plate is in the photo" / "اقرأ رقم اللوحة" (only while the plate or the
   driver is asked; the phrase is removed, the rest of the text is kept; a material such as "steel plate on the truck" is not
   one) read the photos again instead of repeating the question: a faint plate-shaped read of 0.55+ counts then, and the draft

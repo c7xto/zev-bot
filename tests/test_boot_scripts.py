@@ -18,7 +18,7 @@ NAMES = ["_boot_common", "start_all", "stop_all", "start_panel", "status", "watc
 
 def ps(args, timeout=60):
     p = subprocess.run([PS, "-NoProfile", "-ExecutionPolicy", "Bypass"] + args,
-                       capture_output=True, text=True, timeout=timeout)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
     return p.returncode, p.stdout + p.stderr
 
 
@@ -320,7 +320,7 @@ class BootScripts(unittest.TestCase):
         self.assertNotIn("would run start_all", out)
         self.assertFalse((self.repo / "logs").exists(), "dry run wrote the alert file")
 
-    PATCH_ID = b"zevbot-bridge-patch-v2"
+    PATCH_ID = b"zevbot-bridge-patch-v3"
 
     def patched_exe(self, patched=True):
         (self.repo / "bin" / "whatsapp-bridge.exe").write_bytes(
@@ -387,6 +387,15 @@ class BootScripts(unittest.TestCase):
         self.assertEqual(code, 6, out)
         self.assertIn("UNPATCHED", out)
 
+    def test_a_bridge_without_a_password_is_refused_and_the_message_says_what_to_run(self):
+        (self.repo / "bin" / "whatsapp-bridge.exe").write_bytes(b"MZ\x00fake zevbot-bridge-patch-v2\x00end")
+        cmd = (f". '{SCRIPTS / '_boot_common.ps1'}'; $P = Get-BootPaths '{self.repo}'; "
+               "Write-Output (Start-BridgeProc $P 18080 2)")
+        code, out = ps(["-Command", cmd])
+        self.assertIn("OLDER build (needs zevbot-bridge-patch-v3)", out)
+        self.assertIn("build_bridge_patched.ps1", out)
+        self.assertIn("False", out)
+
     def test_patch_id_detection(self):
         exe = self.repo / "bin" / "whatsapp-bridge.exe"
         cmd = f". '{SCRIPTS / '_boot_common.ps1'}'; Write-Output (Test-BridgePatched '{exe}')"
@@ -434,7 +443,9 @@ class BootScripts(unittest.TestCase):
                    'if evt.Event == "code" {', '} else if evt.Event == "success" {',
                    'logger.Infof("Connected to WhatsApp")',
                    'logger.Warnf("Skipping startup backfill: not logged in (scan the QR code to pair)")',
-                   'directPath := extractDirectPathFromURL(url)']
+                   'directPath := extractDirectPathFromURL(url)',
+                   'flusher, ok := w.(http.Flusher)',
+                   'Handler:           mux,', 'resp.PushName = client.Store.PushName']
         (src / "main.go").write_text("\n".join(targets) + "\n")
         work = self.repo / "work"
         code, out = ps(["-File", str(SCRIPTS / "build_bridge_patched.ps1"), "-Src", str(src), "-Work", str(work),
@@ -456,6 +467,15 @@ class BootScripts(unittest.TestCase):
                       'messageID, chatJID); dp != "" { directPath = dp }', main)
         self.assertTrue((work / "zevbot_media.go").exists())
         self.assertTrue((work / "zevbot_media_test.go").exists())
+        # M3: only the event stream moves its write deadline
+        self.assertIn('w = zevbotStream(w); flusher, ok := w.(http.Flusher)', main)
+        self.assertTrue((work / "zevbot_stream.go").exists())
+        self.assertTrue((work / "zevbot_stream_test.go").exists())
+        # M5: every endpoint goes through the guard; health gives no account name without the token
+        self.assertIn('Handler:           zevbotGuard(mux),', main)
+        self.assertIn('resp.PushName = zevbotPushName(r, client.Store.PushName)', main)
+        self.assertTrue((work / "zevbot_auth.go").exists())
+        self.assertTrue((work / "zevbot_auth_test.go").exists())
 
     def test_bridge_patch_build_fails_loudly_when_a_target_is_missing(self):
         src = self.repo / "src"
@@ -492,6 +512,15 @@ class BootScripts(unittest.TestCase):
             self.assertNotIn(bad, out)
         self.assertIn("<jid>", out)
 
+    def test_masking_keeps_the_log_date(self):
+        code, out = ps(["-Command", f". '{SCRIPTS / '_boot_common.ps1'}'; "
+                        "Hide-Ids '2026-12-24 13:45:12 pilot: tel +971 50 123 4567'; "
+                        "Hide-Ids '2026-12-24 13:45:12 971501234567'; Hide-Ids 'ref 2026-12-24 1350123'"])
+        self.assertEqual(code, 0, out)
+        self.assertEqual(out.count("2026-12-24 13:45:12 "), 2, out)
+        for bad in ("123 4567", "971501234567", "1350123"):
+            self.assertNotIn(bad, out)
+
     def test_installer_dry_run_lists_tasks(self):
         code, out = ps(["-File", str(SCRIPTS / "install_autostart.ps1"), "-DryRun"])
         self.assertEqual(code, 0, out)
@@ -513,7 +542,7 @@ class BridgePatchGo(unittest.TestCase):
             for f in (SCRIPTS / "bridge_patch").glob("*.go"):
                 shutil.copy(f, d / f.name)
             (d / "go.mod").write_text("module zevbotpatch\n\ngo 1.21\n")
-            for args in (["vet", "."], ["test", "-count=1", "-run", "TestLoggedOutMarker", "."]):
+            for args in (["vet", "."], ["test", "-count=1", "-run", "TestLoggedOutMarker|TestZevbotStream|TestZevbotAuth", "."]):
                 p = subprocess.run([GO, *args], cwd=d, capture_output=True, text=True, timeout=300,
                                    env={**__import__("os").environ, "CGO_ENABLED": "0", "GOFLAGS": "-mod=mod"})
                 self.assertEqual(p.returncode, 0, p.stdout + p.stderr)

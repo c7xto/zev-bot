@@ -168,6 +168,31 @@ class PersonTests(TempConfig):
         with self.assertRaises(ConfigError):
             self.svc.remove_person(self.pid_of(OWNER_B), "w")
 
+    def test_cm_and_re_in_one_person_can_change_number_but_not_be_demoted(self):
+        cfg = self.cfg()
+        cfg["approvals"].update(cm_jid=OWNER_B, re_jid=OWNER_B, approvers={
+            w: {"name": "Boss", "first_name_ar": "x", "signature_file": f"sig_{w}.png", "jids": [OWNER_B]}
+            for w in ("cm", "re")})
+        self.cfg_path.write_text(json.dumps(cfg), encoding="utf-8")
+        with self.assertRaises(ConfigError):                                  # demoting stays blocked
+            self.svc.edit_person(self.pid_of(OWNER_B), "Boss", "+971500000077", "site", "English", "w")
+        role = self.cfg()["roles"][OWNER_B]
+        before = self.cfg()
+        for confirm in (None, "change"):                                      # one wrong digit would give it all away
+            with self.assertRaises(ConfigError):
+                self.svc.edit_person(self.pid_of(OWNER_B), "Boss", "+971500000077", role, "English", "w", confirm)
+        with self.assertRaises(ConfigError):                                  # never the bot's own number
+            self.svc.edit_person(self.pid_of(OWNER_B), "Boss", "+971500000000", role, "English", "w", "CHANGE")
+        self.assertEqual(self.cfg(), before)
+        self.assertTrue([p for p in self.svc.people() if p["cm_and_re"]])
+        self.svc.edit_person(self.pid_of(OWNER_B), "Boss", "+971500000077", role, "English", "w", "CHANGE")
+        ap, new = self.cfg()["approvals"], "971500000077@s.whatsapp.net"
+        self.assertEqual((ap["cm_jid"], ap["re_jid"]), (new, new))
+        for w in ("cm", "re"):
+            self.assertEqual(ap["approvers"][w], {"name": "Boss", "first_name_ar": "x",
+                                                  "signature_file": f"sig_{w}.png", "jids": [new]})
+        self.assert_consistent(self.cfg())
+
     def test_unknown_pid(self):
         with self.assertRaises(ConfigError):
             self.svc.remove_person("0" * 16, "w")

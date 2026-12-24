@@ -36,7 +36,7 @@ def main(argv=None, cfg=None, bridge=None, state=None, linked_reader=None, stop_
     a = ap.parse_args(argv)
     cfg = cfg if cfg is not None else load_config(a.config)
     try:
-        bridge = bridge or BridgeClient(cfg["bridge"]["host"], cfg["bridge"]["port"])
+        bridge = bridge or BridgeClient.from_config(cfg)
     except NonLoopbackHost as e:
         out(f"REFUSED: {e}")
         return 2

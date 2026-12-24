@@ -18,7 +18,7 @@ import (
 // zevbotPatchID is searched for in bin/whatsapp-bridge.exe by build_bridge_patched.ps1, start_bridge.ps1 and
 // start_all: a binary without it is an unpatched bridge and is refused. It is written into the marker so the
 // linker keeps it.
-var zevbotPatchID = "zevbot-bridge-patch-v2"
+var zevbotPatchID = "zevbot-bridge-patch-v3"
 
 // Relative to the bridge's working directory (bridge_data), like store/whatsapp.db.
 var loggedOutMarker = filepath.Join("store", "LOGGED_OUT")

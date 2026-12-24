@@ -13,7 +13,7 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO" || exit 3
 DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
 CFG="$REPO/config.local.json"; BIN="$REPO/bin/whatsapp-bridge"; DATA="$REPO/bridge_data"
-LOGS="$REPO/logs"; STATE="$REPO/state"; PATCH_ID="zevbot-bridge-patch-v2"; WAIT_S=180
+LOGS="$REPO/logs"; STATE="$REPO/state"; PATCH_ID="zevbot-bridge-patch-v3"; WAIT_S=180
 say() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
 plan() { printf 'PLAN: %s\n' "$*"; }
 
@@ -53,7 +53,7 @@ if alive "$STATE/bridge.pid" whatsapp-bridge; then
   say "bridge already running (pid $(cat "$STATE/bridge.pid")); not starting a second copy"
 else
   [ -f "$BIN" ] || { say "FAIL: $BIN missing. Build it: pwsh scripts/build_bridge_patched.ps1 -Exe bin/whatsapp-bridge"; exit 3; }
-  grep -aq "$PATCH_ID" "$BIN" || { say "FAIL: bridge binary is an UNPATCHED build (no patch id); rebuild with scripts/build_bridge_patched.ps1"; exit 3; }
+  grep -aq "$PATCH_ID" "$BIN" || { say "FAIL: bridge binary is an UNPATCHED or OLDER build (needs $PATCH_ID); run pwsh scripts/build_bridge_patched.ps1 -Exe bin/whatsapp-bridge, then start_all.sh"; exit 3; }
   [ -d "$DATA/store" ] || { say "FAIL: never paired. Run once:  cd bridge_data && WA_BRIDGE_BIND=127.0.0.1 WHATSAPP_BRIDGE_PORT=$PORT ../bin/whatsapp-bridge   and scan the QR (Ctrl+C when connected)"; exit 3; }
   if "$PY" -c 'import socket,sys;s=socket.socket();s.settimeout(1);sys.exit(0 if s.connect_ex(("127.0.0.1",int(sys.argv[1])))==0 else 1)' "$PORT"; then
     say "FAIL: port $PORT is already in use by a process that is not our recorded bridge; not starting"; exit 4

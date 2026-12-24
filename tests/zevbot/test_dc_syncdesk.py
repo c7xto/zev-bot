@@ -84,6 +84,14 @@ class TestCards(unittest.TestCase):
             self.assertEqual(HS.problems(c), [], c)
             self.assertEqual(HS.problems(c, strict=True), [], c)
 
+    def test_a_mail_given_up_is_said_in_the_log_and_on_the_card(self):
+        self.assertEqual(AS._counts({"mode": "imap", "given_up": 2})["given_up"], 2)
+        c = SD.result_card(self.rec(mail={"due": True, "rc": 0, "fetched_messages": 0, "given_up": 1}),
+                           self.PLAN, "en", NOW)
+        self.assertIn("1 message could not be read", c)
+        self.assertIn("with a problem", c)
+        self.assertIn("رسالة", SD.result_card(self.rec(mail={"due": True, "rc": 0, "given_up": 1}), self.PLAN, "ar", NOW))
+
     def test_result_card_rows_en(self):
         c = SD.result_card(self.rec(mail={"due": True, "rc": 0, "fetched_messages": 3}), self.PLAN, "en", NOW)
         self.assertIn("*MASTER LOGS:* Updated · 1,234 documents", c)

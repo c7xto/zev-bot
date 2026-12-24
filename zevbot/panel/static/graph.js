@@ -3,7 +3,7 @@
 // Pure helpers (NODES, EDGES, pathFor) are exported for tests; the drawing needs a browser.
 (function (root) {
   const NODES = [
-    ["inbox", "Messages", "io"], ["router", "Router", "core"], ["local", "Local brain", "core"], ["claude", "Claude fallback", "ext"],
+    ["inbox", "Messages", "io"], ["router", "Router", "core"], ["local", "Local step", "core"], ["claude", "Claude fallback", "ext"],
     ["reply", "Reply", "io"], ["gatepass", "Gate pass", "lane"], ["approvals", "Approvals", "lane"], ["dc", "DC / submittals", "lane"],
     ["voice", "Voice", "lane"], ["codes", "Codes", "lane"], ["mail", "Mail", "lane"], ["admins", "Admins", "people"],
     ["vault", "Vault", "vault"]];

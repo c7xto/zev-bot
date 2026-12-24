@@ -383,6 +383,22 @@ class PagesTests(PanelCase):
         cfg = self.cfg()
         self.assertEqual((cfg["approvals"]["mode"], cfg["approvals"]["cm_jid"]), ("live", SITE))
 
+    def test_renumbering_the_cm_and_re_person_needs_the_word(self):
+        c = self.logged_in()
+        self.assertEqual(c.post("approvals/approver", {"which": "cm", "number": "+971500000004",
+                                                       "confirm": "CHANGE"})[0], 200)
+        self.assertEqual(c.post("approvals/approver", {"which": "re", "number": "+971500000004",
+                                                       "confirm": "CHANGE"})[0], 200)
+        st, d = c.get("people")
+        self.assertEqual(d["confirm_approver"], "CHANGE")
+        p = next(x for x in d["people"] if x["cm_and_re"])
+        body = {"id": p["id"], "name": p["name"], "number": "+971500000077", "role": p["role"], "language": ""}
+        self.assertEqual(c.post("person/edit", body)[0], 400)
+        self.assertEqual(c.post("person/edit", {**body, "confirm": "CHANGE"})[0], 200)
+        self.assertEqual(self.cfg()["approvals"]["re_jid"], "971500000077@s.whatsapp.net")
+        js = (Path(__file__).resolve().parents[2] / "zevbot" / "panel" / "static" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("p.cm_and_re", js)
+
     def test_approvals_store_present(self):
         store = self.tmp / "approvals"
         store.mkdir()

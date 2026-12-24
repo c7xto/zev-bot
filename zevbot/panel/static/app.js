@@ -422,9 +422,10 @@
             { required: !p, autocomplete: "off", inputmode: "tel" }),
           select("Role", "role", d.roles, p ? p.role : "viewer"),
           select("Language", "language", p && !p.language ? ["", ...d.languages] : d.languages, p ? p.language : "English")];
+        if (p && p.cm_and_re) els.push(field(`Type ${d.confirm_approver} to confirm a new number (this person is the CM and the RE)`, "confirm", { autocomplete: "off" }));
         return els;
       };
-      const read = (f) => ({ name: val(f, "name"), number: val(f, "number"), role: val(f, "role"), language: val(f, "language") });
+      const read = (f) => ({ name: val(f, "name"), number: val(f, "number"), role: val(f, "role"), language: val(f, "language"), confirm: val(f, "confirm") });
       const MODES = [["normal", "Normal", "The bot replies as usual."],
         ["commands_only", "Commands only", "The bot replies only to commands (/gp, /sync, approvals and sign orders, code requests) and to its own open questions."],
         ["silent", "Silent", "The bot keeps the messages but never replies. You answer yourself."]];

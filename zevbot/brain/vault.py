@@ -71,6 +71,18 @@ _RX_PLATE = re.compile(r"(?i)\b(plates?(?:\s*(?:no|number)\b)?|number plate|veh(
                        r"(?:[A-Z]{1,3}[\s-]?)?\d{1,5}(?:[\s-]?[A-Z])?\b")
 _RX_SECRET = re.compile(r"(?i)\b(password|passcode|passwd|pwd|pin|otp|api[ _-]?key|token|secret)\b(\s*(?:is|=|:)\s*)\S+")
 _RX_CODE = re.compile(r"(?i)\b(verification code|security code|one[- ]time code|otp|code)\b(\s*(?:is|=|:)?\s*)\d{4,8}\b")
+# any other wording ("password for the portal is X", "pw X", "الرقم السري X"): everything after the word goes, to the end of
+# the line or the citation. Too much hidden is better than a password shown.
+_RX_PASSWORD_REST = re.compile(
+    r"(?i)(\b(?:pass-?words?|passcode|passwd|pwd|credentials)\b(?![\s-]*(?:protect|policy|reader))"
+    r"|\bpw\b(?=\s*(?:[:=]|is\b)|\s+\S*[\d@#$!%&*])"
+    r"|\bpin\b(?=[^\n.;]{0,40}?(?:\bis\b|[:=])\s*\d)|\blog-?in(?:\s+details)?(?=\s*[:=])"
+    r"|كلم(?:[ةه]|ات)\s*(?:ال)?(?:مرور|سر)|(?:ال)?(?:رقم|رمز)\s*(?:ال)?سري|(?:ال)?باسو?ورد)"
+    r"((?:[^\S\n]*[:=-]?[^\S\n]*\n)?(?:(?!\(src:)[^\n])+)")
+_RX_CODE_LINE = re.compile(r"(?i)verification code|security code|one[- ]time code|\botp\b|(?:login|log-in|sign-in) code|"
+                           r"code to (?:log|sign)[- ]?in|your code|\bcode\b[^\n]{0,30}?(?:\bis\b|[:=])\s*\d{4,8}\b|"
+                           r"رمز\s*(?:التحقق|الدخول)")
+_RX_CODE_NUMBER = re.compile(r"(?<![\w./-])\d{4,8}(?![\w/-]|\.\d)")
 _RX_KEYS = re.compile(r"\b(?:sk|ghp|gho|xox[abp])[-_A-Za-z0-9]{16,}")
 _RX_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)")
 _FREEMAIL = re.compile(r"^(?:gmail|googlemail|hotmail|outlook|yahoo|ymail|icloud|me|mac|live|msn|aol|proton|"
@@ -130,6 +142,9 @@ def redact(text: str, allow=None) -> str:
     t = _RX_LONG_DIGITS.sub("[number]", t)
     t = _RX_PLATE.sub(lambda m: f"{m.group(1)}{m.group(2)}[plate]", t)
     t = _RX_ACC_TOKEN.sub("[excluded]", t)
+    t = "\n".join(_RX_CODE_NUMBER.sub("[secret]", ln) if _RX_CODE_LINE.search(ln) else ln for ln in t.split("\n"))
+    t = _RX_PASSWORD_REST.sub(lambda m: f"{m.group(1)} [secret]" + "".join(      # the other masks' tags stay readable
+        " " + x for x in re.findall(r"\[(?:plate|phone|id|jid|number|excluded)\]", m.group(2))), t)
     return t
 
 

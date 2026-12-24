@@ -16,6 +16,7 @@ import re
 
 from zevbot import housestyle as HS
 from zevbot import profile as P
+from zevbot.dc.refs import NCR_TYPES
 from zevbot.dc import display as D
 
 AR_RE = re.compile("[ء-ي]")
@@ -546,6 +547,9 @@ def counts_text(recs: list[dict], filters: dict, lang: str = "en", today: _dt.da
         else:
             head = f"{n} {_subject(filters, types, names)} {'is' if n == 1 else 'are'} {head_what}"
         return _card(head, lines, foot)
+    asked, want = None, filters.get("closed")
+    if want and not head_what and {str(t).upper() for t in types} <= NCR_TYPES:   # only these have a Closed status
+        asked = sum((_sem(r) == "closed") == (want == "yes") for r in recs)
     if len(types) > 1:
         lines = by_type
         head = _t(lang, "counts_head_status", n=n, what=head_what) if head_what else _t(lang, "counts_head_match", n=n)
@@ -562,6 +566,10 @@ def counts_text(recs: list[dict], filters: dict, lang: str = "en", today: _dt.da
             head = f"{n} {_subject(filters, types, names)} {'is' if n == 1 else 'are'} {head_what or 'listed'}"
         elif lang == "ar" and (head_what or filters.get("discipline")):
             head = f"{n} من {_subject(filters, types, names, lang)}" + (f" {head_what}" if head_what else "")
+    if asked is not None:                         # the heading is the number asked for, not the total
+        no = want == "no"
+        head = (f"{asked} من {n} {_subject(filters, types, names, lang)} {'غير ' * no}{STATUS_AR['closed']}" if lang == "ar"
+                else f"{asked} of {n} {_subject(filters, types, names)} are {'not ' * no}closed")
     return _card(head, lines, foot)
 
 

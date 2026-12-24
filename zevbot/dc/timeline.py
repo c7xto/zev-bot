@@ -33,7 +33,8 @@ KIND_ORDER = ("submitted", "resubmitted", "received_by_consultant", "returned", 
 DISC_FIELD = {"submitted": "sent_date", "resubmitted": "sent_date", "returned": "return_date",
               "withdrawn": "withdrawn_date"}
 # the order in which disagreements earn the answer's single note line
-NOTE_ORDER = ("rev_label_slip", "code_disagree", "rev_jump", "return_before_submission", "withdrawn_then_reissued")
+NOTE_ORDER = ("rev_label_slip", "code_disagree", "rev_jump", "return_before_submission", "withdrawn_then_reissued",
+              "log_duplicate_row")        # only when the rows' statuses differ (note())
 
 
 # ---------------- small helpers (shared by service.py and submittals.py) ----------------
@@ -312,7 +313,8 @@ class Resolved:
     def note(self, rev_num: int | None = None) -> dict | None:
         """The one disagreement worth a line for this revision (or the latest), by NOTE_ORDER."""
         n = self.revs[-1]["rev_num"] if rev_num is None and self.revs else rev_num
-        mine = [c for c in self.conflicts if c.get("rev") == n and c["kind"] in NOTE_ORDER]
+        mine = [c for c in self.conflicts if c.get("rev") == n and c["kind"] in NOTE_ORDER
+                and (c["kind"] != "log_duplicate_row" or c.get("other") is not None)]
         mine.sort(key=lambda c: NOTE_ORDER.index(c["kind"]))
         return mine[0] if mine else None
 
@@ -336,8 +338,12 @@ def _pick_rows(rows: list[dict], conflicts: list[dict]) -> dict[int, dict]:
     for n, rs in seen.items():
         if len(rs) > 1:
             codes = {status_code(r.get("status_raw"), r.get("ref_type")) for r in rs}
-            conflicts.append({"kind": "log_w_beside_row" if "W" in codes and len(codes) > 1 else "log_duplicate_row",
-                              "rev": n})
+            c = {"kind": "log_w_beside_row" if "W" in codes and len(codes) > 1 else "log_duplicate_row", "rev": n}
+            shown = status_code(picked[n].get("status_raw"), picked[n].get("ref_type"))
+            other = next((r for r in rs if status_code(r.get("status_raw"), r.get("ref_type")) != shown), None)
+            if c["kind"] == "log_duplicate_row" and other is not None:
+                c["other"] = str(other.get("status_raw") or "")
+            conflicts.append(c)
     return picked
 
 

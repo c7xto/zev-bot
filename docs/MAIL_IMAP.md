@@ -59,7 +59,9 @@ Per folder:
 * The state moves only after the import succeeded, so a failed round loses nothing and repeats.
 * Pacing: `gap_s` (0.3 s) between fetches and `max_per_run` (300) messages per round. A capped round (or a fetch the
   server refused) imports what it read, holds the index cursor (exit 10, "partly fetched, continues next round") and the
-  next round carries on from the last UID.
+  next round carries on from the last UID. A message the server refuses for 3 rounds is skipped and counted
+  (`given_up`, shown in the sync log and on the Sync card), but only while another message of the folder still reads,
+  so a server fault never loses mail.
 
 What is stored per message is what the Gmail path stores: id, thread id (from `References` / `In-Reply-To`), date, subject
 (300 characters), sender display name and domains, references found in the subject, direction, and a 160-character snippet

@@ -56,7 +56,7 @@ func TestLoggedOutMarkerClearAlsoRemovesNeedsQr(t *testing.T) {
 
 func TestLoggedOutMarkerPatchIDIsStable(t *testing.T) {
 	// the PowerShell scripts search the binary for exactly this text
-	if zevbotPatchID != "zevbot-bridge-patch-v2" {
+	if zevbotPatchID != "zevbot-bridge-patch-v3" {
 		t.Fatalf("zevbotPatchID changed to %q: update _boot_common.ps1 (Test-BridgePatched)", zevbotPatchID)
 	}
 }

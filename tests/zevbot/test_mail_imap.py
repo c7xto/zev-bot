@@ -345,6 +345,39 @@ class TestSync(Base):
         self.assertEqual(self.run_sync()[0], 0)
         self.assertEqual(self.index().count(), 3)
 
+    def test_a_mail_that_never_fetches_is_skipped_and_counted_after_three_rounds(self):
+        for d in (1, 2, 3):
+            self.srv.add("INBOX", Msg(f"m {d}", day=d + 5))
+        self.srv.fail_fetch_for = {2}
+        for _ in range(2):
+            code, lines = self.run_sync()
+            self.assertEqual((code, lines[0]["given_up"]), (M.EXIT_PARTIAL, 0))
+        code, lines = self.run_sync()
+        self.assertEqual((code, lines[0]["given_up"]), (0, 1))
+        self.assertEqual(self.index().count(), 2)                       # the mails after it are read
+        self.assertEqual(self.run_sync()[1][0]["given_up"], 0)          # and it is not tried again
+
+
+    def test_a_server_fault_never_loses_a_good_mail(self):
+        self.srv.add("INBOX", Msg("m 1", day=5))
+        self.run_sync()
+        for d in range(2, 8):
+            self.srv.add("INBOX", Msg(f"m {d}", day=d + 5))
+        self.srv.fail_fetch_for = set(range(1, 8))                     # NO to every fetch
+        for _ in range(7):
+            code, lines = self.run_sync()
+            self.assertEqual((code, lines[0]["given_up"]), (M.EXIT_PARTIAL, 0))
+        self.srv.fail_fetch_for = set()
+        self.run_sync()
+        self.assertEqual(self.index().count(), 7)
+
+    def test_a_lone_bad_last_mail_is_given_up_after_an_earlier_one_still_reads(self):
+        self.srv.add("INBOX", Msg("m 1", day=5))
+        self.run_sync()
+        self.srv.add("INBOX", Msg("m 2", day=6))
+        self.srv.fail_fetch_for = {2}
+        self.assertEqual([self.run_sync()[1][0]["given_up"] for _ in range(3)], [0, 0, 1])
+
 
 class TestReadOnly(Base):
     def test_only_read_commands_are_used_and_every_fetch_peeks(self):

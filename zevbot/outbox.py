@@ -44,7 +44,8 @@ network call (StateStore.mark_sending), and that mark is a compare-and-set (only
 claimed): when two processes hold the same item (the pilot and the watchdog share the db) exactly one sends, the
 other settles it 'taken' in memory and never touches the row. Only rows still 'deferred' are restored, never the
 watchdog's own alerts (its Outbox runs with persist_held=False; the pilot's startup recovery skips its rows). Held
-FILE sends are not saved (they become 'failed' at the next start: the owner gets the line).
+FILE sends are not saved (they become 'failed' at the next start: the owner gets the line). A saved text of the same
+step that says something was sent is then not resent either (its recipient gets the failure note instead).
 
 BRIDGE DOWN: a reply blocked only because the bridge was down or disconnected (bridge_connected:* or
 no_bridge_client) gets the same failure note as a failed send once the bridge is healthy again.
@@ -129,6 +130,8 @@ def cap_notice_text(cap) -> str:
     return CAP_NOTICE_TEXT.format(bot=P.notice_name(), cap=cap)
 
 
+# a text of this kind is never resent when the file of the same step was lost in a restart
+CLAIMS_SENT = re.compile(r"\b(?:sent|attached)\b|📤|with the RE|تم إرسال|عند المهندس المقيم", re.I)
 PRIO_KLASS = "approval_flow"      # a saved held text that drains first (fair drain)
 OWNER_FAILURE_TEXT = {"en": "⚠️ An approval file may not have reached the approver. Please check.",
                       "ar": "⚠️ ربما لم يصل ملف الموافقة إلى المعتمد. يرجى التحقق."}
@@ -686,12 +689,15 @@ class Outbox:
             by_hid = {self.state.hid(j): j for j in self.allowed}
             have = {d["key"] for d in self.deferred}
             out = {"resumed": 0, "expired": 0, "dropped": 0}
+            lost = self.state.lost_file_steps()
             for r in self.state.pending_held():
                 if r["key"] in have or str(r["key"]).startswith("notice:watchdog:"):
                     continue                  # the watchdog's alerts are its own (never saved; defence in depth)
                 to = by_hid.get(r["recipient_key"])
                 why = ("resume_recipient_unknown" if to is None
-                       else "expired_while_held" if now - r["origin_ts"] > self.held_max_age else "")
+                       else "expired_while_held" if now - r["origin_ts"] > self.held_max_age
+                       else "file_lost_on_restart" if str(r["key"]).rsplit(":", 1)[0] in lost
+                       and CLAIMS_SENT.search(r["text"]) else "")
                 if why:
                     self.state.outbox_update(r["key"], "failed", why)
                     self.state.pending_drop(r["key"])

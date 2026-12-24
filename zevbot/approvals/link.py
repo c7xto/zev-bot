@@ -41,6 +41,7 @@ MATERIAL_EXIT = "material_exit"
 NOT_REGISTERED_TEXT = "{n} could not be sent for approval. Nothing was sent to the CM/RE. Please tell the admin."   # zevbot.gatepass.rules.MATERIAL_EXIT; the access pass has no CM/RE block
 
 
+REDELIVER_AFTER_S = 20      # never races the job that is still sending them
 PLATE_NEEDED = {"en": "Plate number needed before sending — reply e.g. 'plate is Dubai C 12345'",
                 "ar": "رقم اللوحة مطلوب قبل الإرسال — أرسل مثلاً: 'plate is Dubai C 12345'"}
 
@@ -105,8 +106,16 @@ class ApprovalsLink:
         return self.dispatch(acts) if acts else []
 
     def tick(self, now: float | None = None) -> list[dict]:
-        acts = self.engine.due_actions(self.clock() if now is None else now)
-        return self.dispatch(acts) if acts else []
+        now = self.clock() if now is None else now
+        due = self.engine.due_actions(now)                          # first: a pass that ran out is not asked about again
+        out = []
+        for acts in self.engine.unsent(now, REDELIVER_AFTER_S):     # signed, but sending failed or the process died
+            try:
+                out += self.dispatch(acts)                         # the outbox keys keep each one to a single send
+                self.engine.sent(acts)
+            except Exception as e:
+                self.log(f"approvals: redelivery error {type(e).__name__}")
+        return out + (self.dispatch(due) if due else [])
 
     # ---------- dispatch ----------
     def _file_kind(self, rec: dict | None, path: str) -> str | None:

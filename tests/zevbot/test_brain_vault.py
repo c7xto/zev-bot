@@ -84,6 +84,31 @@ def make_mail_db(path: Path) -> Path:
     return path
 
 
+class RedactOtherWordings(unittest.TestCase):
+    def test_pin_portal_login_and_the_other_arabic_words(self):
+        for t in ("the PIN of the safe is 4821", "portal login: demo / Zz-9x", "login details: demo / Zz-9x",
+                  "كلمات السر Zz-9x", "الرمز السري 4821"):
+            out = V.redact(t)
+            self.assertNotIn("4821", out, t)
+            self.assertNotIn("Zz-9x", out, t)
+        for t in ("pin joint detail at level 2", "the anchor pin on drawing SD-0001", "login page is slow"):
+            self.assertEqual(V.redact(t), t)
+
+    def test_the_value_after_a_password_or_a_code_is_hidden(self):
+        for t in ("password for the portal is Zz-9x", "Portal password - Zz-9x", "username demo password Zz-9x",
+                  "password for the zip file is Zz-9x", "pw Zz-9x", "PW: Zzqx", "Password:\nZz-9x",
+                  "كلمة المرور للبوابة Zz-9x", "الرقم السري Zz-9x", "credentials demo / Zz-9x",
+                  "your verification code for Demo is 123456", "code to log in: 123456", "123456 is your verification code",
+                  "the code for the portal is 123456"):
+            out = V.redact(t)
+            for bad in ("Zz-9x", "Zzqx", "123456"):
+                self.assertNotIn(bad, out, t)
+
+    def test_ordinary_text_is_left(self):
+        for t in ("PW pump room shop drawing", "password protected PDF", "SD-ABC-0007 rev 1"):
+            self.assertEqual(V.redact(t), t)
+
+
 class Redact(unittest.TestCase):
     def test_masks_private_data(self):
         t = V.redact("call +971 50 123 4567 or 0501234567; jid 971501234567@s.whatsapp.net; id 784-1990-1234567-1; "

@@ -9,6 +9,8 @@ The target is --target, else backup.target in the config; with neither, nothing 
 is used, and only when it carries this script's marker. A plain copy (no password), checked by hash; SQLite databases
 go through sqlite3's backup call, so the bot can stay on. Skipped: caches, temp files, logs, links and every folder
 whose name contains "Accounts". Only counts and sizes are printed, never a file name.
+Beside the folders, ONE file is copied: the bot's settings (--config, when it is named config.local.json), to
+repo-config\\. Nothing else from the repo, so no session or login file.
 The copy FOLLOWS THE SOURCE: what is deleted there (the later 90-day driver-ID / gate-pass clean-up included) is
 removed from the copy on the next run; more than 10% in one run needs --allow-delete. The source is only read.
 The 90-day limit (zevbot/retention.py): with retention.usb true the copy leaves out what is past it, also while this PC
@@ -37,6 +39,7 @@ FOLDER, MARKER, MANIFEST, TMP = "zevbot-backup", ".zevbot-backup-marker", "manif
 MAX_FILE = 4 * 1024 ** 3 - 1          # FAT32
 MARGIN = 50 * 1024 ** 2
 WORK = "zevbot-backup-work-"           # snapshot folders in %TEMP%
+SETTINGS, SETTINGS_FILE = "repo-config", "config.local.json"    # the one file copied from outside the sources
 SKIP_DIRS = {"__pycache__", "logs", "tmp", "temp", "test-tmp", "node_modules"}
 SKIP_FILE = re.compile(r"(\.log(\.\d+)?|\.tmp|\.temp|\.pyc|\.part|\.zbtmp|-wal|-shm|-journal)$|^~\$", re.I)
 
@@ -79,6 +82,15 @@ def walk(source: Path):
                     yield rel + e.name, e.path, e.stat()
             except FileNotFoundError:
                 continue             # deleted while listing
+
+
+def listed(sources: list[Path], settings_file: Path | None):
+    """(source name, source or None, relative path, absolute path, stat) of every file to copy."""
+    for source in sources:
+        for rel, path, st in walk(source):
+            yield source.name, source, rel, path, st
+    if settings_file is not None and settings_file.is_file():
+        yield SETTINGS, None, settings_file.name, long_path(settings_file), settings_file.stat()
 
 
 def sha256(path: str) -> str:
@@ -207,48 +219,47 @@ def clear_leftovers(folder: Path) -> None:
 
 
 def backup(folder: Path, sources: list[Path], dry_run: bool, allow_delete: bool, work: str, past=None,
-           leave_out: bool = False) -> int:
+           leave_out: bool = False, settings_file: Path | None = None) -> int:
     """past(path, mtime): the file is past the 90-day limit (None: no limit is on); leave_out: not copied either."""
     old = load_manifest(folder)
     new = dict(old)
     plan, seen, failed, total, too_big = [], set(), 0, 0, 0
-    for source in sources:
-        for rel, path, st in walk(source):
-            if leave_out and past(path, st.st_mtime):
-                continue                          # not "seen": an older copy of it is removed below
-            key = f"{source.name}/{rel}"
-            seen.add(key)
-            total += st.st_size
-            rec = old.get(key)
-            try:
-                have = rec is not None and os.path.getsize(long_path(folder / key)) == rec["size"]
-            except OSError:
-                have = False
-            try:
-                db = is_sqlite(path)
-                if db:                                    # always compared by content: a live db's times say little
-                    try:
-                        snap = take_snapshot(path, work)
-                        digest, size = sha256(snap), os.path.getsize(snap)
-                    finally:
-                        drop_snapshot(work)
-                    if have and digest == rec["sha256"]:
-                        continue
-                else:
-                    if have and (rec.get("src_size"), rec.get("src_mtime_ns")) == (st.st_size, st.st_mtime_ns):
-                        continue
-                    digest, size = sha256(path), st.st_size
-                if size > MAX_FILE:
-                    too_big += 1
+    for name, source, rel, path, st in listed(sources, settings_file):
+        if leave_out and source and past(path, st.st_mtime):
+            continue                          # not "seen": an older copy of it is removed below
+        key = f"{name}/{rel}"
+        seen.add(key)
+        total += st.st_size
+        rec = old.get(key)
+        try:
+            have = rec is not None and os.path.getsize(long_path(folder / key)) == rec["size"]
+        except OSError:
+            have = False
+        try:
+            db = is_sqlite(path)
+            if db:                                    # always compared by content: a live db's times say little
+                try:
+                    snap = take_snapshot(path, work)
+                    digest, size = sha256(snap), os.path.getsize(snap)
+                finally:
+                    drop_snapshot(work)
+                if have and digest == rec["sha256"]:
                     continue
-            except (OSError, sqlite3.Error):
-                failed += 1
+            else:
+                if have and (rec.get("src_size"), rec.get("src_mtime_ns")) == (st.st_size, st.st_mtime_ns):
+                    continue
+                digest, size = sha256(path), st.st_size
+            if size > MAX_FILE:
+                too_big += 1
                 continue
-            entry = {"sha256": digest, "size": size, "src_size": st.st_size, "src_mtime_ns": st.st_mtime_ns}
-            if have and digest == rec["sha256"]:
-                new[key] = entry                          # only the time changed
-                continue
-            plan.append((key, path, db, entry))
+        except (OSError, sqlite3.Error):
+            failed += 1
+            continue
+        entry = {"sha256": digest, "size": size, "src_size": st.st_size, "src_mtime_ns": st.st_mtime_ns}
+        if have and digest == rec["sha256"]:
+            new[key] = entry                          # only the time changed
+            continue
+        plan.append((key, path, db, entry))
     low = {k.lower() for k in seen}          # Windows and FAT32 ignore case: a case-only rename is the same file
     renamed = [k for k in old if k not in seen and k.lower() in low]
     gone, over = [], ""
@@ -260,7 +271,7 @@ def backup(folder: Path, sources: list[Path], dry_run: bool, allow_delete: bool,
             for k in old:
                 if k.startswith(source.name + "/") and k.lower() not in low:
                     expected(source, k)
-    for source in sources:
+    for source in sources:                       # never the settings file: without it, its old copy simply stays
         mine = [k for k in old if k.startswith(source.name + "/")]
         lost = [k for k in mine if k.lower() not in low]
         gone += lost
@@ -371,6 +382,9 @@ def main(argv=None) -> int:
         if len({s.name.lower() for s in sources}) != len(sources) or any(
                 where.is_relative_to(s) or s.is_relative_to(where) for s in sources):
             raise Stop("sources must have different names and must not overlap the backup folder")
+        live = Path(a.config).resolve()              # the bot's live settings; never anything else beside it
+        if live.name != SETTINGS_FILE or any("accounts" in part.lower() for part in live.parts):
+            live = None
         past, keep_days = None, retention.settings(cfg)
         if keep_days["enabled"] or keep_days["usb"]:
             try:
@@ -398,7 +412,7 @@ def main(argv=None) -> int:
                 if writes:
                     clear_leftovers(folder)
                 with tempfile.TemporaryDirectory(prefix=WORK, ignore_cleanup_errors=True) as work:
-                    rc = backup(folder, sources, a.dry_run, a.allow_delete, work, past, keep_days["usb"])
+                    rc = backup(folder, sources, a.dry_run, a.allow_delete, work, past, keep_days["usb"], live)
             finally:
                 if lock is not None:
                     lock.close()

@@ -99,6 +99,16 @@ _UPDATE_RE = re.compile(
     r"|\bwhat(?:['\u2019]?s|\s+is)\s+the\s+(?:latest\s+|current\s+)?status(?:\s+(?:of|on|for))?\b"
     r"|\b(?:updates?|news)\s+(?:on|for|about|regarding)\b"
     r"|\banything\s+new(?:\s+(?:on|for|about))?\b", re.I)
+_CLOSED_RE = re.compile(r"\bclosed\b|مغلق")
+_NOT_CLOSED_RE = re.compile(r"(?:\bnot|n['\u2019]t|\bnever|\bto\s+be)\s+(?:(?:yet|been|being|all|fully|officially)\s+){0,3}closed\b"
+                            r"|(?:غير|لم|ليست?|لا)\s+(?:(?:تزال|يتم|تكن)\s+)?(?:ال)?(?:مغلق|تغلق|يغلق)")
+
+
+def closed_asked(*texts) -> str:
+    """"yes" / "no" (the not-closed ones) / "": how many of which the question asks for."""
+    if any(_NOT_CLOSED_RE.search(t or "") for t in texts):
+        return "no"
+    return "yes" if any(_CLOSED_RE.search(t or "") for t in texts) else ""
 _OPEN_RE = re.compile(r"\bopen\b|outstanding|not\s+(yet\s+)?returned|still\s+with", re.I)
 # a question about one item's specific fact: with several matches, ask which one instead of listing
 _SPECIFIC_RE = re.compile(r"\bwhen\b|\b(which|what)\s+(date|day|rev(ision)?)\b|\bwho\b|\bhow\s+long\b", re.I)
@@ -134,6 +144,7 @@ def query_filters(text: str) -> dict:
     return {"ref_type": next((c for rx, c in _TYPE_WORDS if re.search(rx, t)), None),
             "status": "".join(codes) or None, "statuses": frozenset(codes),
             "open_only": bool(_OPEN_RE.search(t)),
+            "closed": closed_asked(t),                  # not a filter: "how many are closed" heads with that number
             "discipline": next((c for rx, c in _DISC_WORDS if re.search(rx, t)), None),
             "submittals": bool(_SUBMITTALS_WORD.search(t)),
             # "awaiting (a decision)": UR, or a submission with no status yet ("Awaiting decision"). "pending" / "under
@@ -537,6 +548,7 @@ class DCService:
         index = self._title_index(ctx["rows"])
         toks = content_tokens(q, index.syn)
         filters = query_filters(q)
+        filters["closed"] = closed_asked(q, ctx.get("raw"))       # the raw text too: the Arabic words
         ctx["filters"] = filters
         if filters["discipline"] and not (filters["ref_type"] or filters["status"] or filters["open_only"]
                                           or filters["submittals"] or filters["pending"]) and index.match(q)[0]:

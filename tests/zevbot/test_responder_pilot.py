@@ -346,3 +346,11 @@ class TestSendTest(PilotCase):
         out = []
         rc = send_test.main(["--i-confirm"], cfg=cfg, state=self.state, out=out.append)
         self.assertEqual(rc, 2)
+
+
+class TestLogStamp(__import__("unittest").TestCase):
+    def test_a_pilot_log_line_carries_the_date_and_time(self):
+        from zevbot.pilot import stamp
+        with mock.patch("builtins.print") as out:
+            stamp("pilot: hello")
+        self.assertRegex(out.call_args[0][0], r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d pilot: hello$")

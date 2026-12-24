@@ -98,12 +98,13 @@ DENY_FILE_PATTERNS = ("config*", "*.json", "*.sqlite", "*.sqlite3", "*.db", "*.d
 TEXT = {
     "en": {
         "l_search": "Search", "l_note": "Note", "l_size": "Size", "l_more": "More", "l_name": "Name",
-        "h": {"refused": "Owner and admins only", "not_set_up": "File requests not set up", "none": "No file found",
+        "h": {"refused": "Owner and admins only", "not_set_up": "File requests not set up", "offline": "Server not reachable", "none": "No file found",
               "partial": "No file found yet", "many": "{n} files match {q}", "pick": "Choose a number",
               "too_large": "Too large to send", "failed": "Could not send", "gone": "File no longer available",
               "file": "File"},
         "n": {"refused": "File requests are for the owner and admins only.",
               "not_set_up": "File requests are not set up yet.",
+              "offline": "The file server cannot be reached now.",
               "partial": "I could not search every folder in time.",
               "partial_some": "I could not search every folder in time; these are the matches found so far.",
               "too_large": "{mb} MB (limit {lim} MB).", "failed": "I could not send that file.",
@@ -112,6 +113,7 @@ TEXT = {
               "newer_old": "A higher revision is only in a draft, backup or old copy.",
               "more": "Showing {k} of {n}. {r} more: reply MORE, or add more of the name to narrow it."},
         "f": {"refused": "Ask the owner or an admin for the file.", "not_set_up": "Ask the owner to set it up.",
+              "offline": "Please ask again later.",
               "none": "Try again with more of the file name.", "partial": "Ask again with more of the name.",
               "many": "Reply with the number.", "many_more": "Reply with the number, or MORE.",
               "pick": "Reply with a number from the list.",
@@ -119,12 +121,13 @@ TEXT = {
     },
     "ar": {
         "l_search": "البحث", "l_note": "ملاحظة", "l_size": "الحجم", "l_more": "المزيد", "l_name": "الاسم",
-        "h": {"refused": "للمالك والمسؤولين فقط", "not_set_up": "طلب الملفات غير مفعّل", "none": "لا يوجد ملف",
+        "h": {"refused": "للمالك والمسؤولين فقط", "not_set_up": "طلب الملفات غير مفعّل", "offline": "تعذر الوصول إلى الخادم", "none": "لا يوجد ملف",
               "partial": "لا يوجد ملف حتى الآن", "many": "{n} ملفات تطابق {q}", "pick": "اختر رقماً",
               "too_large": "كبير جداً للإرسال", "failed": "تعذر الإرسال", "gone": "الملف لم يعد متاحاً",
               "file": "ملف"},
         "n": {"refused": "طلب الملفات متاح للمالك والمسؤولين فقط.",
               "not_set_up": "طلب الملفات غير مفعّل بعد.",
+              "offline": "لا يمكن الوصول إلى خادم الملفات الآن.",
               "partial": "لم أتمكن من البحث في كل المجلدات في الوقت المتاح.",
               "partial_some": "لم أتمكن من البحث في كل المجلدات في الوقت المتاح؛ هذه النتائج حتى الآن.",
               "too_large": "{mb} ميجابايت (الحد {lim} ميجابايت).", "failed": "لم أتمكن من إرسال الملف.",
@@ -133,12 +136,13 @@ TEXT = {
               "newer_old": "توجد مراجعة أعلى في نسخة مسودة أو احتياطية أو قديمة فقط.",
               "more": "أعرض {k} من {n}. بقي {r}: اكتب المزيد (MORE)، أو اكتب جزءاً أكبر من الاسم لتضييق البحث."},
         "f": {"refused": "اطلب الملف من المالك أو أحد المسؤولين.", "not_set_up": "اطلب من المالك تفعيله.",
+              "offline": "حاول مرة أخرى لاحقاً.",
               "none": "حاول مرة أخرى بجزء أكبر من اسم الملف.", "partial": "اطلب مرة أخرى بجزء أكبر من الاسم.",
               "many": "رد بالرقم.", "many_more": "رد بالرقم، أو اكتب المزيد (MORE).", "pick": "رد برقم من القائمة.",
               "too_large": "اطلب ملفاً آخر.", "failed": "حاول مرة أخرى لاحقاً.", "gone": "ابحث عنه مرة أخرى."},
     },
 }
-_ICON = {"refused": "\U0001F512", "not_set_up": "⚠️", "none": "\U0001F50E", "partial": "\U0001F50E",
+_ICON = {"refused": "\U0001F512", "not_set_up": "⚠️", "offline": "⚠️", "none": "\U0001F50E", "partial": "\U0001F50E",
          "many": "\U0001F4C2", "pick": "\U0001F522", "too_large": "\U0001F4E6", "failed": "⚠️", "gone": "⚠️",
          "file": "\U0001F4CE"}
 
@@ -151,7 +155,7 @@ def message(lang: str, key: str, **fmt) -> str:
     rows = []
     if key in ("none", "partial") and q:
         rows.append(("\U0001F50E", t["l_search"], q))
-    if key in ("refused", "not_set_up", "partial", "too_large", "failed", "gone"):
+    if key in ("refused", "not_set_up", "offline", "partial", "too_large", "failed", "gone"):
         rows.append((HS.ICON_SIZE if key == "too_large" else HS.ICON_NOTE,
                      t["l_size"] if key == "too_large" else t["l_note"], t["n"][key].format(**fmt)))
     return HS.card(_ICON[key], t["h"][key].format(**fmt), rows, footer=t["f"].get(key, "").format(**fmt))
@@ -364,13 +368,16 @@ def settings(cfg: dict, extra_deny=()) -> dict:
     name anywhere in its own path."""
     f = cfg.get("files") if isinstance(cfg.get("files"), dict) else {}
     deny = _deny_paths(cfg, extra_deny)
-    roots = []
+    roots, offline = [], 0
     raw = f.get("request_roots")
     for r in raw if isinstance(raw, list) else []:
         if not isinstance(r, str) or not r.strip() or "\x00" in r:
             continue
         p = Path(r)
-        if not p.is_absolute() or ".." in p.parts or accounts_path(p, True) or _is_link(p) or not p.is_dir():
+        if not p.is_absolute() or ".." in p.parts or accounts_path(p, True) or _is_link(p):
+            continue
+        if not p.is_dir():                    # configured, but not reachable now (the server is off)
+            offline += not any(denied_dir(part) for part in p.parts[1:])
             continue
         rp = _real(p)
         if rp is None or any(_inside(rp, d) or _inside(d, rp) for d in deny):
@@ -380,7 +387,7 @@ def settings(cfg: dict, extra_deny=()) -> dict:
         roots.append(rp)
     given = len(raw) if isinstance(raw, list) else 0
     return {"enabled": f.get("enabled") is True, "roots": list(dict.fromkeys(roots)), "deny": deny,
-            "dropped": given - len(roots)}
+            "dropped": given - len(roots), "offline": offline}
 
 
 def denied_name(name: str) -> bool:
@@ -525,6 +532,7 @@ _OLD_NEUTRAL = frozenset({"drawing", "drawings", "submittal", "submittals", "fil
                           "revision", "revisions", "version", "versions", "rev", "r"})
 _OLD_ANYWHERE = frozenset({"draft", "drafts", "superseded", "unsigned", "wip", "obsolete", "outdated"})   # anywhere
 _NOT_A_DRAFT = re.compile(r"back[\W_]*draft|draft[\W_]*(?:curtain|stop)s?")                       # building parts
+_OLD_PREFIX = re.compile(r"[\W\d_]*(?:old|backups?|archived?)[\W_]+", re.I)
 _DO_NOT_USE = re.compile(r"(?<![a-z])do[^a-z]*not[^a-z]*use(?![a-z])")                           # in a name
 
 
@@ -533,6 +541,9 @@ def old_folder_name(name: str) -> bool:
     punctuation aside, is old / backup / archive words plus neutral ones ("02- Old drawings"); those words as one word
     of a title ("Backup Generator") do not count."""
     words = set(re.findall(r"[^\W\d_]+", _NOT_A_DRAFT.sub("damper", name.lower()).replace("_", " ")))
+    m = _OLD_PREFIX.match(name)
+    if m and _ref_tuples((name[m.end():].split() or [""])[0]):   # "OLD_<reference>": the reference right after the word
+        return True
     return bool(words & _OLD_ANYWHERE or _DO_NOT_USE.search(name.lower())) \
         or bool(words & _OLD_WORDS) and words <= _OLD_WORDS | _OLD_NEUTRAL
 
@@ -634,8 +645,16 @@ def more_word(text: str) -> bool:
     return bool(t) and bool(_MORE_WORD.match(_norm_ar(t) if lang_of(t) == "ar" else t))
 
 
+def old_note(ask: FileAsk, items: list[Found]) -> str:
+    """The note about old copies for a whole list of matches ('' = none); kept for the pages after MORE."""
+    old = [getattr(f, "old", False) for f in items]
+    if old and all(old):
+        return "only_old"
+    return "newer_old" if old and old[0] and ask.latest else ""
+
+
 def list_text(ask: FileAsk, items: list[Found], complete: bool = True, total: int | None = None,
-              hidden: int | None = None) -> str:
+              hidden: int | None = None, note: str | None = None) -> str:
     """The numbered choices (at most MAX_CHOICES shown). A page after MORE passes the whole count (total) and how many
     are still hidden after it; the first page works both out itself. A capped list says how many more there are."""
     t = TEXT[ask.lang]
@@ -643,11 +662,9 @@ def list_text(ask: FileAsk, items: list[Found], complete: bool = True, total: in
     total = len(items) if total is None else total
     hidden = (len(items) - len(shown)) if hidden is None else hidden
     rows = [] if complete else [(HS.ICON_NOTE, t["l_note"], t["n"]["partial_some"])]
-    old = [getattr(f, "old", False) for f in items]
-    if old and all(old):
-        rows.append((HS.ICON_NOTE, t["l_note"], t["n"]["only_old"]))
-    elif old and old[0] and ask.latest:
-        rows.append((HS.ICON_NOTE, t["l_note"], t["n"]["newer_old"]))
+    note = old_note(ask, items) if note is None else note
+    if note:
+        rows.append((HS.ICON_NOTE, t["l_note"], t["n"][note]))
     lines = [HS.item(i, f.name) for i, f in enumerate(shown, 1)]
     if hidden > 0:
         lines.append(HS.row("➕", t["l_more"], t["n"]["more"].format(k=len(shown), n=total, r=hidden)))
@@ -753,13 +770,14 @@ class PickMemory:
         write_state(self.path, json.dumps(d), self.log)
 
     def put(self, key: str, lang: str, query: str, paths: list[Path], rest: list[Path] | None = None,
-            total: int | None = None, complete: bool = True) -> None:
+            total: int | None = None, complete: bool = True, note: str = "") -> None:
         """The choices shown (paths), the matches not shown yet (rest: the next pages, MORE), the whole count."""
         with self._lock:
             d = self._load()
             d[key] = {"ts": self.clock(), "lang": lang if lang in TEXT else "en", "query": query,
                       "paths": [str(p) for p in paths], "rest": [str(p) for p in (rest or [])],
-                      "total": total if total is not None else len(paths) + len(rest or []), "complete": bool(complete)}
+                      "total": total if total is not None else len(paths) + len(rest or []), "complete": bool(complete),
+                      "note": note}
             self._save(d)
 
     def get(self, key: str) -> dict | None:

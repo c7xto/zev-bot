@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import hashlib
+import json
 import os
 import re
 from pathlib import Path
@@ -41,11 +42,12 @@ if __name__ == "__main__":      # the profile follows --config; it must be chose
 from zevbot import messages as MS
 from zevbot import onecopy
 from zevbot import profile as P
-from zevbot.bridge import BridgeClient, BridgeError, EventStream, NonLoopbackHost, read_bridge_messages, read_chat_tail
+from zevbot.bridge import TOKEN_FILE, BridgeClient, BridgeError, EventStream, NonLoopbackHost, read_bridge_messages, read_chat_tail
 from zevbot.config import REPO, SESSIONS, is_dm_jid, load_config, mask_id
 from zevbot.ingest import Decision, Ingest
 from zevbot.llm import JsonCall
-from zevbot.jobs import (ACK_TEXT, ERROR_TEXT, LATE_TEXT, strip_late_apology, TOO_OLD_TEXT, JobFiles, JobStore, JobWorker,
+from zevbot.jobs import (ACK_TEXT, ERROR_TEXT, LATE_TEXT, STALE_CARD_TEXT, strip_late_apology, TOO_OLD_TEXT, JobFiles,
+                        JobStore, JobWorker,
                         bridge_messages_db, extract_file_requests, inbox_path, job_settings)
 from zevbot.media import MediaStore, Rejected, download_failed, media_failed_text, media_settings
 from zevbot.outbox import Outbox, kill_switch_active
@@ -120,13 +122,15 @@ HEALTH_BACKOFF = (1, 2, 4, 8, 16, 30, 60)
 APPROVALS_TICK_S = 300
 SHUTDOWN_DRAIN_S = 5.0     # on stop: how long held replies (pacing 1-3 s) may still go out
 FAILURE_CHECK_S = 10        # how often pump() looks for failed replies that need the 'may not have arrived' line
+WA_DOWN_LEAD_S = 300       # whatsmeow notices a lost network only after its keepalive fails (minutes)
+STALE_CARD_EVERY_S, STALE_CARD_WAIT_S = 600, 30   # the owner's "old message" card: how often, and the burst wait
 PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 _PC_LOCK = threading.Lock()                         # the page-count state (pending question, counter) is made under it
 _NO_FOLDER = "\x00no-folder"          # the share has no folder for the reference (a flag, rendered per language)
 
 
 def stamp(msg: str) -> None:
-    print(f"{datetime.now().strftime('%H:%M:%S')} {msg}", flush=True)
+    print(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} {msg}", flush=True)
 
 
 def _same_sha(path, sha) -> bool:
@@ -190,6 +194,8 @@ class Pilot:
         self.senders = {state.hid(j): j for j in cfg["allowed_senders"] if is_dm_jid(j)}
         self.capture_key = state.hid(self.media.capture_group) if self.media.capture_group else ""
         self._catchup_until: float | None = None
+        self._wa_down_at: float | None = None         # the bridge is off WhatsApp since then (watch_gap)
+        self._slept_beat, self._stale_lock = None, threading.Lock()
         self._catchup_id = "0"
         self._disconnected_at: float | None = None
         self._scan_lock = threading.Lock()
@@ -440,6 +446,7 @@ class Pilot:
         if self._stopped:                             # taken back while the bot was still running
             self._stopped = False
             self.jobs.meta_set("stop_to", self.clock())
+        self._send_stale_card()
         out = self.outbox.pump()
         now = self.clock()
         if self._fail_checked is None or not 0 <= now - self._fail_checked < FAILURE_CHECK_S:
@@ -465,8 +472,42 @@ class Pilot:
 
     def while_down(self, ts_epoch: float) -> bool:
         """A message counts as 'received while down' when it is first seen during the catch-up period after
-        a start or reconnect, or when its timestamp falls inside a recorded downtime interval."""
-        return self.catchup_active() or self.jobs.was_down(ts_epoch, self.js.heartbeat_s)
+        a start or reconnect, when its timestamp falls inside a recorded downtime interval, or while the bridge is
+        off WhatsApp."""
+        self.note_sleep()                            # a PC just woken: this may run before the housekeeping turn
+        down_at = self._wa_down_at
+        return (self.catchup_active() or (down_at is not None and ts_epoch >= down_at - WA_DOWN_LEAD_S)
+                or self.jobs.was_down(ts_epoch, self.js.heartbeat_s))
+
+    def note_sleep(self) -> None:
+        """No heartbeat for two turns while running: the PC slept, so that time is downtime (as in start())."""
+        last, now = self.jobs.last_alive(), self.clock()
+        if last is not None and now - last > 2 * self.js.heartbeat_s:
+            # No beat here: this also runs in the gap thread, and a hung housekeeping must look hung.
+            if last != self._slept_beat:
+                self._slept_beat = last
+                self.jobs.add_downtime(last, now)
+                self.start_catchup()
+
+    def watch_gap(self) -> None:
+        """Every heartbeat_s (its own thread). The event stream is on loopback: it stays up while the
+        bridge is off WhatsApp, and those messages arrive late."""
+        self.note_sleep()
+        if self.bridge is None:
+            return
+        try:
+            h = self.bridge.health()
+            online = h["connected"] and h["logged_in"]
+        except BridgeError:
+            online = False
+        now = self.clock()
+        if not online:
+            if self._wa_down_at is None:
+                self._wa_down_at = now
+        elif self._wa_down_at is not None:
+            self.jobs.add_downtime(self._wa_down_at - WA_DOWN_LEAD_S, now)
+            self._wa_down_at = None
+            self.start_catchup()
 
     def _stop_seen(self) -> None:
         """STOP_BOT is set: remember when it began (once), for the restart after it."""
@@ -538,6 +579,8 @@ class Pilot:
             self.log("pilot: kill switch active, message left for the next start")
             return {"action": "halted", "reason": "kill_switch"}
         began, d = self.clock(), self.ingest.decide(ev)
+        if d.action == "drop" and d.reason in ("stale", "capture_stale"):
+            self._stale_card(ev)
         try:
             return self._intake(d)
         except Exception:
@@ -1138,8 +1181,8 @@ class Pilot:
         if r is None:
             return (self.flow is not None and self._gatepass_role(d.role)
                     and self.flow.mode_open(self._sender_key(d.sender_jid)) and bool(plate_from(d.text)))
-        if r.kind != "no" or not r.reason:
-            return False
+        if r.kind != "no" or not r.reason or r.word in W.APP_ONLY_NO:
+            return False                  # "REJECT wrong truck", "declined ...": the approvals' own words, never another desk's
         try:
             cor = self.corrections
             if cor is not None and d.sender_jid in cor.owners:
@@ -1707,9 +1750,13 @@ class Pilot:
                 if r["state"] in ("AWAIT_PROCEED", "AWAIT_CM", "AWAIT_RE")
                 and any(not r["approved"].get(s) for s in order.stages)]
 
+    @staticmethod
+    def _role_of(order) -> str:
+        return "both" if len(order.stages) > 1 else order.stages[0]
+
     def _which_many(self, sender: str, order, numbers: list, key: str, origin_ts: float) -> None:
         listed = ", ".join(sorted((n for n in numbers if n), key=int))
-        card = AS.card(order.lang, "which", order.stages[-1], listed or None)
+        card = AS.card(order.lang, "which", self._role_of(order), listed or None)
         if listed:                                  # so that a listed number sent next answers it
             self.which_asks.put(self.state.hid(sender), VC.VoiceAsk(" ".join(order.stages), order.lang, None,
                                                                     {"numbers": listed}), card)
@@ -1796,7 +1843,9 @@ class Pilot:
                              origin_ts)
             return {eid for _p, _c, eid, _i in known if eid}
         if order.number:                            # the card remembers the PDF the number names, not the newest one
-            known = [f for f in known if f[3].number in (order.number, None)]
+            # same rule as a typed order: an unnumbered PDF sent earlier is that pass only if captioned so
+            known = [f for f in known if (f[3].number or AS.pass_number_in(f[1])) == order.number
+                     or (f[3].number is None and (f[2] or quote is not None))]
         extra = {"pdf": str(known[0][0]), "number": known[0][3].number or ""} if known else None
         number = order.number or (known[0][3].number if known else None) or AS.pass_number_in((quote or {}).get("text"))
         if number is None and not known and quote is None and order.bare and eng is not None:
@@ -1882,12 +1931,19 @@ class Pilot:
         lang, now = order.lang, self.clock()
         key = "adminsign:" + self.state.hid(f"{sender}|{e['message_id']}")
         eng = self.approvals.engine if self.approvals is not None else None
-        which = lambda: self._send_text(sender, AS.card(lang, "which", order.stages[-1]), key, origin_ts, "adminsign")  # noqa: E731
+        which = lambda: self._send_text(sender, AS.card(lang, "which", self._role_of(order)), key, origin_ts, "adminsign")  # noqa: E731
         if order.multi:
             self._admin_multi(sender, e, order, eng, key, origin_ts)
             return set()
         if quote is None and e["kind"] != "media":
             quote = self._quote_of(sender, e["message_id"])
+        if order.number and quote is not None and quote.get("is_from_me"):
+            card = quote.get("text") or ""
+            named = AS.pass_number_in(card) or (eng is not None and eng._quoted_passes(eng.store.read(), card))
+            if named and order.number not in re.findall(r"\d+", W.clean(card)):
+                which()                             # our card is about another pass: ask, sign nothing
+                return set()
+            quote = None                            # a number swiped to our own card: the number says which pass
         mine = [m for m in media if m["eid"] == e["eid"]] or media
         kept = self._kept_pdf(extra)                # a confirmed card: the PDF it was about, not a guess
         found = ([(kept, "", None, AS.read_pass(kept))] if kept is not None else
@@ -1898,7 +1954,9 @@ class Pilot:
         handled = {eid for _p, _c, eid, info in found if eid and info is not None}
         if order.number and quote is None and kept is None and not any(f[2] for f in found):
             # PDFs that were only sent earlier say nothing against a typed number: those of other passes drop out
-            found = [f for f in found if f[3] is None or f[3].number in (order.number, None)]
+            # an unnumbered one is that pass only when its caption said so: never signed under a number nothing has
+            found = [f for f in found if f[3] is not None
+                     and (f[3].number or AS.pass_number_in(f[1])) == order.number]
         if kept is None:
             found = self._live_pdfs(order, found, quote, eng)
         many = None if kept is not None else self._sign_candidates(order, found, quote, eng)
@@ -1927,7 +1985,7 @@ class Pilot:
         if n is not None and eng is not None:
             status, acts = eng.admin_sign(sender, order.stages, n, e["message_id"], now=now, text=e["text"])
             if status != "none":                    # also a rejected / cancelled / expired pass: never its loose PDF
-                self.approvals.dispatch(acts)
+                self._deliver_signed(eng, acts, acts, origin_ts)
                 self.log(f"pilot: admin sign order {'+'.join(order.stages)} {status} (engine)")
                 return handled
         if pdf is None:
@@ -1935,6 +1993,22 @@ class Pilot:
             return handled
         self._admin_sign_pdf(jid, sender, order, pdf, info, n, key, origin_ts)
         return handled
+
+    def _deliver_signed(self, eng, acts: list, everything: list, origin_ts: float) -> None:
+        """Send what an admin order produced. The signature is already saved, so a failure here is never "not signed":
+        the engine keeps `everything` and the next tick sends it. An admin card with no file goes at once."""
+        try:
+            if acts:
+                self.approvals.dispatch(acts)
+            eng.sent(everything)
+        except Exception as ex:
+            self.log(f"pilot: admin sign send error {type(ex).__name__}")
+            for a in acts:
+                if a.get("admin_card") and not a.get("file"):
+                    try:
+                        self._send_text(a["to"], a["text"], a["key"], origin_ts, "adminsign")
+                    except Exception as ex2:
+                        self.log(f"pilot: admin sign card error {type(ex2).__name__}")
 
     def _kept_pdf(self, extra):
         """The PDF path a "Sign as ...?" card remembered, when it is still a file inside the media store."""
@@ -1949,7 +2023,7 @@ class Pilot:
     def _admin_multi(self, sender: str, e: dict, order, eng, key: str, origin_ts: float) -> None:
         """"RE sign 1035, CM 1036": every pass that is on record is signed; the card says what was done and what was
         skipped (a pass that is not on record needs its PDF, one message each)."""
-        lang, now, rows, extra = order.lang, self.clock(), [], []
+        lang, now, rows, extra, everything = order.lang, self.clock(), [], [], []
         by_pass: dict = {}
         for stage, n in order.items:
             by_pass.setdefault(n, []).append(stage)
@@ -1958,15 +2032,17 @@ class Pilot:
             if n is None or eng is None:
                 rows.append((n or "?", AS.multi_result(lang, "skipped_no_pass" if n is None else "skipped_record", stages)))
                 continue
-            status, acts = eng.admin_sign(sender, stages, n, f"{e['message_id']}:{n}", now=now, text=e["text"])
+            status, acts = eng.admin_sign(sender, stages, n, f"{e['message_id']}:{n}", now=now, text=e["text"],
+                                          grouped=True)
+            everything += acts
             if status == "none":
                 rows.append((n, AS.multi_result(lang, "skipped_record", stages)))
                 continue
             cards = [a for a in acts if a.get("admin_card")]
             rows.append((n, AS.card_heading(cards[0]["text"]) if cards else AS.multi_result(lang, "done", stages)))
             extra += [a for a in acts if not a.get("admin_card") or a.get("file")]
-        if extra:
-            self.approvals.dispatch(extra)
+        if everything:
+            self._deliver_signed(eng, extra, everything, origin_ts)
         self._send_text(sender, AS.multi_card(lang, rows), key + ":multi", origin_ts, "adminsign")
         self.log(f"pilot: admin sign order for {len(by_pass)} passes")
 
@@ -1984,6 +2060,8 @@ class Pilot:
             return cannot(stages[-1], N["not_ready"])
         name = f"Material Exit Pass - {n or 'pass'} - {'-'.join(x.upper() for x in stages)} signed.pdf"
         jd.mkdir(parents=True, exist_ok=True)
+        # signed for them before: the PDF goes again (the first may never have arrived), and the card says it was signed
+        before = set(stages) <= set((self.state.get_flag(self._signed_flag(pdf)) or "").split())
         src = pdf
         for i, stage in enumerate(stages):
             out = jd / (name if i == len(stages) - 1 else f"work-{i}.pdf")
@@ -1999,16 +2077,19 @@ class Pilot:
         for w in jd.glob("work-*.pdf"):
             w.unlink(missing_ok=True)
         again = [("note", N["had_sig"])] if info and any(info.signed.get(x) for x in stages) else []
-        card = AS.card(lang, "signed", stages[0] if len(stages) == 1 else "both", n, now,
+        card = AS.card(lang, "done" if before else "signed", stages[0] if len(stages) == 1 else "both", n, now,
                        [("note", N["loose"])] + again, "f_pdf")
         self._style_check("adminsign", card)
         item = self.files.request_reply_file(self.outbox, sender, jid, self.files.file_id(jid, name), origin_ts,
                                              origin="engine", caption=card)
         if item.get("status") == "queued":
-            flag = self._signed_flag(pdf)
-            self.state.set_flag(flag, " ".join(sorted({*(self.state.get_flag(flag) or "").split(), *stages})))
-            self.outbox.flush()
-            self.log(f"pilot: admin sign pdf sent stages={'+'.join(stages)}")
+            try:                                        # queued: whatever fails now, it is not "not applied"
+                flag = self._signed_flag(pdf)
+                self.state.set_flag(flag, " ".join(sorted({*(self.state.get_flag(flag) or "").split(), *stages})))
+                self.outbox.flush()
+                self.log(f"pilot: admin sign pdf sent stages={'+'.join(stages)}")
+            except Exception as ex:
+                self.log(f"pilot: admin sign pdf send error {type(ex).__name__}")
             return
         self.log(f"pilot: admin sign pdf not sent {item.get('reason')}")
         cannot(stages[-1], N["not_ready"])
@@ -3340,8 +3421,9 @@ class Pilot:
                 continue
             self.file_picks.clear(hkey)
             if not fs["roots"]:
-                self.log(f"pilot: file request not_set_up roots_dropped={fs.get('dropped', 0)}")
-                self._send_text(sender, FR.message(ask.lang, "not_set_up"), key, origin_ts, "file_request")
+                why = "offline" if fs.get("offline") else "not_set_up"
+                self.log(f"pilot: file request {why} roots_dropped={fs.get('dropped', 0)}")
+                self._send_text(sender, FR.message(ask.lang, why), key, origin_ts, "file_request")
                 done.add(e["eid"])
                 continue
             exts = self.outbox.files["classes"]["request"]["extensions"]
@@ -3358,7 +3440,8 @@ class Pilot:
                 self._serve_file(sender, res.items[0].path, ask.lang, fs, key, origin_ts)
             else:                                        # several, or a search cut short: the user picks
                 self.file_picks.put(hkey, ask.lang, ask.query, [f.path for f in res.items[:FR.MAX_CHOICES]],
-                                    [f.path for f in res.items[FR.MAX_CHOICES:]], len(res.items), res.complete)
+                                    [f.path for f in res.items[FR.MAX_CHOICES:]], len(res.items), res.complete,
+                                    FR.old_note(ask, res.items))
                 self.topic_picks.end_plain(hkey)         # the newer numbered list owns a bare number
                 self.option_picks.end_plain(hkey)
                 self.mail_picks.end_plain(hkey)
@@ -3374,10 +3457,11 @@ class Pilot:
         lang, paths = mem.get("lang") or "en", [str(x) for x in mem.get("rest") or []]
         page, left = paths[:FR.MAX_CHOICES], paths[FR.MAX_CHOICES:]
         ask = FR.FileAsk(lang, str(mem.get("query") or ""))
+        note = mem.get("note") if mem.get("note") in ("only_old", "newer_old") else ""
         msg = FR.list_text(ask, [SimpleNamespace(name=Path(x).name) for x in page], bool(mem.get("complete", True)),
-                           int(mem.get("total") or len(paths)), len(left))
+                           int(mem.get("total") or len(paths)), len(left), note)
         self.file_picks.put(hkey, lang, ask.query, [Path(x) for x in page], [Path(x) for x in left],
-                            int(mem.get("total") or len(paths)), bool(mem.get("complete", True)))
+                            int(mem.get("total") or len(paths)), bool(mem.get("complete", True)), note)
         self.topic_picks.end_plain(hkey)                 # the newer numbered list owns a bare number
         self.option_picks.end_plain(hkey)
         self.mail_picks.end_plain(hkey)
@@ -4498,6 +4582,41 @@ class Pilot:
                               "too_old")
         return res["action"] == "replied"
 
+    def _stale_card(self, ev: dict) -> None:
+        """Note a chat that had a message the stale rule dropped, for _send_stale_card. Kept in the job db so a
+        restart does not lose it. Never the content, and never raises into the stream."""
+        try:
+            chat = ev.get("chat_jid") or ""
+            people = self.cfg.get("people") if isinstance(self.cfg.get("people"), dict) else {}
+            who = (people.get(chat) or {}).get("first_name") or (
+                "the group" if chat.endswith("@g.us") else mask_id(chat))
+            with self._stale_lock:
+                waiting = json.loads(self.jobs.meta_get("stale_chats") or "{}")
+                waiting.setdefault(self.state.hid(chat), [who, ev["timestamp"].timestamp(), self.clock()])
+                self.jobs.meta_set("stale_chats", json.dumps(waiting))
+        except Exception as e:
+            self.log(f"pilot: old-message card not sent {type(e).__name__}")
+
+    def _send_stale_card(self) -> None:
+        """One card in STALE_CARD_EVERY_S that names every waiting chat, STALE_CARD_WAIT_S after the first one so
+        that a burst lands on the same card."""
+        try:
+            waiting = json.loads(self.jobs.meta_get("stale_chats") or "{}")
+            owner, now = self.cfg.get("owner_jid"), self.clock()
+            if (not waiting or not self.outbox.recipient_ok(owner)
+                    or now - min(w[2] for w in waiting.values()) < STALE_CARD_WAIT_S
+                    or not self.jobs.notice_allowed("stale", STALE_CARD_EVERY_S)):
+                return
+            with self._stale_lock:
+                waiting = json.loads(self.jobs.meta_get("stale_chats") or "{}")
+                self.jobs.meta_set("stale_chats", "{}")
+            rows = "\n".join(f"👤 *{who}* · {datetime.fromtimestamp(sent).strftime('%d %b %H:%M')}"
+                             for who, sent, _ in waiting.values())
+            self._send_text(owner, STALE_CARD_TEXT.format(rows=rows), "stale:" + self.state.hid(f"{rows}|{now}"),
+                            now, "stale")
+        except Exception as e:
+            self.log(f"pilot: old-message card not sent {type(e).__name__}")
+
     # ---------- SSE-gap safety net ----------
     def scan_bridge_db(self) -> int:
         """Read the bridge's messages.db read-only and take in anything not seen yet (oldest first).
@@ -4551,8 +4670,7 @@ class Pilot:
 
 
 def build(cfg: dict, log=stamp, recover: bool = True):
-    bc = cfg["bridge"]
-    client = BridgeClient(bc["host"], bc["port"])
+    client = BridgeClient.from_config(cfg)
     state = StateStore(recover=recover)
     outbox = Outbox(cfg, state, bridge=client, log=log)
     thread_fn = bot_thread_reader(bridge_messages_db(cfg))
@@ -4641,6 +4759,8 @@ def main(argv=None) -> int:
         if not pilot.wait_for_bridge(stop):
             stamp("pilot: stopped before the bridge was ready")
             return 0
+        if not client.data_dir.joinpath(*TOKEN_FILE).is_file():
+            stamp("pilot: WARNING the running bridge has no password (older build): see docs/RUNNING.md, rebuild it")
         pilot.start()
         JobWorker(pilot.jobs, pilot.run_job, pilot.js, stop, log=stamp,
                   should_pause=lambda: kill_switch_active(), on_tick=pilot.pump).start()
@@ -4649,6 +4769,7 @@ def main(argv=None) -> int:
             last_scan, last_tick = 0.0, time.time()
             while not stop.wait(min(pilot.js.heartbeat_s, pilot.js.gap_scan_interval_s)):
                 try:
+                    pilot.note_sleep()       # before the beat, which would hide the gap
                     pilot.jobs.heartbeat()
                 except Exception as e:  # "database is locked": the next turn writes it; the watchdog reads this beat
                     stamp(f"pilot: heartbeat error {type(e).__name__}")
@@ -4670,6 +4791,15 @@ def main(argv=None) -> int:
                         stamp(f"pilot: approvals tick error {type(e).__name__}")
 
         threading.Thread(target=housekeeping, name="zevbot-housekeeping", daemon=True).start()
+
+        def gap_watch():   # its own thread: a bridge health check can take seconds, the heartbeat must not wait
+            while not stop.wait(pilot.js.heartbeat_s):
+                try:
+                    pilot.watch_gap()
+                except Exception as e:  # no content in logs
+                    stamp(f"pilot: gap watch error {type(e).__name__}")
+
+        threading.Thread(target=gap_watch, name="zevbot-gapwatch", daemon=True).start()
 
         def pumper():   # held replies (rate limit / pacing) go out even while every worker is busy with the model
             while not stop.wait(0.5):

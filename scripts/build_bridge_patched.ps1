@@ -14,7 +14,7 @@
   and on *events.Connected. The watchdog and start_all trust nothing else as a logout (docs\WATCHDOG.md).
   Media (I1, scripts\bridge_patch\whatsmeow\zevbot_media.go): /api/download uses the message's real DirectPath from
   its stored raw_proto (the URL-derived path only when there is none), so /o1/ media no longer fails with 403.
-  The patched package's Go tests run before the build. The binary carries the patch id zevbot-bridge-patch-v2;
+  The patched package's Go tests run before the build. The binary carries the patch id zevbot-bridge-patch-v3;
   start_bridge.ps1 and start_all refuse any binary without it (an unpatched or an older patched build).
 .PARAMETER PatchOnly  Copy and patch into -Work, then stop (no gcc / go needed). Used by the tests.
 #>
@@ -73,6 +73,11 @@ $patches = [ordered]@{
     'if client.Store.ID == nil {'                      = 'if client.Store.ID != nil { clearLoggedOut() }; if client.Store.ID == nil {'
     # I1: the message's real DirectPath (zevbot_media.go) wins over the one rebuilt from the URL
     'directPath := extractDirectPathFromURL(url)'      = 'directPath := extractDirectPathFromURL(url); if dp := zevbotDirectPath(messageStore.db, messageID, chatJID); dp != "" { directPath = dp }'
+    # M3 (zevbot_stream.go): no whole-response write limit on the event stream; every other endpoint keeps it
+    'flusher, ok := w.(http.Flusher)'                  = 'w = zevbotStream(w); flusher, ok := w.(http.Flusher)'
+    # M5 (zevbot_auth.go): token, loopback Host and no browser Origin on every endpoint; no account name without token
+    'Handler:           mux,'                           = 'Handler:           zevbotGuard(mux),'
+    'resp.PushName = client.Store.PushName'            = 'resp.PushName = zevbotPushName(r, client.Store.PushName)'
 }
 foreach ($k in $patches.Keys) {
     $n = ([regex]::Matches($code, [regex]::Escape($k))).Count
@@ -80,10 +85,10 @@ foreach ($k in $patches.Keys) {
     $code = $code.Replace($k, $patches[$k])
 }
 [System.IO.File]::WriteAllText($mainGo, $code)
-foreach ($f in @("zevbot_logged_out.go", "zevbot_logged_out_test.go", "zevbot_media.go", "zevbot_media_test.go")) {
+foreach ($f in @("zevbot_logged_out.go", "zevbot_logged_out_test.go", "zevbot_media.go", "zevbot_media_test.go", "zevbot_stream.go", "zevbot_stream_test.go", "zevbot_auth.go", "zevbot_auth_test.go")) {
     if (-not (Test-Path (Join-Path $Work $f))) { Refuse "Zev Bot patch file missing: scripts\bridge_patch\[whatsmeow\]$f" 5 }
 }
-Write-Host "patched main.go: newer whatsmeow API + media direct path (7) + logout marker (5) + real DirectPath (1) = $($patches.Count) changes"
+Write-Host "patched main.go: newer whatsmeow API + media direct path (7) + logout marker (5) + real DirectPath (1) + event stream deadline (1) + API auth (2) = $($patches.Count) changes"
 if ($PatchOnly) { Write-Host "patch only: $Work"; exit 0 }
 
 # Project-local MinGW-w64 for cgo (go-sqlite3), this process only.
@@ -102,7 +107,7 @@ try {
     if ($LASTEXITCODE -ne 0) { Refuse "go get whatsmeow failed" 4 }
     & go mod tidy
     if ($LASTEXITCODE -ne 0) { Refuse "go mod tidy failed" 4 }
-    & go test -tags "sqlite_fts5" -run "TestLoggedOutMarker|TestZevbotDirectPath" -count=1 .
+    & go test -tags "sqlite_fts5" -run "TestLoggedOutMarker|TestZevbotDirectPath|TestZevbotStream|TestZevbotAuth" -count=1 .
     if ($LASTEXITCODE -ne 0) { Refuse "Zev Bot patch tests failed (logout marker / media direct path)" 4 }
     & go build -tags "sqlite_fts5" -trimpath -o $Exe .
     if ($LASTEXITCODE -ne 0) { Refuse "go build failed (the newer whatsmeow may have changed its API; send this output to Claude)" 4 }

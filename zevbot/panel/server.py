@@ -349,7 +349,7 @@ class Handler(BaseHTTPRequestHandler):
                 for row in people:
                     row["held"] = held.get(row["masked"], 0)
                 data = {"people": people, "roles": list(PERSON_ROLES), "languages": list(LANGUAGES),
-                        "reply_modes": list(REPLY_MODES)}
+                        "reply_modes": list(REPLY_MODES), "confirm_approver": CONFIRM_APPROVER}
             elif view == "approvals":
                 data = {"config": p.cfg.approvals_view(), "store": p.status.approvals_store(),
                         "confirm_approver": CONFIRM_APPROVER, "confirm_live": CONFIRM_LIVE}
@@ -468,7 +468,7 @@ class Handler(BaseHTTPRequestHandler):
             res = {"id": cfgsvc.add_person(d.get("name"), d.get("number"), d.get("role"), d.get("language"), who)}
         elif action == "person/edit":
             res = {"id": cfgsvc.edit_person(d.get("id"), d.get("name"), d.get("number"), d.get("role"),
-                                            d.get("language"), who)}
+                                            d.get("language"), who, d.get("confirm"))}
         elif action == "person/disable":
             cfgsvc.set_disabled(d.get("id"), d.get("disabled") is True, who)
             res = {}
